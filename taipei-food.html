@@ -61,7 +61,7 @@ header :focus-visible{outline-color:var(--on)}
 <input id="wish" type="search" maxlength="80" placeholder="想吃什麼？例如：清蒸螃蟹" aria-label="想吃什麼" autocomplete="off" enterkeyhint="search">
 <div class="row" id="ecat" role="group" aria-label="類型，可以選好幾個"></div>
 <div class="row" id="pills" role="group" aria-label="條件"></div>
-<div class="duo"><button class="main" type="button" id="ask">搜尋附近店家</button><button type="button" id="draw1">從我的名單抽一家</button><button type="button" id="draw2">從搜尋結果抽 1 家</button><div class="dn" id="dn" role="group" aria-label="搜尋結果一次抽幾家"><span>一次抽</span><button type="button" data-n="1" aria-label="1 家">1</button><button type="button" data-n="2" aria-label="2 家">2</button><button type="button" data-n="3" aria-label="3 家">3</button><button type="button" data-n="5" aria-label="5 家">5</button><span>家</span></div><a class="btn" id="gask" target="_blank" rel="noopener" href="https://claude.ai/new">帶條件問 Claude</a><a class="btn" id="gnear" target="_blank" rel="noopener">在 Google 地圖看</a></div>
+<div class="duo"><button class="main" type="button" id="ask">搜尋附近店家</button><button type="button" id="draw1">從我的名單抽一家</button><button type="button" id="draw2">從搜尋結果抽 1 家</button><div class="dn" id="dn" role="group" aria-label="搜尋結果一次抽幾家"><span>一次抽</span><button type="button" data-d="-1" aria-label="少一家">−</button><input id="dnum" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="抽幾家"><button type="button" data-d="1" aria-label="多一家">＋</button><span>家</span></div><a class="btn" id="gask" target="_blank" rel="noopener" href="https://claude.ai/new">帶條件問 Claude</a><a class="btn" id="gnear" target="_blank" rel="noopener">在 Google 地圖看</a></div>
 <p id="emsg" role="status" hidden></p><div id="ideas"></div><p class="tip">店家資料：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">OpenStreetMap 貢獻者</a>（ODbL，2026/12/28），整理自 <a href="https://github.com/isaacyoung2100/food-radar-tw" target="_blank" rel="noopener" style="color:inherit">food-radar-tw</a>；米其林 2026 名單整理自 <a href="https://github.com/co2water/taipei-food-tool" target="_blank" rel="noopener" style="color:inherit">taipei-food-tool</a>（與米其林沒有合作關係）。價位是參考，寫「推估」的是依店的類型估算，以店家現場為準。貼地圖連結時，會用 r.jina.ai 打開連結讀店名。</p>
 <button type="button" id="backall" hidden></button><button type="button" id="moreask" hidden>再找更多</button></div>
 </section>
@@ -143,7 +143,7 @@ summary{min-height:44px;display:flex;align-items:center;color:var(--dim);cursor:
 #pend{margin:14px 0 0;color:var(--dim);font-size:15px}#pend button{border:0;background:none;color:inherit;text-decoration:underline;padding:4px 6px}
 #sync{margin:14px 0 0;color:var(--dim);font-size:15px}#sync button{border:0;background:none;color:inherit;text-decoration:underline;padding:4px 6px}
 #ro{margin:14px 0 0;color:var(--dim);font-size:15px}
-.dn{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:8px}.duo .dn button{flex:0 0 44px;min-width:44px;padding:0;height:44px}.dn button[aria-pressed=true]{background:var(--ink,#2b3033);color:var(--bg,#fff);border-color:transparent}#ask,#gask{flex-basis:100%}#moreask,#backall{width:100%;margin-bottom:8px}.sub{display:flex;gap:16px;align-items:center;font-size:14px}.sub a,#ideas .sub button{color:var(--dim)!important;background:none!important;font-size:14px;font-weight:400;padding:0;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px;min-height:36px;display:inline-flex;align-items:center}
+.dn{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:8px}.duo .dn button{flex:0 0 44px;min-width:44px;padding:0;height:44px}.duo .dn input{flex:0 0 84px;width:84px;height:44px;padding:0 6px;text-align:center;font-size:17px}#ask,#gask{flex-basis:100%}#moreask,#backall{width:100%;margin-bottom:8px}.sub{display:flex;gap:16px;align-items:center;font-size:14px}.sub a,#ideas .sub button{color:var(--dim)!important;background:none!important;font-size:14px;font-weight:400;padding:0;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px;min-height:36px;display:inline-flex;align-items:center}
 #ecat{gap:4px;padding-block:6px 2px}#ecat button{background:none!important;color:var(--ink)!important;border-radius:12px;width:68px;padding:2px 0;flex-direction:column;gap:5px;font-size:14px}
 #ecat i{font-style:normal;font-size:27px;line-height:56px;width:56px;height:56px;border-radius:50%;background:var(--soft);text-align:center;border:2px solid transparent}#ecat [aria-pressed=true]{font-weight:700}#ecat [aria-pressed=true] i{border-color:var(--ink);background:var(--bg)}
 #pills button{gap:6px;font-size:15px}#pills button::after{content:"▾";font-size:12px}#pills .clr{background:none!important;text-decoration:underline;color:var(--dim)}#pills .clr::after{content:none}
@@ -463,22 +463,25 @@ $('pvd').addEventListener('click',async()=>{const p=items.find(x=>x.id===pv.id);
 // 從搜尋結果抽：hold 留著全部結果；條件改過就先重新找，找完自動抽
 let hold=[],drawNext=false,foundSig='';
 const sig=()=>JSON.stringify([station,$('wish').value.trim(),ecats,{...F,sort:''}]);
-const results=()=>hold.length?hold:ideas.filter(p=>!p.mine);
+let FULL=[];const results=()=>hold.length?hold:FULL.length?FULL:ideas.filter(p=>!p.mine);
 const back=()=>{$('backall').hidden=!hold.length;$('backall').textContent=`看全部 ${hold.length} 家搜尋結果`};
-// 一次抽幾家：1、2、3、5，記在這台裝置
-let drawN=1;try{drawN=[1,2,3,5].find(n=>n==localStorage.getItem('food-drawn'))||1}catch{}
-const showN=()=>{for(const b of $('dn').children)if(b.dataset.n)b.setAttribute('aria-pressed',+b.dataset.n===drawN);$('draw2').textContent=`從搜尋結果抽 ${drawN} 家`};showN();
-$('dn').addEventListener('click',e=>{const n=+e.target.closest('button')?.dataset.n;if(!n)return;drawN=n;try{localStorage.setItem('food-drawn',n)}catch{}showN()});
+// 一次抽幾家：想抽幾家自己填，記在這台裝置
+let drawN=1;try{drawN=Math.max(1,parseInt(localStorage.getItem('food-drawn'))||1)}catch{}
+const setN=(n,box=true)=>{drawN=Math.max(1,Math.floor(n)||1);try{localStorage.setItem('food-drawn',drawN)}catch{}if(box)$('dnum').value=drawN;$('draw2').textContent=`從搜尋結果抽 ${drawN} 家`};setN(drawN);
+$('dn').addEventListener('click',e=>{const d=+e.target.closest('button')?.dataset.d;if(d)setN(drawN+d)});
+$('dnum').addEventListener('input',e=>setN(+e.target.value,false));$('dnum').addEventListener('focus',e=>e.target.select());
+$('dnum').addEventListener('change',()=>setN(drawN));$('dnum').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur();$('draw2').click()}});
 // 有確定符合條件的就先抽那些；不夠才用其他的補。剛抽過的、同名的盡量不重複
 function pickResult(){const L=results();if(!L.length)return;const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
  const old=hold.length?new Set(ideas.map(p=>p.name)):new Set(),S=L.filter(p=>p.ok),pool=S.length?S:L,got=[],seen=new Set();
  for(const g of [pool.filter(p=>!old.has(p.name)),pool.filter(p=>old.has(p.name)),S.length?L.filter(p=>!p.ok):[]])for(const p of mix(g))if(got.length<drawN&&!seen.has(p.name)){seen.add(p.name);got.push(p)}
+ if(got.length<drawN){const g=new Set(got);for(const p of [...mix(pool),...mix(L)])if(got.length<drawN&&!g.has(p)){g.add(p);got.push(p)}}
  hold=L;ideas=got;$('moreask').hidden=true;order();showIdeas();back();const some=S.length&&got.some(p=>!p.ok);
- say(`從 ${pool.length} 家${S.length&&S.length<L.length?'符合條件的':''}搜尋結果裡抽到${got.length>1?`這 ${got.length} 家`:'這家'}${some?'（符合的不夠，用其他店補上）':got.length<drawN?'，沒有更多家可以抽了':''}，再按一次可以重抽。`)}
-$('backall').addEventListener('click',()=>{ideas=hold;hold=[];order();showIdeas();back();say(`共 ${ideas.length} 家。`);$('moreask').hidden=true});
+ say(`從 ${pool.length} 家${S.length&&S.length<L.length?'符合條件的':''}搜尋結果裡抽到${got.length>1?`這 ${got.length} 家`:'這家'}${some?'（符合的不夠，用其他店補上）':got.length<drawN?'，已經全部列出來了':''}，再按一次可以重抽。`)}
+$('backall').addEventListener('click',()=>{const n=hold.length;ideas=hold;hold=[];order();ideas=ideas.slice(0,60);showIdeas();back();say(`共 ${n} 家${n>60?'，先列 60 家':''}。`);$('moreask').hidden=true});
 $('draw2').addEventListener('click',()=>{const same=foundSig===sig();
  if(running){if(!ideas.length||!same){drawNext=true;return say('正在找，找到後會自動抽…')}askN++;stopAsk?.abort();setRun(false);order();keepLast();return pickResult()}
- if(results().length&&same)return pickResult();drawNext=true;search(false)});
+ if((hold.length||FULL.length)&&same)return pickResult();drawNext=true;search(false)});
 $('draw1').addEventListener('click',()=>{hold=results();drawNext=false;askN++;stopAsk?.abort();$('moreask').hidden=true;setRun(false);
  const fit=items.filter(p=>p.name&&(!station||p.station===station)&&(!ecats.length||p.cats.some(c=>ecats.includes(c))));
  const pool=fit.filter(p=>!shutToday(p)),shutN=fit.length-pool.length;
@@ -516,7 +519,7 @@ const AWARD=['','米其林必比登','米其林一星','米其林二星','米其
 // 價位取中間值來比；1000 元以上反過來算
 const inBudget=p=>{const m=(p[0]+p[1])/2,n=parseInt(F.money);return/以上/.test(F.money)?p[1]>=1000:m<=n};
 function search(){
- const w=$('wish').value.trim().toLowerCase(),p0=station&&AT[station];hold=[];ideas=[];showIdeas();back();foundSig=sig();setRun(false);$('moreask').hidden=true;
+ const w=$('wish').value.trim().toLowerCase(),p0=station&&AT[station];hold=[];FULL=[];ideas=[];showIdeas();back();foundSig=sig();setRun(false);$('moreask').hidden=true;
  if(station&&!p0){drawNext=false;return say(`${stName(station)}還沒有附近店家的資料，可以按「在 Google 地圖看」或「帶條件問 Claude」。`)}
  if(!station&&!w&&!ecats.length&&!drawNext){say('先選捷運站、類型，或打想吃的東西。');$('sheet').showModal();$('shb').scrollTop=0;return}
  const want=w?guess($('wish').value):[],max=+F.walk||15,sl=SLOT[F.time],L=[],me=p0&&{lat:p0[0],lon:p0[1]};
@@ -533,7 +536,7 @@ function search(){
  L.sort((a,b)=>b.sc-a.sc||by(a,b)||b.exact-a.exact||a.r-b.r);
  if(!L.length){drawNext=false;return say('沒有找到符合的店，少選一點條件，或走遠一點再試。')}
  const full=(sl?1:0)+(F.money?1:0)+F.need.filter(x=>!cannot().includes(x)).length,sure=L.filter(x=>x.sc===full).length,no=cannot();
- ideas=L.slice(0,60).map(({x,m,yes,sc})=>({name:x.name,sk:x.sk,station:station||nearSt(x.lat,x.lon),cat:x.cats.join('・').slice(0,24),cats:x.cats,price:[x.aw&&AWARD[x.aw],x.pr?`每人約 ${x.pr[0]}–${x.pr[1]} 元${x.pr[2]?'':'（推估）'}`:'價位不明',m&&`走路約 ${m} 分鐘`,hoursOf(x.oh)||(sl?'營業時間不明':''),...yes].filter(Boolean).join('・'),why:x.addr,source:'',rate:0,pn:x.pn,wn:m,ok:full>0&&sc===full}));
+ FULL=L.map(({x,m,yes,sc})=>({name:x.name,sk:x.sk,station:station||nearSt(x.lat,x.lon),cat:x.cats.join('・').slice(0,24),cats:x.cats,price:[x.aw&&AWARD[x.aw],x.pr?`每人約 ${x.pr[0]}–${x.pr[1]} 元${x.pr[2]?'':'（推估）'}`:'價位不明',m&&`走路約 ${m} 分鐘`,hoursOf(x.oh)||(sl?'營業時間不明':''),...yes].filter(Boolean).join('・'),why:x.addr,source:'',rate:0,pn:x.pn,wn:m,ok:full>0&&sc===full}));ideas=FULL.slice(0,60);
  keepLast();showIdeas();
  say(`${station?stName(station)+'附近':'台北、新北'}找到 ${L.length} 家${L.length>60?'，先列 60 家':''}。${full?(sure?`${Math.min(sure,60)} 家符合條件，排在最前面；其他的資料沒有寫。`:'這個條件的資料都沒有寫，請到地圖確認。'):''}${F.sort==='rate'?'這裡沒有 Google 評分，先把米其林名單上的店排前面。':''}${no.length?`這裡查不到「${no.join('、')}」，要看這個請按「帶條件問 Claude」。`:''}`);
  if(drawNext){drawNext=false;pickResult()}
@@ -561,7 +564,7 @@ async function askNames(){fail='';let bad=0;for(const p of items.filter(p=>!p.na
    const now=items.find(x=>x.id===p.id);if(now&&!now.name)await put({...now,...v,station:now.station||v.station,cats:[...new Set([...now.cats,...v.cats])],note:now.note||v.note})}catch{bad++}}
  if(bad)fail='這次沒有查到店名，';drawList()}
 $('ask').addEventListener('click',()=>{drawNext=false;if(!running)return search(false);askN++;stopAsk?.abort();setRun(false);if(ideas.length){order();showIdeas();keepLast()}say(ideas.length?`已停止，先列出 ${ideas.length} 家。`:'已停止。');$('moreask').hidden=!ideas.length});
-$('ideas').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.x){const p=ideas[+b.dataset.x];shut.add(p.sk||key(p.name));try{localStorage.setItem('food-shut',JSON.stringify([...shut].slice(-300)))}catch{}ideas=ideas.filter(x=>x!==p);hold=hold.filter(x=>x!==p);if(!ideas.length&&hold.length)pickResult();else showIdeas();back();return toast('已隱藏 '+p.name,()=>{shut.delete(p.sk||key(p.name));try{localStorage.setItem('food-shut',JSON.stringify([...shut]))}catch{}(hold.length?hold:ideas).push(p);showIdeas();back()})}if(b){const p=ideas[+b.dataset.i];openForm({name:p.name,station:p.station,cats:p.cats||[],cat:p.cats?'':p.cat,note:p.why})}});
+$('ideas').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.x){const p=ideas[+b.dataset.x];shut.add(p.sk||key(p.name));try{localStorage.setItem('food-shut',JSON.stringify([...shut].slice(-300)))}catch{}ideas=ideas.filter(x=>x!==p);hold=hold.filter(x=>x!==p);FULL=FULL.filter(x=>x!==p);if(!ideas.length&&hold.length)pickResult();else showIdeas();back();return toast('已隱藏 '+p.name,()=>{shut.delete(p.sk||key(p.name));try{localStorage.setItem('food-shut',JSON.stringify([...shut]))}catch{}(hold.length?hold:ideas).push(p);if(FULL.length)FULL.push(p);showIdeas();back()})}if(b){const p=ideas[+b.dataset.i];openForm({name:p.name,station:p.station,cats:p.cats||[],cat:p.cats?'':p.cat,note:p.why})}});
 
 // 沒有伺服器的版本：公開名單 SHARE 加上這台裝置自己的增修（刪除記成 null）
 function localDb(){
