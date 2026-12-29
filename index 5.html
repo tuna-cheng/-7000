@@ -138,7 +138,7 @@ textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radiu
 <button id="add" class="go">加入</button> <span id="addmsg" role="status"></span><div id="mine"></div></details>
 <p class="sm" id="save">進度存在這台裝置的瀏覽器，清除瀏覽資料就會不見</p>
 <details id="srcd"><summary>資料來源與授權</summary><p class="sm">多益單字、中文與例句：<a href="https://github.com/syusuke520/phrase-ledger-toeic-words" target="_blank" rel="noopener">印帳 多益單字資料集（紫芙數位）</a>，選字依據 <a href="https://www.newgeneralservicelist.com" target="_blank" rel="noopener">NGSL、TSL、BSL、NAWL</a>，皆為 CC BY-SA 4.0；這裡加上了主題分類、填空標記，並改成題目，同樣以 CC BY-SA 4.0 釋出。TOEIC 是 ETS 的註冊商標，本網站與 ETS 無關，填空題是自製練習，不是官方考題。多益片語的中文、用法和例句由 Claude 撰寫，有疑問請以字典為準。</p><p class="sm">單字與級數：財團法人大學入學考試中心基金會《高中英文參考詞彙表（111 學年度起適用）》，著作權屬該基金會，僅供非營利學習。「補充字」是 91 年版列出、新版沒有單獨列的字。中文意思不是官方提供：來自 GitHub 上 mahavivo/english-wordlists 的整理檔和 Claude 補寫，有疑問請以字典為準。</p>
-<p class="sm">例句整理自 <a href="https://github.com/kenny17go/highschool-english-7000" target="_blank" rel="noopener">highschool-english-7000</a>（MIT，AI 撰寫）和 <a href="https://github.com/syusuke520/phrase-ledger-toeic-words" target="_blank" rel="noopener">片語帳</a>（CC BY-SA 4.0，已挑選並標出單字，這部分同樣以 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 釋出）。用法由 Claude 撰寫，部分片語和近義字說明取自 <a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT</a>（MIT）並轉成繁體。多生成的例句來自 <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>（CC BY 2.0），沒有繁體翻譯的由 MyMemory 機器翻譯。</p></details>
+<p class="sm">例句整理自 <a href="https://github.com/kenny17go/highschool-english-7000" target="_blank" rel="noopener">highschool-english-7000</a>（MIT，AI 撰寫）和 <a href="https://github.com/syusuke520/phrase-ledger-toeic-words" target="_blank" rel="noopener">片語帳</a>（CC BY-SA 4.0，已挑選並標出單字，這部分同樣以 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 釋出）。用法由 Claude 撰寫，部分片語和近義字說明取自 <a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT</a>（MIT）並轉成繁體。多生成的搭配查自 <a href="https://www.datamuse.com/api/" target="_blank" rel="noopener">Datamuse</a>，例句來自 <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>（CC BY 2.0），沒有繁體翻譯的由 MyMemory 機器翻譯。</p></details>
 <p class="sm" id="hits" hidden></p>
 <dialog id="who" aria-label="選考試"><h2 tabindex="-1" autofocus style="outline:0">你要準備哪個考試？</h2><button data-x="gsat"><b>學測</b><span>7,012 字，分 6 級</span></button><button data-x="toeic"><b>多益</b><span>6,725 單字＋248 片語</span></button><p class="sm">之後在最上面隨時可以切換。錯題和筆記都會留著。</p></dialog>
 <dialog id="pick" aria-label="加單字"><div class="hd"><h2>加單字到筆記</h2><button id="px">關閉</button></div>
@@ -14448,7 +14448,7 @@ const ul=t=>`<ul>${t.split('；').map(u=>`<li>${esc(u)}</li>`).join('')}</ul>`;
 const usage=x=>`<div class="use"><h2>用法</h2>`+
   (x.use||x.when?`<div class="blk">${x.use?`<p class="sm">常見搭配</p>${ul(x.use)}`:''}${x.when?`<p class="sm">什麼時候用、要注意什麼</p><p>${esc(x.when)}</p>`:''}${toNote(x,'use')}</div>`:'')+
   (x.ex2?`<div class="blk"><p class="sm">再看一個例句</p><p class="en ex2">${mark({ex:x.ex2})}</p><p class="sm">${esc(x.exz2)}</p>${toNote(x,'ex2')}</div>`:'')+
-  (x.more||[]).map((m,i)=>`<div class="blk"><p class="sm">多生成的用法 ${i+1}</p>${m.use?ul(m.use):''}${m.when?`<p>${esc(m.when)}</p>`:''}${m.ex?`<p class="en ex2">${mark(m)}</p><p class="sm">${esc(m.exz)}</p>`:''}${m.src?`<p class="sm">例句：Tatoeba（CC BY 2.0）${m.mt?'，中文是機器翻譯，僅供參考':''}</p>`:''}<div class="acts" style="display:flex;gap:8px">${toNote(x,i)}<button class="mini" style="border-color:transparent;color:var(--sub)" data-a="unmore" data-b="${i}">不要這個</button></div></div>`).join('')+
+  (x.more||[]).map((m,i)=>`<div class="blk"><p class="sm">多生成的用法 ${i+1}</p>${m.use?ul(m.use):''}${m.when?`<p>${esc(m.when)}</p>`:''}${m.ex?`<p class="en ex2">${mark(m)}</p><p class="sm">${esc(m.exz)}</p>`:''}${m.src?`<p class="sm">${[m.use&&'搭配：Datamuse',m.ex&&'例句：Tatoeba（CC BY 2.0）'].filter(Boolean).join('、')}${m.mt?'，中文有機器翻譯，僅供參考':''}</p>`:''}<div class="acts" style="display:flex;gap:8px">${toNote(x,i)}<button class="mini" style="border-color:transparent;color:var(--sub)" data-a="unmore" data-b="${i}">不要這個</button></div></div>`).join('')+
   (ask||net?`<div class="blk"><button data-a="${ask&&!x.use&&!x.e?'ask':'more'}" ${asking?'disabled':''}>${asking==x.w?(ask?'Claude 正在寫…':'正在找…'):ask&&!x.use&&!x.e?'請 Claude 補用法和例句':'再多生成一些用法'}</button></div>`:'')+
   `<label class="sm" for="note">我的筆記（自動儲存，會收進今天的筆記）</label><textarea id="note" class="nt" data-w="${esc(x.w)}" placeholder="自己寫，或按上面的「放進筆記」">${esc(x.mine||'')}</textarea></div>`;
 const info=x=>`<p class="zh">${esc(x.zh)} <span class="pos">${esc(x.pos)}</span></p>`+
@@ -14569,38 +14569,63 @@ const net=/^http/.test(location.protocol)&&!self.claude;
 const BAD=/\b(sex\w*|fuck\w*|shit\w*|bitch\w*|rap(e|ed|ist)|suicid\w*|kill(ed|s|ing)? (him|her|my|your)sel\w*|porn\w*|naked|whore|damn|nazi\w*|terroris\w*)\b/i;
 const getJ=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}};
 function boxed(text,w){ // 把句中的單字（含變化形）用 [ ] 框起來，找不到就不用這句
+  if(/ /.test(w)){ // 片語：第一個字可以變化，例如 put off → putting off
+    const [a,...b]=w.replace(/^be /,'').split(' '),q=a.toLowerCase(),v=[q,q+'(?:s|es|ed|d|ing)',q.replace(/e$/,'')+'ing',q+q.slice(-1)+'(?:ed|ing)',q.replace(/y$/,'')+'ie[sd]',...Object.keys(IRR).filter(k=>IRR[k].includes(q))];
+    const m=new RegExp(`\\b(?:${v.join('|')})${b.map(t=>' '+t.replace(/[^\w'-]/g,'')).join('')}\\b`,'i').exec(text);
+    return m?text.slice(0,m.index)+'['+m[0]+']'+text.slice(m.index+m[0].length):'';
+  }
   const q=w.toLowerCase(),e=q.replace(/[^a-z' -]/g,''),irr=Object.keys(IRR).filter(k=>IRR[k].includes(q));
   const stem=/[ -]/.test(e)||e.length<4?e:e.replace(/(e|y)$/,'');
   const m=new RegExp(`\\b(${[...irr,e].join('|')}|${stem}(?:e|y|s|es|ed|d|ing|ied|ies|er|est|${e.slice(-1)}ed|${e.slice(-1)}ing)?|${e}(?:s|ed|ing))\\b`,'i').exec(text);
   return m?text.slice(0,m.index)+'['+m[0]+']'+text.slice(m.index+m[0].length):'';
 }
+const zhTW=async t=>{ // MyMemory 機器翻譯
+  const d=await getJ('https://api.mymemory.translated.net/get?langpair=en|zh-TW&q='+encodeURIComponent(t)).catch(()=>null);
+  if(d?.responseStatus!=200||d.quotaFinished)return '';
+  const z=String((d.matches||[]).find(m=>m['created-by']=='MT!')?.translation||d.responseData?.translatedText||'').replace(/[。.]$/,/[.!?]$/.test(t)?'。':'');
+  return /[\u4e00-\u9fff]/.test(z)?z:''};
+const knowSet=()=>new Set([...every().map(y=>y.w.toLowerCase()),...'my your his her its our their me him us them mine yours hers ours theirs myself yourself himself herself itself ourselves yourselves themselves this these that those an is am are was were been has had does did'.split(' ')]);
+// 常見搭配：Datamuse 查哪些字最常跟它放在一起，只留單字表裡有的字
+const PREP=new Set('in on at with for to from about into of against between over by'.split(' ')),DULL=new Set('other many such same new first last own several certain few next more most great little old whole various different good bad big small high low much some any one two three second real single particular large long thing things way ways lot people man men time times year years day part kind sort'.split(' '));
+async function colloc(x,know,had){
+  const w=x.w,p=x.pos,dm=k=>getJ(`https://api.datamuse.com/words?max=80&md=p&${k}=`+encodeURIComponent(w)).catch(()=>[]);
+  if(/ /.test(w)){ // 片語改找意思相近的字，中文要對得上才用
+    const zs=[...x.zh].filter(z=>/[\u4e00-\u9fff]/.test(z)&&!'的地得不人事一使到有在為和'.includes(z)),y=(await dm('rel_syn')).map(d=>find(d.word)).filter(y=>y&&y.w!=w&&zs.some(z=>y.zh.includes(z))&&!(had+(x.when||'')).includes(y.w));
+    return y.slice(0,3).map(y=>({t:y.w,z:'（意思相近）'+y.zh}));
+  }
+  const ok=y=>/^[a-z]{3,}$/.test(y)&&!DULL.has(y)&&!FN.has(y)&&!BAD.test(y)&&y!=w.toLowerCase()&&bases(y).some(b=>know.has(b)),tg=(d,t)=>(d.tags||[]).includes(t),jobs=[];
+  const nx=dm('rel_bga');
+  if(/\bn\./.test(p))jobs.push(dm('rel_jjb').then(a=>a.filter(d=>ok(d.word)&&d.tags?.[0]=='adj').map(d=>d.word+' '+w)),nx.then(a=>a.filter(d=>ok(d.word)&&d.tags?.[0]=='n').map(d=>w+' '+d.word)));
+  if(/adj\./.test(p))jobs.push(dm('rel_jja').then(a=>a.filter(d=>ok(d.word)&&d.tags?.[0]=='n').map(d=>w+' '+d.word)));
+  if(/\bv\./.test(p))jobs.push(nx.then(a=>a.filter(d=>/^[a-z]+$/.test(d.word)).slice(0,9).filter(d=>PREP.has(d.word)&&!/^(of|by)$/.test(d.word)).slice(0,2).map(d=>w+' '+d.word)),nx.then(a=>a.filter(d=>ok(d.word)&&d.tags?.[0]=='n'&&/[^s]s$/.test(d.word)).map(d=>w+' '+d.word)),dm('rel_bgb').then(a=>a.filter(d=>ok(d.word)&&/ly$/.test(d.word)&&tg(d,'adv')).map(d=>d.word+' '+w)));
+  if(/adv\./.test(p))jobs.push(nx.then(a=>a.filter(d=>ok(d.word)&&d.tags?.[0]=='adj').map(d=>w+' '+d.word)));
+  const L=await Promise.all(jobs),o=[];
+  for(let i=0;o.length<3&&i<40;i++)for(const a of L)if(a[i]&&o.length<3&&!o.includes(a[i])&&![had,o.join('；')].some(h=>h.includes(a[i].toLowerCase().replace(/s$/,''))))o.push(a[i]);
+  return (await Promise.all(o.map(async t=>({t,z:await zhTW(t)})))).filter(c=>c.z);
+}
+async function moreEx(x,know,cs){
+  const seen=new Set([x.ex,x.ex2,...(x.more||[]).map(m=>m.ex),...(N[x.w]?.skip||[])].map(plain)),base='https://api.tatoeba.org/unstable/sentences?lang=eng&sort=relevance&limit=40&word_count=5-14&q='+encodeURIComponent('"'+x.w.replace(/^be /,'')+'"');
+  const pick=d=>(d.data||[]).filter(s=>s.text&&!seen.has(s.text)&&!BAD.test(s.text)).map(s=>{
+    const z=(s.translations||[]).flat().find(z=>z.lang=='cmn'&&z.script=='Hant'&&z.is_direct);return {ex:boxed(s.text,x.w),en:s.text,exz:z?.text||''}}).filter(s=>s.ex);
+  let c=pick(await getJ(base+'&trans:lang=cmn'));
+  if(c.length<6){const h=new Set(c.map(s=>s.en));c=[...c,...pick(await getJ(base)).filter(s=>!h.has(s.en))]}
+  // 好懂的排前面：生字少、中文意思對得上、有現成翻譯、剛好用到上面的搭配。生字兩個以上或有引號的不用
+  const mean=x.zh.split(/[；、，()（）…]/).map(z=>z.replace(/[的地]$/,'')).filter(z=>z.length>1);
+  const hard=t=>(t.replace(/\b[a-z]+n't\b|'(s|re|ve|ll|d|m)\b/gi,'').match(/[A-Za-z]+/g)||[]).filter((w,i)=>w.length>2&&!(i&&/^[A-Z]/.test(w))&&!/^(tom|mary|john)$/i.test(w)&&!bases(w.toLowerCase()).some(b=>know.has(b))).length;
+  for(const s of c)s.k=hard(s.en)*2-(s.exz?1:0)-(mean.some(z=>s.exz.includes(z))?2:0)+(s.exz&&!mean.some(z=>s.exz.includes(z))?1.5:0)-(cs.some(k=>s.en.toLowerCase().includes(k.t))?2:0);
+  c=c.filter(s=>!/["“”]/.test(s.en)&&hard(s.en)<2).sort((a,b)=>a.k-b.k);
+  const bag=t=>new Set(t.toLowerCase().match(/[a-z']+/g)||[]),old=[...seen].filter(Boolean).map(bag),o=[],same=(a,b)=>[...a].filter(w=>b.has(w)).length/new Set([...a,...b]).size>.6;
+  for(const s of c){const g=bag(s.en);if(old.some(o=>same(g,o)))continue;old.push(g);o.push(s);if(o.length==2)break}
+  for(const s of o)if(!s.exz){s.exz=await zhTW(s.en);s.mt=1}
+  return o;
+}
 async function moreNet(x){
-  try{
-    const seen=new Set([x.ex,x.ex2,...(x.more||[]).map(m=>m.ex),...(N[x.w]?.skip||[])].map(plain)),base='https://api.tatoeba.org/unstable/sentences?lang=eng&sort=relevance&limit=40&word_count=5-14&q='+encodeURIComponent('"'+x.w+'"');
-    const pick=d=>(d.data||[]).filter(s=>s.text&&!seen.has(s.text)&&!BAD.test(s.text)).map(s=>{
-      const z=(s.translations||[]).flat().find(z=>z.lang=='cmn'&&z.script=='Hant'&&z.is_direct);return {ex:boxed(s.text,x.w),en:s.text,exz:z?.text||''}}).filter(s=>s.ex);
-    let c=pick(await getJ(base+'&trans:lang=cmn'));
-    if(c.length<6){const h=new Set(c.map(s=>s.en));c=[...c,...pick(await getJ(base)).filter(s=>!h.has(s.en))]}
-    if(!c.length)return '找不到更多例句了，可以自己寫在筆記裡';
-    // 好懂的排前面：生字少、中文意思對得上、有現成翻譯。生字兩個以上或有引號的不用
-    const know=new Set([...all().map(y=>y.w.toLowerCase()),...'my your his her its our their me him us them mine yours hers ours theirs myself yourself himself herself itself ourselves yourselves themselves this these that those an is am are was were been has had does did'.split(' ')]),mean=x.zh.split(/[；、，()（）…]/).map(z=>z.replace(/[的地]$/,'')).filter(z=>z.length>1);
-    const hard=t=>(t.replace(/\b[a-z]+n't\b|'(s|re|ve|ll|d|m)\b/gi,'').match(/[A-Za-z]+/g)||[]).filter((w,i)=>w.length>2&&!(i&&/^[A-Z]/.test(w))&&!/^(tom|mary|john)$/i.test(w)&&!bases(w.toLowerCase()).some(b=>know.has(b))).length;
-    for(const s of c)s.k=hard(s.en)*2-(s.exz?1:0)-(mean.some(z=>s.exz.includes(z))?2:0)+(s.exz&&!mean.some(z=>s.exz.includes(z))?1.5:0);
-    c=c.filter(s=>!/["“”]/.test(s.en)&&hard(s.en)<2).sort((a,b)=>a.k-b.k);
-    if(!c.length)return '找不到更多適合的例句了，可以自己寫在筆記裡';
-    const out=[];
-    const bag=t=>new Set(t.toLowerCase().match(/[a-z']+/g)||[]),old=[...seen].filter(Boolean).map(bag),pickd=[];
-    const same=(a,b)=>[...a].filter(w=>b.has(w)).length/new Set([...a,...b]).size>.6;
-    for(const s of c){const g=bag(s.en);if(old.some(o=>same(g,o)))continue;old.push(g);pickd.push(s);if(pickd.length==2)break}
-    if(!pickd.length)return '找不到更多不一樣的例句了，可以自己寫在筆記裡';
-    for(const s of pickd){
-      let mt=0;
-      if(!s.exz){const t=await getJ('https://api.mymemory.translated.net/get?langpair=en|zh-TW&q='+encodeURIComponent(s.en)).catch(()=>null);
-        if(t?.responseStatus==200&&!t.quotaFinished){s.exz=String(t.responseData?.translatedText||'');mt=1}}
-      out.push({use:'',when:'',ex:s.ex,exz:s.exz,src:'tatoeba',...(mt?{mt}:{})});
-    }
-    const n=N[x.w]||{};N[x.w]={...n,more:[...(n.more||[]),...out],t:Date.now()};put('n',N);reset();push('','notes');return '';
-  }catch{return '這次沒有找到，檢查網路後再按一次'}
+  const know=knowSet(),had=[x.use,...(x.more||[]).map(m=>m.use),...(N[x.w]?.skip||[])].filter(Boolean).join('；').toLowerCase();
+  const cs=await colloc(x,know,had).catch(()=>[]);let fail=0;const ex=await moreEx(x,know,cs).catch(()=>{fail=1;return []});
+  if(!cs.length&&!ex.length)return fail?'這次沒有找到，檢查網路後再按一次':'找不到更多用法了，可以自己寫在筆記裡';
+  const out=[{use:cs.map(c=>c.t+' '+c.z).join('；'),when:'',ex:ex[0]?.ex||'',exz:ex[0]?.exz||'',src:'net',...(ex[0]?.mt||cs.length&&!/ /.test(x.w)?{mt:1}:{})}];
+  if(ex[1])out.push({use:'',when:'',ex:ex[1].ex,exz:ex[1].exz,src:'net',...(ex[1].mt?{mt:1}:{})});
+  const n=N[x.w]||{};N[x.w]={...n,more:[...(n.more||[]),...out],t:Date.now()};put('n',N);reset();push('','notes');return '';
 }
 async function explain(){
   const x=cur();if(!x||asking)return;asking=x.w;draw();let err='';
@@ -14852,7 +14877,7 @@ const act={
   ask:explain,more,pdf,
   tonote(e){const x=cur();if(!x)return;const k=e.dataset.b,t=blockText(x,/^\d+$/.test(k)?+k:k),m=(x.mine||'').trimEnd();setNote(x.w,m?m+'\n\n'+t:t);draw()},
   unmore(e){const x=cur(),n=x&&N[x.w];if(!n)return;const off=x.more.length-(n.more||[]).length,i=+e.dataset.b;
-    if(i<off){const {use,when,ex,exz,...k}=n;N[x.w]={...k,t:Date.now()}}else N[x.w]={...n,more:n.more.filter((_,j)=>j!=i-off),skip:[...(n.skip||[]),plain(n.more[i-off].ex)].slice(-40),t:Date.now()};
+    if(i<off){const {use,when,ex,exz,...k}=n;N[x.w]={...k,t:Date.now()}}else N[x.w]={...n,more:n.more.filter((_,j)=>j!=i-off),skip:[...(n.skip||[]),plain(n.more[i-off].ex),n.more[i-off].use].filter(Boolean).slice(-60),t:Date.now()};
     put('n',N);reset();push('','notes');draw()},
   open(e){const w=e.dataset.b;backY=scrollY;$('q').value=w;search(w);L=w;draw();scrollTo(0,0)},
   towrong(){setView('wrong');scrollTo(0,0)},study(){setView('study');scrollTo(0,0)},
