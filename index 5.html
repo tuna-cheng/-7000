@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>學測 7000 單產生器</title>
-<meta name="claude:search" content="學測 7000 單產生器，收錄大考中心新版六千詞條，分第 1 到 6 級：選級數或目標、測程度，或選單元、字根、主題和數量，隨機抽出一組單字，用翻卡、選擇題、拼字填空或清單來背。每個字有用法區，可看搭配、什麼時候用，也能寫自己的筆記；會記住不熟的字，可用英文或中文搜尋單字意思，也能貼上自己的單字。畫面像粉紅色的電腦答案卡。GSAT vocabulary flashcards and quiz, similar to Quizlet or Anki.">
+<meta name="claude:search" content="學測 7000 單產生器，收錄大考中心新版六千詞條，分第 1 到 6 級：選級數或目標、測程度，或選單元、字根、主題和數量，隨機抽出一組單字，用翻卡、選擇題、拼字填空或清單來背。每個字有用法區，可看搭配、什麼時候用，也能寫自己的筆記，有錯題專區和考前筆記，可匯出 PDF；會記住不熟的字，可用英文或中文搜尋單字意思，也能貼上自己的單字。畫面像粉紅色的電腦答案卡。GSAT vocabulary flashcards and quiz, similar to Quizlet or Anki.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&display=swap');
 :root{color-scheme:light dark;--bg:light-dark(#fde3e6,#2a1118);--card:light-dark(#fffafa,#3a1a23);--ink:light-dark(#2b1a1f,#fdeef0);--sub:light-dark(#74505a,#d9aab4);--line:light-dark(#e58a9b,#8b4656);--red:light-dark(#c4214a,#ff7f99);--on:light-dark(#fff,#2a1118);--lead:light-dark(#3b3a40,#e9e4e6);--ok:light-dark(#1d6b54,#7fd9b8)}
@@ -33,6 +33,18 @@ nav button{border:0;border-radius:0;padding:6px 2px}nav [aria-pressed=true]{back
 </style>
 <header><h1>學測 7000 單產生器</h1><p id="stat"></p></header>
 <style>
+#views{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;border-color:var(--red);border-width:2px}#views button{font-weight:700}#views [aria-pressed=true]{background:var(--red);color:var(--on)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.seg [aria-pressed=true]{border:2.5px solid var(--red);font-weight:700}.seg select{font-size:16px}
+#stage h2{font-size:22px;margin:0}.prac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.li .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.acts button,.use button{font-size:15px}
+.cnt{color:var(--red);font-weight:700;font-size:14px}
+.pdf{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:16px}.pdf p{margin:6px 0 0}.pdf label{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:16px}.pdf input,.seg input{min-height:0;width:20px;height:20px;accent-color:var(--red)}
+.seg label{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.blk{border-top:1.5px dashed var(--line);padding:8px 0 10px}.blk:first-of-type{border:0;padding-top:0}.blk p{margin:4px 0}
+textarea.nt{field-sizing:content;min-height:72px}
+</style>
+<nav id="views" aria-label="功能"><button data-w="study">背單字</button><button data-w="wrong">錯題專區</button><button data-w="notes">我的筆記</button></nav>
+<style>
 #find{display:flex;gap:8px;margin:14px 0}#q{flex:1;font-size:18px;background:var(--card)}#q::-webkit-search-cancel-button{display:none}
 .res{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;margin-top:8px}.res .en{font-size:19px;font-weight:700}.res span:last-child{color:var(--sub);font-size:15px}
 </style>
@@ -50,7 +62,7 @@ nav button{border:0;border-radius:0;padding:6px 2px}nav [aria-pressed=true]{back
 <div id="goal"><button data-g="12">打基礎</button><button data-g="34">學測重點</button><button data-g="56">衝高分</button><button data-t>測程度</button></div></section>
 <div id="set">
 <label>範圍<select id="scope"></select></label>
-<label>抽哪些<select id="src"><option value="all">全部</option><option value="new">沒背過</option><option value="bad">不熟的</option></select></label>
+<label>抽哪些<select id="src"><option value="all">全部</option><option value="new">沒背過</option><option value="bad">錯題</option></select></label>
 <label>數量<select id="num"><option>10</option><option>20</option><option>30</option><option>50</option></select></label>
 <button class="go" id="gen">產生一組新單字</button></div>
 <nav id="tabs" aria-label="練習方式"><button data-m="card">翻卡</button><button data-m="pick">選擇題</button><button data-m="spell">拼字</button><button data-m="list">清單</button></nav>
@@ -95,7 +107,7 @@ textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radiu
 <button id="add" class="go">加入</button> <span id="addmsg" role="status"></span><div id="mine"></div></details>
 <p class="sm" id="save">進度存在這台裝置的瀏覽器，清除瀏覽資料就會不見</p>
 <p class="sm">單字與級數：財團法人大學入學考試中心基金會《高中英文參考詞彙表（111 學年度起適用）》，著作權屬該基金會，僅供非營利學習。「補充字」是 91 年版列出、新版沒有單獨列的字。中文意思不是官方提供：來自 GitHub 上 mahavivo/english-wordlists 的整理檔和 Claude 補寫，有疑問請以字典為準。</p>
-<p class="sm">例句整理自 <a href="https://github.com/kenny17go/highschool-english-7000" target="_blank" rel="noopener">highschool-english-7000</a>（MIT，AI 撰寫）和 <a href="https://github.com/syusuke520/phrase-ledger-toeic-words" target="_blank" rel="noopener">片語帳</a>（CC BY-SA 4.0，已挑選並標出單字，這部分同樣以 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 釋出）。用法由 Claude 撰寫，部分片語和近義字說明取自 <a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT</a>（MIT）並轉成繁體。</p>
+<p class="sm">例句整理自 <a href="https://github.com/kenny17go/highschool-english-7000" target="_blank" rel="noopener">highschool-english-7000</a>（MIT，AI 撰寫）和 <a href="https://github.com/syusuke520/phrase-ledger-toeic-words" target="_blank" rel="noopener">片語帳</a>（CC BY-SA 4.0，已挑選並標出單字，這部分同樣以 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 釋出）。用法由 Claude 撰寫，部分片語和近義字說明取自 <a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT</a>（MIT）並轉成繁體。多生成的例句來自 <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>（CC BY 2.0），沒有繁體翻譯的由 MyMemory 機器翻譯。</p>
 <p class="sm" id="hits" hidden></p>
 </main>
 
@@ -14292,7 +14304,7 @@ const put=(k,v)=>{try{localStorage.setItem('gsat7000-'+k,JSON.stringify(v))}catc
 // P: 單字 -> {s:1 記住 / -1 不熟, t:時間}   O: 自己的單字 -> {zh,t,del}
 let P=read('p',{}),O=read('o',{});
 let S=Object.assign({mode:'card',deck:[],at:0,res:{},opts:null,pick:null,spell:null,flip:false,hide:false},read('s',{}));
-let tts=null;
+let tts=null,dl=null;
 let N=read('n',{}),ask=null,asking='';
 let all_=null,map_=null;
 const own=()=>Object.entries(O).filter(([,v])=>!v.del).map(([w,v])=>({w,pos:v.pos||'',zh:v.zh,hint:'',ex:'',exz:'',g:-1}));
@@ -14334,25 +14346,38 @@ function choices(x){
   const o=mix(all().filter(y=>y.w!=x.w&&!cut(y.zh).some(z=>mine.has(z)))),same=o.filter(y=>y.pos.split('/')[0]==p0&&(y.lv??0)==(x.lv??0));
   return mix([x,...new Set([...same,...o])].slice(0,4)).map(y=>y.w);
 }
+// n：累計答錯幾次。舊資料沒有 n，標成不熟的就算 1 次
+const miss=w=>P[w]?.n??(P[w]?.s==-1?1:0);
 function grade(ok){
   const w=S.deck[S.at];S.last={w,p:P[w]||null};S.res[w]=ok?1:-1;
-  P[w]={s:ok?1:-1,t:Date.now()};put('p',P);push(w);
+  P[w]={s:ok?1:-1,t:Date.now(),n:miss(w)+(ok?0:1)};put('p',P);push(w);
 }
 function next(){S.at++;fresh();draw()}
 
 // ---- 畫面 ----
 const tag=x=>x.lv?`第 ${x.lv} 級`:x.lv===0?'補充字':'';
 const say=w=>`<button class="say" data-say="${esc(w)}" aria-label="唸 ${esc(w)}">發音</button>`;
+// 用法分成一塊一塊，每塊都能自己決定要不要放進筆記
+const plain=t=>String(t||'').replace(/[\[\]]/g,'');
+const lines=t=>String(t||'').split('；').filter(Boolean).map(u=>'・'+u).join('\n');
+const pair=(e,z)=>e?plain(e)+(z?'\n'+z:''):'';
+function blockText(x,k){
+  if(k=='use')return [lines(x.use),x.when].filter(Boolean).join('\n');
+  if(k=='ex')return pair(x.ex,x.exz);
+  if(k=='ex2')return pair(x.ex2,x.exz2);
+  const m=(x.more||[])[k];return m?[lines(m.use),m.when,pair(m.ex,m.exz)].filter(Boolean).join('\n'):'';
+}
+const toNote=(x,k)=>{const t=blockText(x,k);return !t?'':(x.mine||'').includes(t)?'<button disabled>已放進筆記</button>':`<button data-a="tonote" data-b="${k}">＋ 放進筆記</button>`};
+const ul=t=>`<ul>${t.split('；').map(u=>`<li>${esc(u)}</li>`).join('')}</ul>`;
 const usage=x=>`<div class="use"><h2>用法</h2>`+
-  (x.use?`<p class="sm">常見搭配</p><ul>${x.use.split('；').map(u=>`<li>${esc(u)}</li>`).join('')}</ul>`:'')+
-  (x.when?`<p class="sm">什麼時候用、要注意什麼</p><p>${esc(x.when)}</p>`:'')+
-  (x.ex2?`<p class="sm">再看一個例句</p><p class="en ex2">${mark({ex:x.ex2})}</p><p class="sm">${esc(x.exz2)}</p>`:'')+
-  (x.use?(x.more||[]).map(m=>`<div class="more"><ul>${m.use.split('；').map(u=>`<li>${esc(u)}</li>`).join('')}</ul><p>${esc(m.when)}</p><p class="en">${mark(m)}</p><p class="sm">${esc(m.exz)}</p></div>`).join('')+(ask?`<button data-a="more" ${asking?'disabled':''}>${asking==x.w?'Claude 正在寫…':'再多生成一些用法'}</button>`:''):
-   ask?`<button data-a="ask" ${asking?'disabled':''}>${asking==x.w?'Claude 正在寫…':'請 Claude 補用法和例句'}</button>`:x.when||x.ex2?'':x.ex?'<p class="sm">用法請看上面的例句。</p>':'<p class="sm">這個字還沒有內建用法，可以自己寫在下面。</p>')+
-  `<label class="sm" for="note">我的筆記（自動儲存）</label><textarea id="note" data-w="${esc(x.w)}" placeholder="寫下自己查到的用法、老師補充…">${esc(x.mine||'')}</textarea></div>`;
+  (x.use||x.when?`<div class="blk">${x.use?`<p class="sm">常見搭配</p>${ul(x.use)}`:''}${x.when?`<p class="sm">什麼時候用、要注意什麼</p><p>${esc(x.when)}</p>`:''}${toNote(x,'use')}</div>`:'')+
+  (x.ex2?`<div class="blk"><p class="sm">再看一個例句</p><p class="en ex2">${mark({ex:x.ex2})}</p><p class="sm">${esc(x.exz2)}</p>${toNote(x,'ex2')}</div>`:'')+
+  (x.more||[]).map((m,i)=>`<div class="blk"><p class="sm">多生成的用法 ${i+1}</p>${m.use?ul(m.use):''}${m.when?`<p>${esc(m.when)}</p>`:''}${m.ex?`<p class="en ex2">${mark(m)}</p><p class="sm">${esc(m.exz)}</p>`:''}${m.src?`<p class="sm">例句：Tatoeba（CC BY 2.0）${m.mt?'，中文是機器翻譯，僅供參考':''}</p>`:''}<div class="acts" style="display:flex;gap:8px">${toNote(x,i)}<button data-a="unmore" data-b="${i}">不要這個</button></div></div>`).join('')+
+  (ask||net?`<div class="blk"><button data-a="${ask&&!x.use?'ask':'more'}" ${asking?'disabled':''}>${asking==x.w?(ask?'Claude 正在寫…':'正在找…'):ask&&!x.use?'請 Claude 補用法和例句':'再多生成一些用法'}</button></div>`:'')+
+  `<label class="sm" for="note">我的筆記（自動儲存，會收進「我的筆記」）</label><textarea id="note" class="nt" data-w="${esc(x.w)}" placeholder="自己寫，或按上面的「放進筆記」">${esc(x.mine||'')}</textarea></div>`;
 const info=x=>`<p class="zh">${esc(x.zh)} <span class="pos">${esc(x.pos)}</span></p>`+
   (x.hint?`<p class="hint"><b>${/^[a-z]/.test(G[x.g]||'')||N[x.w]?.hint?'拆解':'補充'}</b>　${esc(x.hint)}</p>`:'')+
-  (x.ex?`<p class="ex en">${mark(x)}</p><p class="sm">${esc(x.exz)}</p>`:'')+usage(x);
+  (x.ex?`<p class="ex en">${mark(x)}</p><p class="sm">${esc(x.exz)}</p><div class="use" style="background:none;padding:0">${toNote(x,'ex')}</div>`:'')+usage(x);
 // ---- 級數 ----
 function drawLv(){
   const c={},k={};for(const x of all())if(x.lv){c[x.lv]=(c[x.lv]||0)+1;if(P[x.w]?.s==1)k[x.lv]=(k[x.lv]||0)+1}
@@ -14413,7 +14438,7 @@ function drawFind(){
   const {hit,list}=lookup();if(!L&&hit)L=hit.w;
   const x=L&&find(L),en=/^[a-z][a-z' \-]*$/i.test(Q),p=x&&P[x.w]?.s;
   const dict=w=>`<a href="https://dictionary.cambridge.org/dictionary/english-chinese-traditional/${encodeURIComponent(w.toLowerCase())}" target="_blank" rel="noopener">查劍橋字典</a>`;
-  $('stage').innerHTML=(x?`<div class="top"><span>${x.w.toLowerCase()!=Q.toLowerCase()&&hit==x?esc(Q)+' 的原形　':''}${tag(x)}</span>${say(x.w)}</div><div class="mid" style="flex:none"><p class="w en">${esc(x.w)}</p>${info(x)}<p>${dict(x.w)}</p></div><div class="row"><button class="${p==-1?'':'go'} full" data-a="star" ${p==-1?'disabled':''}>${p==-1?'已在「不熟的」裡':'加入不熟，之後複習'}</button></div>`:
+  $('stage').innerHTML=(x?`<div class="top"><span>${x.w.toLowerCase()!=Q.toLowerCase()&&hit==x?esc(Q)+' 的原形　':''}${tag(x)}</span>${say(x.w)}</div><div class="mid" style="flex:none"><p class="w en">${esc(x.w)}</p>${info(x)}<p>${dict(x.w)}</p></div><div class="row"><button class="${p==-1?'':'go'} full" data-a="star" ${p==-1?'disabled':''}>${p==-1?'已在錯題專區':'加入錯題專區'}</button></div>`:
     en?`<div class="mid" style="flex:none"><p class="zh">單字表裡沒有「${esc(Q)}」</p>${qmsg?`<p class="no">${esc(qmsg)}</p>`:''}${ask?`<p><button class="go" data-a="query" ${asking?'disabled':''}>${asking?'Claude 正在查…':'請 Claude 查意思和用法'}</button></p><p class="sm">查到後會存進「我的單字」</p>`:''}<p>${dict(Q)}</p></div>`:
     list.length?'':`<p class="zh">沒有中文意思包含「${esc(Q)}」的單字</p><p class="sm">換一個說法試試，例如「高興」改成「快樂」。</p>`)+
     (list.length?`<p class="sm" style="margin:16px 0 0">${x||en?'相近的單字':'符合的單字'}</p>`+list.filter(y=>y!=x).map(y=>`<button class="res" data-l="${esc(y.w)}"><span class="en">${esc(y.w)}</span><span>${esc(y.zh)}　${tag(y)}</span></button>`).join(''):'');
@@ -14437,12 +14462,13 @@ async function query(){
 }
 function search(v){
   Q=v.trim().replace(/\s+/g,' ');L=null;qmsg='';
-  hideAll(!!Q);$('qx').hidden=!v;draw();
+  hideAll(!!Q||V!='study');$('qx').hidden=!v;draw();
 }
 async function more(){
   const x=cur();if(!x||asking)return;asking=x.w;draw();let err='';
+  if(!ask)return done(await moreNet(x));
   try{
-    const had=[x.use,...(x.more||[]).map(m=>m.use)].join('；');
+    const had=[x.use,...(x.more||[]).map(m=>m.use)].filter(Boolean).join('；');
     const r=await ask.json(`你是台灣高中英文老師。單字：${x.w}（${x.pos}，${x.zh}）。學生已經有這些用法：${had}。請再給不重複的新用法，只回傳 JSON：{"use":"...","when":"...","ex":"...","exz":"..."}。use：2 到 3 個其他常見搭配、片語、句型、其他詞性或字義，附簡短中文，用全形分號「；」隔開；只寫真正常用、確定正確的，沒有新的就給空字串。when：40 字內白話說明這些用在什麼情況。ex：一句 8 到 14 個字的高中程度英文例句，示範其中一個新用法，把句中的該單字用 [ ] 括起來。exz：例句的台灣繁體中文翻譯。`);
     if(r?.use===''){err='這個字常用的用法都列出來了'}
     else{
@@ -14457,6 +14483,35 @@ function done(err){
   asking='';if(Q||!(S.mode=='spell'&&!S.spell))draw();
   const b=err&&document.querySelector('[data-a=ask],[data-a=more]');if(b)b.insertAdjacentText('afterend',' '+err);
 }
+// 沒有 Claude 的網站版：到 Tatoeba 找例句，沒有繁體翻譯的用 MyMemory 翻
+const net=/^http/.test(location.protocol)&&!self.claude;
+const BAD=/\b(sex\w*|fuck\w*|shit\w*|bitch\w*|rap(e|ed|ist)|suicid\w*|kill(ed|s|ing)? (him|her|my|your)sel\w*|porn\w*|naked|whore|damn|nazi\w*|terroris\w*)\b/i;
+const getJ=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}};
+function boxed(text,w){ // 把句中的單字（含變化形）用 [ ] 框起來，找不到就不用這句
+  const q=w.toLowerCase(),e=q.replace(/[^a-z' -]/g,''),irr=Object.keys(IRR).filter(k=>IRR[k].includes(q));
+  const stem=/[ -]/.test(e)||e.length<4?e:e.replace(/(e|y)$/,'');
+  const m=new RegExp(`\\b(${[...irr,e].join('|')}|${stem}(?:e|y|s|es|ed|d|ing|ied|ies|er|est|${e.slice(-1)}ed|${e.slice(-1)}ing)?)\\b`,'i').exec(text);
+  return m?text.slice(0,m.index)+'['+m[0]+']'+text.slice(m.index+m[0].length):'';
+}
+async function moreNet(x){
+  try{
+    const seen=new Set([x.ex,x.ex2,...(x.more||[]).map(m=>m.ex),...(N[x.w]?.skip||[])].map(plain)),base='https://api.tatoeba.org/unstable/sentences?lang=eng&sort=relevance&limit=40&word_count=5-14&q='+encodeURIComponent('"'+x.w+'"');
+    const pick=d=>(d.data||[]).filter(s=>s.text&&!seen.has(s.text)&&!BAD.test(s.text)).map(s=>{
+      const z=(s.translations||[]).flat().find(z=>z.lang=='cmn'&&z.script=='Hant'&&z.is_direct);return {ex:boxed(s.text,x.w),en:s.text,exz:z?.text||''}}).filter(s=>s.ex);
+    let c=pick(await getJ(base+'&trans:lang=cmn'));
+    if(c.length<2){const h=new Set(c.map(s=>s.en));c=[...c,...pick(await getJ(base)).filter(s=>!h.has(s.en))]}
+    if(!c.length)return '找不到更多例句了，可以自己寫在筆記裡';
+    c.sort((a,b)=>!!b.exz-!!a.exz);
+    const out=[];
+    for(const s of c.slice(0,2)){
+      let mt=0;
+      if(!s.exz){const t=await getJ('https://api.mymemory.translated.net/get?langpair=en|zh-TW&q='+encodeURIComponent(s.en)).catch(()=>null);
+        if(t?.responseStatus==200&&!t.quotaFinished){s.exz=String(t.responseData?.translatedText||'');mt=1}}
+      out.push({use:'',when:'',ex:s.ex,exz:s.exz,src:'tatoeba',...(mt?{mt}:{})});
+    }
+    const n=N[x.w]||{};N[x.w]={...n,more:[...(n.more||[]),...out],t:Date.now()};put('n',N);reset();push('','notes');return '';
+  }catch{return '這次沒有找到，檢查網路後再按一次'}
+}
 async function explain(){
   const x=cur();if(!x||asking)return;asking=x.w;draw();let err='';
   try{
@@ -14466,23 +14521,131 @@ async function explain(){
   }catch(e){if(e?.code=='not_granted')ask=null;err=e?.code=='rate_limited'?'用量到上限了，晚點再試':'這次沒有成功，可以再按一次'}
   done(err);
 }
+// ---- 錯題專區和我的筆記 ----
+let V='study',wf=-1,ws='t',wn=60,ns='t',nw=false,nn=60,arm='';
+const FREE='_free'; // 不屬於任何單字的總整理
+function setNote(w,v){N[w]={...N[w],mine:v.slice(0,w==FREE?20000:4000),t:Date.now()};put('n',N);reset();push('','notes')}
+const byAZ=(a,b)=>a.w.toLowerCase()<b.w.toLowerCase()?-1:1;
+const wrongs=f=>all().filter(x=>f==-1?P[x.w]?.s==-1:P[x.w]?.s==1&&P[x.w].n>0).sort((a,b)=>ws=='n'?miss(b.w)-miss(a.w)||P[b.w].t-P[a.w].t:ws=='az'?byAZ(a,b):P[b.w].t-P[a.w].t);
+const noted=()=>all().filter(x=>x.mine?.trim()&&(!nw||P[x.w]?.s==-1)).sort((a,b)=>ns=='az'?byAZ(a,b):ns=='lv'?(a.lv||9)-(b.lv||9)||byAZ(a,b):N[b.w].t-N[a.w].t);
+const sel=(id,v,o)=>`<select data-s="${id}" aria-label="排序">${o.map(([k,t])=>`<option value="${k}" ${k==v?'selected':''}>${t}</option>`).join('')}</select>`;
+const pdfBox=t=>`<div class="pdf"><b>${t}</b><div><label><input type="checkbox" id="pu" checked>附常見搭配</label><label><input type="checkbox" id="pe" checked>附例句</label></div><button class="go" data-a="pdf">匯出 PDF</button><p class="sm" id="pmsg" role="status"></p></div>`;
+const head=x=>`<div class="h"><span class="en">${esc(x.w)}</span><span class="pos">${esc(x.pos)}　${tag(x)}</span>${say(x.w)}</div>`;
+function drawWrong(){
+  const a=wrongs(wf),bad=wrongs(-1).length,ok=wrongs(1).length;
+  $('stage').innerHTML=`<h2>錯題專區</h2><p class="sm" style="margin:4px 0 0">選擇題、拼字答錯，或翻卡按「還不熟」的字會自動收進來。答對一次就移到「已訂正」。</p>
+   <div class="seg"><button data-a="wf" data-b="-1" aria-pressed="${wf==-1}">還沒訂正 ${bad}</button><button data-a="wf" data-b="1" aria-pressed="${wf==1}">已訂正 ${ok}</button>${sel('ws',ws,[['t','最近的在前'],['n','錯最多次在前'],['az','照字母']])}</div>`+
+   (a.length?`<p class="sm" style="margin:0">用這 ${a.length} 個字練習</p><div class="prac" style="margin-top:4px"><button class="go" data-a="prac" data-b="card">翻卡</button><button class="go" data-a="prac" data-b="pick">選擇題</button><button class="go" data-a="prac" data-b="spell">拼字</button></div>${pdfBox('把這份錯題存成 PDF')}`+
+    a.slice(0,wn).map(x=>`<div class="li">${head(x)}<p><b>${esc(x.zh)}</b>　<span class="cnt">${miss(x.w)?`錯 ${miss(x.w)} 次`:'自己加的'}</span></p>${x.ex?`<p class="en">${mark(x)}</p>`:''}${x.mine?`<p class="sm" style="white-space:pre-wrap">筆記：${esc(x.mine)}</p>`:''}<div class="acts"><button data-a="open" data-b="${esc(x.w)}">看用法、寫筆記</button>${wf==-1?`<button data-a="fixed" data-b="${esc(x.w)}">我會了</button>`:''}<button data-a="drop" data-b="${esc(x.w)}">移除</button></div></div>`).join('')+
+    (a.length>wn?`<button data-a="wmore">再顯示 60 個（還有 ${a.length-wn} 個）</button>`:'')
+   :`<div class="mid"><p class="zh">${wf==-1?'目前沒有錯題':'還沒有訂正過的字'}</p><p class="sm">${wf==-1?'去「背單字」做選擇題或拼字，答錯的字會出現在這裡。':'錯題答對一次，就會移到這裡。'}</p></div>`);
+}
+function drawNotes(){
+  const a=noted(),free=N[FREE]?.mine||'';
+  $('stage').innerHTML=`<h2>我的筆記</h2><p class="sm" style="margin:4px 0 0">寫了會自動儲存。考前看這一頁，或匯出 PDF。</p>
+   <label class="sm" for="free" style="margin-top:14px">考前總整理（想寫什麼都可以）</label><textarea id="free" class="nt" data-w="${FREE}" placeholder="例如：容易搞混的字、文法重點…">${esc(free)}</textarea>${pdfBox('把整份筆記存成 PDF')}
+   <div class="seg"><b>單字筆記 ${a.length}</b>${sel('ns',ns,[['t','最近寫的在前'],['lv','照級數'],['az','照字母']])}<label><input type="checkbox" data-s="nw" ${nw?'checked':''}>只看錯題</label></div>`+
+   (a.length?a.slice(0,nn).map(x=>`<div class="li">${head(x)}<p><b>${esc(x.zh)}</b></p><textarea class="nt" data-w="${esc(x.w)}" aria-label="${esc(x.w)} 的筆記">${esc(x.mine)}</textarea><div class="acts"><button data-a="open" data-b="${esc(x.w)}">看完整用法</button><button data-a="clear" data-b="${esc(x.w)}">${arm==x.w?'確定刪除？再按一次':'刪除筆記'}</button></div></div>`).join('')+(a.length>nn?`<button data-a="nmore">再顯示 60 個（還有 ${a.length-nn} 個）</button>`:'')
+   :`<div class="mid"><p class="zh">${nw?'錯題裡還沒有寫筆記的字':'還沒有單字筆記'}</p><p class="sm">看單字答案時，在用法下面按「放進筆記」，或自己寫，就會收進來。</p></div>`);
+}
+function setView(v){V=v;arm='';if(Q){$('q').value='';Q='';L=null;$('qx').hidden=true}if(T){T=null;$('find').hidden=false}hideAll(V!='study');draw()}
+$('views').onclick=e=>{const w=e.target.closest('button')?.dataset.w;if(w)setView(w)};
+
+// ---- 匯出 PDF：先把每頁畫成圖再包成 PDF，中文字才不會變亂碼 ----
+const PW=1240,PH=1754,PM=96,SANS='"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif',SERIF='"STIX Two Text","Times New Roman",serif';
+function layout(blocks){ // blocks: 一組不拆頁的段落；段落 {t:[[文字,字型,顏色]],lh,gap,x}
+  const c=document.createElement('canvas').getContext('2d'),pages=[[]];let y=PM;const bottom=PH-PM-20;
+  for(const b of blocks){
+    const out=[];
+    for(const p of b){
+      const x0=PM+(p.x||0),max=PW-PM;let line=[],x=x0,first=true;
+      const flush=()=>{out.push({line,lh:p.lh,gap:first?p.gap||0:0});first=false;line=[];x=x0};
+      for(const [text,font,color] of p.t){c.font=font;
+        for(const tk of String(text).match(/\n|[A-Za-z0-9'’.,!?;:()\-\/]+|\s+|[^]/gu)||[]){
+          if(tk=='\n'){flush();continue}
+          let w=c.measureText(tk).width;
+          if(x+w>max&&line.length&&!/^[，。；、！？：」）]$/.test(tk)){flush();if(/^\s+$/.test(tk))continue}
+          if(w>max-x0){for(const ch of tk){const cw=c.measureText(ch).width;if(x+cw>max)flush();line.push([ch,x,font,color]);x+=cw}continue}
+          line.push([tk,x,font,color]);x+=w;
+        }}
+      flush();
+    }
+    const h=out.reduce((a,l)=>a+l.lh+l.gap,0);
+    if(y+h>bottom&&y>PM&&h<bottom-PM){pages.push([]);y=PM}
+    for(const l of out){if(y+l.gap+l.lh>bottom){pages.push([]);y=PM}else y+=l.gap;pages.at(-1).push({y:y+l.lh*.74,line:l.line});y+=l.lh}
+  }
+  return pages;
+}
+async function makePdf(title,blocks,tick){
+  try{await Promise.race([Promise.all([document.fonts.load('700 40px "STIX Two Text"'),document.fonts.load('500 27px "STIX Two Text"')]),new Promise(r=>setTimeout(r,3000))])}catch{}
+  const pages=layout(blocks),cv=document.createElement('canvas');cv.width=PW;cv.height=PH;const c=cv.getContext('2d');
+  const enc=new TextEncoder(),parts=[],off=[];let len=0;
+  const put=d=>{const b=typeof d=='string'?enc.encode(d):d;parts.push(b);len+=b.length},obj=(i,f)=>{off[i]=len;put(i+' 0 obj\n');f();put('\nendobj\n')};
+  put('%PDF-1.4\n');
+  obj(1,()=>put('<</Type/Catalog/Pages 2 0 R>>'));
+  obj(2,()=>put(`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`));
+  for(let i=0;i<pages.length;i++){
+    tick?.(i+1,pages.length);
+    c.fillStyle='#fff';c.fillRect(0,0,PW,PH);
+    for(const l of pages[i])for(const [t,x,f,k] of l.line){c.font=f;c.fillStyle=k;c.fillText(t,x,l.y)}
+    c.font='20px '+SANS;c.fillStyle='#777';c.fillText(title,PM,PH-56);const n=`${i+1} / ${pages.length}`;c.fillText(n,PW-PM-c.measureText(n).width,PH-56);
+    const jpg=new Uint8Array(await (await new Promise((r,j)=>cv.toBlob(b=>b?r(b):j(0),'image/jpeg',.88))).arrayBuffer()),k=3+i*3,ct='q 595 0 0 842 0 0 cm /I Do Q';
+    obj(k,()=>put(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${k+2} 0 R>>>>/Contents ${k+1} 0 R>>`));
+    obj(k+1,()=>put(`<</Length ${ct.length}>>stream\n${ct}\nendstream`));
+    obj(k+2,()=>{put(`<</Type/XObject/Subtype/Image/Width ${PW}/Height ${PH}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>stream\n`);put(jpg);put('\nendstream')});
+  }
+  const x=len,n=3+pages.length*3;
+  put(`xref\n0 ${n}\n0000000000 65535 f \n`+Array.from({length:n-1},(_,i)=>String(off[i+1]).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size ${n}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+  return {blob:new Blob(parts,{type:'application/pdf'}),pages:pages.length};
+}
+function wordBlock(x,o){
+  const INK='#1c1c1c',SUB='#555',RED='#b81c42',b=[{t:[[x.w,'700 38px '+SERIF,INK],['　'+x.pos+'　'+tag(x),'22px '+SANS,SUB],...(o.n&&miss(x.w)?[[`　錯 ${miss(x.w)} 次`,'700 22px '+SANS,RED]]:[])],lh:50,gap:26},{t:[[x.zh,'700 27px '+SANS,INK]],lh:40}];
+  if(o.use&&x.use)b.push({t:[[x.use,'24px '+SANS,INK]],lh:36,gap:4,x:20});
+  if(o.ex&&x.ex){b.push({t:x.ex.split(/(\[.+?\])/).filter(Boolean).map(t=>t[0]=='['?[t.slice(1,-1),'700 27px '+SERIF,RED]:[t,'500 27px '+SERIF,INK]),lh:38,gap:4,x:20});if(x.exz)b.push({t:[[x.exz,'22px '+SANS,SUB]],lh:32,x:20})}
+  if(x.mine?.trim())b.push({t:[['筆記','700 22px '+SANS,RED]],lh:34,gap:6,x:20},{t:[[x.mine.trim(),'24px '+SANS,INK]],lh:36,x:20});
+  return b;
+}
+let pdfUrl='';
+async function pdf(e){
+  if(e.disabled)return;const m=$('pmsg'),wrong=V=='wrong',a=wrong?wrongs(wf):noted(),free=wrong?'':(N[FREE]?.mine||'').trim();
+  if(!a.length&&!free){m.textContent='還沒有內容可以匯出，先寫一點筆記';return}
+  const d=new Date(),day=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,title=wrong?'學測單字錯題':'學測單字筆記',o={use:$('pu').checked,ex:$('pe').checked,n:wrong};
+  const blocks=[[{t:[[title,'700 48px '+SANS,'#1c1c1c']],lh:66},{t:[[`${day}　共 ${a.length} 個單字`,'22px '+SANS,'#555']],lh:34}]];
+  if(free)blocks.push([{t:[['考前總整理','700 28px '+SANS,'#b81c42']],lh:42,gap:24}],...free.split('\n').map(l=>[{t:[[l||' ','25px '+SANS,'#1c1c1c']],lh:38}]));
+  for(const x of a)blocks.push(wordBlock(x,o));
+  e.disabled=true;m.textContent='製作中…';
+  try{
+    const {blob,pages}=await makePdf(title,blocks,(i,n)=>{m.textContent=`製作中… ${i} / ${n} 頁`}),name=`${title}-${day}.pdf`;
+    if(self.claude){
+      if(!dl)throw 0;await dl.save({filename:name,data:blob});m.textContent=`已匯出，共 ${pages} 頁`;
+    }else{
+      if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=URL.createObjectURL(blob);
+      const l=document.createElement('a');l.href=pdfUrl;l.download=name;l.textContent='打開 PDF';
+      m.textContent=`做好了，共 ${pages} 頁。沒有自動下載的話，按這裡：`;m.append(l);l.click();
+    }
+  }catch(x){m.textContent=self.claude&&!dl?'要登入 Claude 才能從這裡下載 PDF':/declin|cancel|denied/i.test(x?.code||'')?'已取消':'這次沒有成功，可以再按一次'}
+  e.disabled=false;
+}
+
 function draw(){
   put('s',S);
   const A=all(),k=A.filter(x=>P[x.w]?.s==1).length,b=A.filter(x=>P[x.w]?.s==-1).length;
-  $('stat').textContent=`共 ${A.length} 字　記住 ${k}　不熟 ${b}`;
+  $('stat').textContent=`共 ${A.length} 字　記住 ${k}　錯題 ${b}`;
   for(const e of $('tabs').children)e.setAttribute('aria-pressed',e.dataset.m==S.mode);
   $('dots').innerHTML=S.mode=='list'?'':S.deck.map((w,i)=>`<i class="${S.res[w]==1?'y':S.res[w]==-1?'n':''}${i==S.at?' at':''}"></i>`).join('');
-  drawLv();if(Q)return drawFind();if(T)return drawTest();
+  const nb=A.filter(x=>x.mine?.trim()).length;
+  for(const e of $('views').children){e.setAttribute('aria-pressed',e.dataset.w==V);e.textContent=e.dataset.w=='wrong'?`錯題專區${b?' '+b:''}`:e.dataset.w=='notes'?`我的筆記${nb?' '+nb:''}`:'背單字'}
+  drawLv();if(Q)return drawFind();if(T)return drawTest();if(V=='wrong')return drawWrong();if(V=='notes')return drawNotes();
   const n=S.deck.length,x=find(S.deck[S.at]),st=$('stage');
   const top=r=>`<div class="top"><span>${S.at+1} / ${n}　${x?tag(x):''}</span>${r}</div>`;
   if(!n){
-    st.innerHTML=`<div class="mid"><p class="zh">這個條件下沒有單字</p><p>${$('src').value=='bad'?'還沒有標成「不熟」的字。先背一輪，答錯的字就會出現在這裡。':$('scope').value=='own'?'到下面「加入自己的單字」貼上你的單字。':'這個範圍都背過了，換一個範圍，或把「抽哪些」改成全部。'}</p></div>`;
+    st.innerHTML=`<div class="mid"><p class="zh">這個條件下沒有單字</p><p>${$('src').value=='bad'?'目前沒有錯題。先背一輪，答錯的字就會出現在這裡。':$('scope').value=='own'?'到下面「加入自己的單字」貼上你的單字。':'這個範圍都背過了，換一個範圍，或把「抽哪些」改成全部。'}</p></div>`;
   }else if(S.mode=='list'){
     st.innerHTML=`<div class="row" style="margin:0"><button data-a="hide">${S.hide?'顯示中文':'遮住中文'}</button><button data-a="copy">複製清單</button></div><div class="${S.hide?'blur':''}">`+
-     S.deck.map(find).filter(Boolean).map(x=>`<div class="li"><div class="h"><span class="en">${esc(x.w)}</span><span class="pos">${esc(x.pos)}　${tag(x)}</span>${say(x.w)}</div><div class="m"><p><b>${esc(x.zh)}</b></p>${x.hint?`<p class="sm">${esc(x.hint)}</p>`:''}${x.use?`<p class="sm">用法：${esc([x.use,...(x.more||[]).map(m=>m.use)].join('；'))}</p>`:''}${x.mine?`<p class="sm">筆記：${esc(x.mine)}</p>`:''}</div>${x.ex?`<p class="en">${mark(x)}</p>`:''}</div>`).join('')+'</div>';
+     S.deck.map(find).filter(Boolean).map(x=>`<div class="li"><div class="h"><span class="en">${esc(x.w)}</span><span class="pos">${esc(x.pos)}　${tag(x)}</span>${say(x.w)}</div><div class="m"><p><b>${esc(x.zh)}</b></p>${x.hint?`<p class="sm">${esc(x.hint)}</p>`:''}${x.use?`<p class="sm">用法：${esc([x.use,...(x.more||[]).map(m=>m.use)].filter(Boolean).join('；'))}</p>`:''}${x.mine?`<p class="sm">筆記：${esc(x.mine)}</p>`:''}</div>${x.ex?`<p class="en">${mark(x)}</p>`:''}</div>`).join('')+'</div>';
   }else if(S.at>=n){
     const bad=S.deck.filter(w=>S.res[w]!=1&&find(w));
-    st.innerHTML=`<div class="mid"><p class="w">${n-bad.length} / ${n}</p><p class="zh">${bad.length?'這幾個還不熟':'這組全部記住了'}</p><p class="en ex">${bad.map(esc).join('、')}</p></div><div class="row">${bad.length?'<button class="go full" data-a="bad">再練不熟的</button>':''}<button data-a="again">整組重來</button><button data-a="gen">換一組新的</button></div>`;
+    st.innerHTML=`<div class="mid"><p class="w">${n-bad.length} / ${n}</p><p class="zh">${bad.length?'這幾個還沒記住':'這組全部記住了'}</p><p class="en ex">${bad.map(esc).join('、')}</p></div><div class="row">${bad.length?'<button class="go full" data-a="bad">再練答錯的</button>':''}<button data-a="again">整組重來</button><button data-a="gen">換一組新的</button><button class="full" data-a="towrong">到錯題專區</button></div>`;
   }else if(!x){S.deck.splice(S.at,1);return draw()}
   else if(S.mode=='card'){
     st.innerHTML=top(say(x.w))+`<div class="mid"><p class="w en">${esc(x.w)}</p>${S.flip?info(x):x.ex?`<p class="ex en">${mark(x)}</p><p class="sm">先從例句猜意思</p>`:'<p class="sm">先想一下意思</p>'}</div><div class="row">`+
@@ -14492,11 +14655,11 @@ function draw(){
     const d=S.pick;
     if(!S.opts){fresh();return draw()}
     st.innerHTML=top(say(x.w))+`<div class="mid"><p class="w en">${esc(x.w)}</p>`+S.opts.map((w,i)=>{const y=find(w)||{zh:'—'};return `<button class="opt ${d?(w==x.w?'right':w==d?'wrong':'')+(w==d?' hit':''):''}" ${d?'disabled':''} data-p="${esc(w)}"><i>${'ABCD'[i]}</i>${esc(y.zh)}</button>`}).join('')+
-     (d?`<p class="${d==x.w?'ok':'no'}">${d==x.w?'答對了':'答錯了，已加入不熟'}</p>${info(x)}`:'')+`</div>${d?'<div class="row"><button class="go full" data-a="next">下一題</button></div>':''}`;
+     (d?`<p class="${d==x.w?'ok':'no'}">${d==x.w?'答對了':'答錯了，已加入錯題專區'}</p>${info(x)}`:'')+`</div>${d?'<div class="row"><button class="go full" data-a="next">下一題</button></div>':''}`;
   }else{
     const d=S.spell,f=form(x),q=x.ex?esc(x.ex).replace(/\[.+?\]/,`<b>${esc(f[0])}${'＿'.repeat(Math.min(4,f.length-1))}</b>`):'';
     st.innerHTML=top(d?say(x.w):`<span>${f.length} 個字元</span>`)+`<div class="mid"><p class="zh">${esc(x.zh)} <span class="pos">${esc(x.pos)}</span></p>${q&&!d?`<p class="ex en">${q}</p><p class="sm">${esc(x.exz)}</p>`:''}`+
-     (d?`<p class="${d.ok?'ok':'no'}">${d.ok?'拼對了':'你寫的是 '+esc(d.v||'（空白）')+'，已加入不熟'}</p><p class="w en">${esc(f)}</p>${info(x).replace(/^<p class="zh">.*?<\/p>/,'')}`:`<form id="sf"><input id="ans" class="en" aria-label="輸入單字" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="${esc(f[0])}…"></form>`)+
+     (d?`<p class="${d.ok?'ok':'no'}">${d.ok?'拼對了':'你寫的是 '+esc(d.v||'（空白）')+'，已加入錯題專區'}</p><p class="w en">${esc(f)}</p>${info(x).replace(/^<p class="zh">.*?<\/p>/,'')}`:`<form id="sf"><input id="ans" class="en" aria-label="輸入單字" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="${esc(f[0])}…"></form>`)+
      `</div><div class="row">${d?'<button class="go full" data-a="next">下一題</button>':'<button data-a="skip">不會</button><button class="go" data-a="check">對答案</button>'}</div>`;
   }
 }
@@ -14510,8 +14673,19 @@ const act={
   bad(){start(S.deck.filter(w=>S.res[w]!=1))},again(){start(mix(S.deck))},gen,
   skip(){check('')},check(){check($('ans').value)},
   quit(){endTest()},use(){endTest(T.a)},retest:startTest,
-  star(){P[L]={s:-1,t:Date.now()};put('p',P);push(L);draw()},query,
-  ask:explain,more,
+  star(){P[L]={s:-1,t:Date.now(),n:miss(L)};put('p',P);push(L);draw()},query,
+  ask:explain,more,pdf,
+  tonote(e){const x=cur();if(!x)return;const k=e.dataset.b,t=blockText(x,/^\d+$/.test(k)?+k:k),m=(x.mine||'').trimEnd();setNote(x.w,m?m+'\n\n'+t:t);draw()},
+  unmore(e){const x=cur(),n=x&&N[x.w];if(!n)return;const off=x.more.length-(n.more||[]).length,i=+e.dataset.b;
+    if(i<off){const {use,when,ex,exz,...k}=n;N[x.w]={...k,t:Date.now()}}else N[x.w]={...n,more:n.more.filter((_,j)=>j!=i-off),skip:[...(n.skip||[]),plain(n.more[i-off].ex)].slice(-40),t:Date.now()};
+    put('n',N);reset();push('','notes');draw()},
+  open(e){const w=e.dataset.b;$('q').value=w;search(w);L=w;draw();scrollTo(0,0)},
+  towrong(){wf=-1;setView('wrong')},
+  wf(e){wf=+e.dataset.b;wn=60;draw()},wmore(){wn+=60;draw()},nmore(){nn+=60;draw()},
+  prac(e){const a=wrongs(wf).map(x=>x.w);S.mode=e.dataset.b;setView('study');start(mix(a));scrollTo(0,0)},
+  fixed(e){const w=e.dataset.b;P[w]={s:1,t:Date.now(),n:Math.max(1,miss(w))};put('p',P);push(w);draw()},
+  drop(e){const w=e.dataset.b;P[w]={s:0,t:Date.now(),n:0};put('p',P);push(w);draw()},
+  clear(e){const w=e.dataset.b;if(arm!=w){arm=w;return draw()}arm='';setNote(w,'');draw()},
   hide(){S.hide=!S.hide;draw()},
   async copy(e){const t=S.deck.map(find).filter(Boolean).map(x=>[x.w,x.pos,x.zh].filter(Boolean).join(' ')).join('\n');try{await navigator.clipboard.writeText(t);e.textContent='已複製'}catch{e.textContent='無法複製'}}
 };
@@ -14535,9 +14709,10 @@ $('q').oninput=e=>search(e.target.value);$('qx').onclick=()=>{$('q').value='';se
 $('find').onsubmit=e=>{e.preventDefault();$('q').blur()};
 $('stage').addEventListener('submit',e=>{e.preventDefault();check($('ans').value)});
 $('stage').addEventListener('input',e=>{
-  if(e.target.id!='note')return;const w=e.target.dataset.w;
-  N[w]={...N[w],mine:e.target.value.slice(0,1000),t:Date.now()};put('n',N);reset();push('','notes');
+  if(!e.target.matches('.nt'))return;const w=e.target.dataset.w;
+  setNote(w,e.target.value);
 });
+$('stage').addEventListener('change',e=>{const k=e.target.dataset.s;if(!k)return;if(k=='ws')ws=e.target.value;else if(k=='ns')ns=e.target.value;else nw=e.target.checked;draw()});
 $('tabs').addEventListener('click',e=>{const m=e.target.dataset.m;if(!m||m==S.mode)return;S.mode=m;if(m!='list'){S.at=0;S.res={};S.last=null}fresh();draw()});
 $('gen').onclick=gen;
 for(const i of ['scope','src','num'])$(i).onchange=()=>{saveSet();gen()};
@@ -14599,15 +14774,15 @@ async function boot(){
 const ready=boot();
 (async()=>{
   const use=n=>Promise.resolve(self.claude?.use?.(n)).catch(()=>null);
-  use('tts').then(t=>tts=t||null);
-  use('sample').then(async t=>{if(!t)return;ask=t;await ready;if((Q||S.flip||S.pick||S.spell)&&document.activeElement?.id!='note')draw()});
+  use('tts').then(t=>tts=t||null);use('downloads').then(t=>dl=t||null);
+  use('sample').then(async t=>{if(!t)return;ask=t;await ready;if((Q||S.flip||S.pick||S.spell)&&document.activeElement?.tagName!='TEXTAREA')draw()});
   const [db,user]=await Promise.all([use('db'),use('user')]);
   if(!db||!user)return;
   try{
     const id=await user.id();if(!id)return;await ready;
     const c=db.collection('data/users/'+id),q=await c.get();
     for(const d of q.docs){const v=d.data();if(v?.k&&v.m)take(v.k,v.m)}
-    keep();scopes();mine();if(!$('ans')?.value&&document.activeElement?.id!='note')draw();
+    keep();scopes();mine();if(!$('ans')?.value&&document.activeElement?.tagName!='TEXTAREA')draw();
     for(const w in P)dirty.add(key(w));if(Object.keys(O).length)dirty.add('own');if(Object.keys(N).length)dirty.add('notes');
     col=c;flush();
   }catch{}
