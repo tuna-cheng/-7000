@@ -14508,7 +14508,11 @@ async function moreNet(x){
     c=c.filter(s=>!/["“”]/.test(s.en)&&hard(s.en)<2).sort((a,b)=>a.k-b.k);
     if(!c.length)return '找不到更多適合的例句了，可以自己寫在筆記裡';
     const out=[];
-    for(const s of c.slice(0,2)){
+    const bag=t=>new Set(t.toLowerCase().match(/[a-z']+/g)||[]),old=[...seen].filter(Boolean).map(bag),pickd=[];
+    const same=(a,b)=>[...a].filter(w=>b.has(w)).length/new Set([...a,...b]).size>.6;
+    for(const s of c){const g=bag(s.en);if(old.some(o=>same(g,o)))continue;old.push(g);pickd.push(s);if(pickd.length==2)break}
+    if(!pickd.length)return '找不到更多不一樣的例句了，可以自己寫在筆記裡';
+    for(const s of pickd){
       let mt=0;
       if(!s.exz){const t=await getJ('https://api.mymemory.translated.net/get?langpair=en|zh-TW&q='+encodeURIComponent(s.en)).catch(()=>null);
         if(t?.responseStatus==200&&!t.quotaFinished){s.exz=String(t.responseData?.translatedText||'');mt=1}}
