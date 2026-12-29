@@ -14618,13 +14618,16 @@ const ready=boot();
 // 計數：只在正式網站上算，壞掉也不影響背單字。只送「加一」，不送單字內容
 if(location.hostname=='tuna-cheng.github.io'){
   const el=document.getElementById('hits'),n={},name={visits:'瀏覽',gen:'產生單字',search:'搜尋'};
+  // 網址加 ?me 開過一次的裝置：看得到數字，而且自己開的不算
+  let me=new URLSearchParams(location.search).has('me');
+  try{if(me)localStorage.setItem('gsat7000-me','1');else me=!!localStorage.getItem('gsat7000-me')}catch{}
   const api=(a,k)=>fetch('https://abacus.jasoncameron.dev/'+a+'/tuna-cheng-gsat7000/'+k).then(r=>r.ok?r.json():r.status==404&&a=='get'?{value:0}:Promise.reject()).then(r=>{
-    n[k]=Math.max(n[k]||0,r.value);
+    if(!me)return;n[k]=Math.max(n[k]||0,r.value);
     el.textContent='從 2026/12/29 起：'+Object.keys(name).filter(i=>i in n).map(i=>name[i]+' '+n[i].toLocaleString()+' 次').join('・');el.hidden=false}).catch(()=>{});
-  api('hit','visits');api('get','gen');api('get','search');
-  document.getElementById('gen').addEventListener('click',()=>api('hit','gen'));
+  if(me)for(const k in name)api('get',k);else api('hit','visits');
+  document.getElementById('gen').addEventListener('click',()=>{if(!me)api('hit','gen')});
   let t,last='';
-  document.getElementById('q').addEventListener('input',e=>{clearTimeout(t);const v=e.target.value.trim();if(v&&v!=last)t=setTimeout(()=>{last=v;api('hit','search')},1500)});
+  document.getElementById('q').addEventListener('input',e=>{clearTimeout(t);const v=e.target.value.trim();if(v&&v!=last)t=setTimeout(()=>{last=v;if(!me)api('hit','search')},1500)});
 }
 </script>
 </body></html>
