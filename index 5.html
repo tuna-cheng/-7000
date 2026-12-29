@@ -14536,7 +14536,7 @@ async function moreNet(x){
     if(c.length<6){const h=new Set(c.map(s=>s.en));c=[...c,...pick(await getJ(base)).filter(s=>!h.has(s.en))]}
     if(!c.length)return '找不到更多例句了，可以自己寫在筆記裡';
     // 好懂的排前面：生字少、中文意思對得上、有現成翻譯。生字兩個以上或有引號的不用
-    const know=new Set(all().map(y=>y.w.toLowerCase())),mean=x.zh.split(/[；、，()（）…]/).map(z=>z.replace(/[的地]$/,'')).filter(z=>z.length>1);
+    const know=new Set([...all().map(y=>y.w.toLowerCase()),...'my your his her its our their me him us them mine yours hers ours theirs myself yourself himself herself itself ourselves yourselves themselves this these that those an is am are was were been has had does did'.split(' ')]),mean=x.zh.split(/[；、，()（）…]/).map(z=>z.replace(/[的地]$/,'')).filter(z=>z.length>1);
     const hard=t=>(t.replace(/\b[a-z]+n't\b|'(s|re|ve|ll|d|m)\b/gi,'').match(/[A-Za-z]+/g)||[]).filter((w,i)=>w.length>2&&!(i&&/^[A-Z]/.test(w))&&!/^(tom|mary|john)$/i.test(w)&&!bases(w.toLowerCase()).some(b=>know.has(b))).length;
     for(const s of c)s.k=hard(s.en)*2-(s.exz?1:0)-(mean.some(z=>s.exz.includes(z))?2:0)+(s.exz&&!mean.some(z=>s.exz.includes(z))?1.5:0);
     c=c.filter(s=>!/["“”]/.test(s.en)&&hard(s.en)<2).sort((a,b)=>a.k-b.k);
