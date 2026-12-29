@@ -14977,7 +14977,7 @@ function dress(){ // 換考試時要跟著換的字
 // toeic.json：{topics:[[名稱,[單字]]], words:[單字,詞性,中文,級距,例句,翻譯,例句二,翻譯二,[長得像但詞性不同的字]]}
 let tj=null;
 const loadT=()=>tj??=(async()=>{
-  const r=await fetch('toeic.json');if(!r.ok)throw 0;const j=await r.json(),g=new Map(W.map(x=>[x.w,x]));TG=j.topics;const ph=(j.phrases||[]).map(([w,pos,zh,when,ex,exz,,use='',ex2='',exz2=''])=>({e:1,ph:1,w,pos,zh,lv:2,u:-1,hint:'',use,when,ex,exz,ex2,exz2,fam:[]}));
+  const r=await fetch('toeic.json',{cache:'no-cache'});if(!r.ok)throw 0;const j=await r.json(),g=new Map(W.map(x=>[x.w,x]));TG=j.topics;const ph=(j.phrases||[]).map(([w,pos,zh,when,ex,exz,,use='',ex2='',exz2=''])=>({e:1,ph:1,w,pos,zh,lv:2,u:-1,hint:'',use,when,ex,exz,ex2,exz2,fam:[]}));
   const a=[...j.words].map((v,i)=>[v,i]).sort((x,y)=>x[0][3]-y[0][3]||x[1]-y[1]);tun=Math.ceil(a.length/100);
   TW=a.map(([[w,pos,zh,lv,ex,exz,ex2,exz2,fam],],i)=>{const d=g.get(w);
     return {e:1,w,pos,zh,lv,u:i/100|0,hint:d?.hint||'',use:d?.use||'',when:d?.when||'',ex,exz,ex2:ex2||(d?.ex!=ex&&d?.ex)||'',exz2:exz2||(d?.ex!=ex&&d?.exz)||'',fam}}).concat(ph);
