@@ -14499,9 +14499,14 @@ async function moreNet(x){
     const pick=d=>(d.data||[]).filter(s=>s.text&&!seen.has(s.text)&&!BAD.test(s.text)).map(s=>{
       const z=(s.translations||[]).flat().find(z=>z.lang=='cmn'&&z.script=='Hant'&&z.is_direct);return {ex:boxed(s.text,x.w),en:s.text,exz:z?.text||''}}).filter(s=>s.ex);
     let c=pick(await getJ(base+'&trans:lang=cmn'));
-    if(c.length<2){const h=new Set(c.map(s=>s.en));c=[...c,...pick(await getJ(base)).filter(s=>!h.has(s.en))]}
+    if(c.length<6){const h=new Set(c.map(s=>s.en));c=[...c,...pick(await getJ(base)).filter(s=>!h.has(s.en))]}
     if(!c.length)return '找不到更多例句了，可以自己寫在筆記裡';
-    c.sort((a,b)=>!!b.exz-!!a.exz);
+    // 好懂的排前面：生字少、中文意思對得上、有現成翻譯。生字兩個以上或有引號的不用
+    const know=new Set(all().map(y=>y.w.toLowerCase())),mean=x.zh.split(/[；、，()（）…]/).map(z=>z.replace(/[的地]$/,'')).filter(z=>z.length>1);
+    const hard=t=>(t.replace(/\b[a-z]+n't\b|'(s|re|ve|ll|d|m)\b/gi,'').match(/[A-Za-z]+/g)||[]).filter((w,i)=>w.length>2&&!(i&&/^[A-Z]/.test(w))&&!/^(tom|mary|john)$/i.test(w)&&!bases(w.toLowerCase()).some(b=>know.has(b))).length;
+    for(const s of c)s.k=hard(s.en)*2-(s.exz?1:0)-(mean.some(z=>s.exz.includes(z))?2:0)+(s.exz&&!mean.some(z=>s.exz.includes(z))?1.5:0);
+    c=c.filter(s=>!/["“”]/.test(s.en)&&hard(s.en)<2).sort((a,b)=>a.k-b.k);
+    if(!c.length)return '找不到更多適合的例句了，可以自己寫在筆記裡';
     const out=[];
     for(const s of c.slice(0,2)){
       let mt=0;
