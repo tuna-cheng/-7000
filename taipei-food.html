@@ -435,8 +435,10 @@ document.addEventListener('click',e=>{if(!e.target.closest('#fs'))$('sug').hidde
 
 // 想不到吃什麼
 const say=t=>{$('emsg').hidden=!t;$('emsg').textContent=t};
+// 這裡沒有評分資料，每家都能一鍵請 Claude 上網查
+const askRate=p=>'https://claude.ai/new?q='+encodeURIComponent(`請上網查「${p.name}」（${p.station?`捷運${stName(p.station)}附近`:'台北'}${p.why&&!p.mine?'，'+p.why:''}）的評價：Google 評分幾顆星、大約幾則評論、優點和缺點各是什麼。如果不到 3 顆星，請寫出網友給一星、兩星的原因，並直接說不建議去。附資料來源，查不到就說查不到，不要猜。`);
 function showIdeas(){$('ideas').innerHTML=ideas.map((p,i)=>{const have=items.some(x=>x.name===p.name);
- return `<article><h3>${esc(p.name)}</h3><div class="meta">${p.rate?`<span>★ ${p.rate}</span>`:''}${p.station?`<span>${esc(p.station)}</span>`:''}${p.cat||p.cats?`<span>${esc(p.cat||p.cats.join('・'))}</span>`:''}${p.price?`<span>${esc(p.price)}</span>`:''}</div>${p.why?`<p class="note">${esc(p.why)}</p>`:''}<div class="acts"><a class="btn main" target="_blank" rel="noopener" href="${esc(linkOf(p))}">開地圖</a>${p.mine||have?'':ro?'':`<button type="button" data-i="${i}">加入名單</button>`}</div>${p.mine?'':`<div class="sub">${okUrl(p.source)?`<a target="_blank" rel="noopener" href="${esc(p.source)}">資料來源</a>`:''}<button type="button" data-x="${i}">這家已經關了？按這裡隱藏</button></div>`}</article>`}).join('')}
+ return `<article><h3>${esc(p.name)}</h3><div class="meta">${p.rate?`<span>★ ${p.rate}</span>`:''}${p.station?`<span>${esc(p.station)}</span>`:''}${p.cat||p.cats?`<span>${esc(p.cat||p.cats.join('・'))}</span>`:''}${p.price?`<span>${esc(p.price)}</span>`:''}</div>${p.why?`<p class="note">${esc(p.why)}</p>`:''}<div class="acts"><a class="btn main" target="_blank" rel="noopener" href="${esc(linkOf(p))}">開地圖</a>${p.mine||have?'':ro?'':`<button type="button" data-i="${i}">加入名單</button>`}</div>${p.mine?'':`<div class="sub">${okUrl(p.source)?`<a target="_blank" rel="noopener" href="${esc(p.source)}">資料來源</a>`:''}<a target="_blank" rel="noopener" href="${esc(askRate(p))}">問 Claude 評價</a><button type="button" data-x="${i}">已關或評價差，隱藏</button></div>`}</article>`}).join('')}
 $('ecat').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const v=b.dataset.v;ecats=ecats.includes(v)?ecats.filter(x=>x!==v):[...ecats,v];drawMap()}});
 const clearF=()=>{F=F0();station='';saveF();draw()};
 $('pills').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.f;if(k==='clear')return clearF();$('sheet').showModal();$('shb').scrollTop=0;const t=$('f-'+k);if(t)$('shb').scrollTop=t.offsetTop-$('shb').offsetTop});
@@ -543,7 +545,7 @@ function search(){
 }
 // 帶著全部條件去 Claude 問
 function askLink(){const w=$('wish').value.trim(),so={rate:'評分高的排前面',price:'便宜的排前面',walk:'離車站近的排前面'}[F.sort];
- $('gask').href='https://claude.ai/new?q='+encodeURIComponent(`請上網幫我找${station?`捷運${stName(station)}附近`:'台北市和新北市'}的${kinds().join('或')||'美食'}店家。${w?`我想吃：${w}。`:''}${conds().length?`條件：${conds().join('、')}。`:''}${so?so+'。':''}列出 10 家還在營業的，每家寫店名、地址、每人大約多少錢、營業時間、推薦點什麼，附資料來源，並說明哪些條件查不到。`)}
+ $('gask').href='https://claude.ai/new?q='+encodeURIComponent(`請上網幫我找${station?`捷運${stName(station)}附近`:'台北市和新北市'}的${kinds().join('或')||'美食'}店家。${w?`我想吃：${w}。`:''}${conds().length?`條件：${conds().join('、')}。`:''}${so?so+'。':''}列出 10 家還在營業的，每家寫店名、地址、每人大約多少錢、營業時間、推薦點什麼、Google 評分幾顆星和幾則評論、網友評論的優點和缺點，附資料來源，並說明哪些條件查不到。評分不到 3 顆星的不要放進推薦，另外列在最後的「已排除」，寫出網友給一星、兩星的原因。評分和評論查不到就說查不到，不要猜。`)}
 $('gask').addEventListener('pointerdown',askLink);$('gask').addEventListener('click',askLink);
 // 貼地圖連結：用 r.jina.ai 打開短連結，讀出店名、地址、車站、公休日
 function nearSt(la,lo){let b='',d=1500;for(const s in AT){const m=meters({lat:la,lon:lo},{lat:AT[s][0],lon:AT[s][1]});if(m<d){d=m;b=s}}return b}
