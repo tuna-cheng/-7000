@@ -96,6 +96,7 @@ textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radiu
 <p class="sm" id="save">進度存在這台裝置的瀏覽器，清除瀏覽資料就會不見</p>
 <p class="sm">單字與級數：財團法人大學入學考試中心基金會《高中英文參考詞彙表（111 學年度起適用）》，著作權屬該基金會，僅供非營利學習。「補充字」是 91 年版列出、新版沒有單獨列的字。中文意思不是官方提供：來自 GitHub 上 mahavivo/english-wordlists 的整理檔和 Claude 補寫，有疑問請以字典為準。</p>
 <p class="sm">例句整理自 <a href="https://github.com/kenny17go/highschool-english-7000" target="_blank" rel="noopener">highschool-english-7000</a>（MIT，AI 撰寫）和 <a href="https://github.com/syusuke520/phrase-ledger-toeic-words" target="_blank" rel="noopener">片語帳</a>（CC BY-SA 4.0，已挑選並標出單字，這部分同樣以 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 釋出）。用法由 Claude 撰寫，部分片語和近義字說明取自 <a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT</a>（MIT）並轉成繁體。</p>
+<p class="sm" id="hits" hidden></p>
 </main>
 
 <script id="data" type="text/plain">
@@ -14611,6 +14612,19 @@ const ready=boot();
     col=c;flush();
   }catch{}
 })();
+}
+</script>
+<script>
+// 計數：只在正式網站上算，壞掉也不影響背單字。只送「加一」，不送單字內容
+if(location.hostname=='tuna-cheng.github.io'){
+  const el=document.getElementById('hits'),n={},name={visits:'瀏覽',gen:'產生單字',search:'搜尋'};
+  const api=(a,k)=>fetch('https://abacus.jasoncameron.dev/'+a+'/tuna-cheng-gsat7000/'+k).then(r=>r.ok?r.json():r.status==404&&a=='get'?{value:0}:Promise.reject()).then(r=>{
+    n[k]=Math.max(n[k]||0,r.value);
+    el.textContent='從 2026/12/29 起：'+Object.keys(name).filter(i=>i in n).map(i=>name[i]+' '+n[i].toLocaleString()+' 次').join('・');el.hidden=false}).catch(()=>{});
+  api('hit','visits');api('get','gen');api('get','search');
+  document.getElementById('gen').addEventListener('click',()=>api('hit','gen'));
+  let t,last='';
+  document.getElementById('q').addEventListener('input',e=>{clearTimeout(t);const v=e.target.value.trim();if(v&&v!=last)t=setTimeout(()=>{last=v;api('hit','search')},1500)});
 }
 </script>
 </body></html>
