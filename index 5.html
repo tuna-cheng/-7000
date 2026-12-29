@@ -14582,7 +14582,7 @@ function boxed(text,w){ // 把句中的單字（含變化形）用 [ ] 框起來
 const zhTW=async t=>{ // MyMemory 機器翻譯
   const d=await getJ('https://api.mymemory.translated.net/get?langpair=en|zh-TW&q='+encodeURIComponent(t)).catch(()=>null);
   if(d?.responseStatus!=200||d.quotaFinished)return '';
-  const z=String((d.matches||[]).find(m=>m['created-by']=='MT!')?.translation||d.responseData?.translatedText||'').replace(/[。.]$/,/[.!?]$/.test(t)?'。':'');
+  const z=String((d.matches||[]).find(m=>m['created-by']=='MT!')?.translation||d.responseData?.translatedText||'').replace(/[。.：:]$/,/[.!?]$/.test(t)?'。':'');
   return /[\u4e00-\u9fff]/.test(z)?z:''};
 const knowSet=()=>new Set([...every().map(y=>y.w.toLowerCase()),...'my your his her its our their me him us them mine yours hers ours theirs myself yourself himself herself itself ourselves yourselves themselves this these that those an is am are was were been has had does did'.split(' ')]);
 // 常見搭配：Datamuse 查哪些字最常跟它放在一起，只留單字表裡有的字
@@ -14593,7 +14593,7 @@ async function colloc(x,know,had){
     const zs=[...x.zh].filter(z=>/[\u4e00-\u9fff]/.test(z)&&!'的地得不人事一使到有在為和'.includes(z)),y=(await dm('rel_syn')).map(d=>find(d.word)).filter(y=>y&&y.w!=w&&zs.some(z=>y.zh.includes(z))&&!(had+(x.when||'')).includes(y.w));
     return y.slice(0,3).map(y=>({t:y.w,z:'（意思相近）'+y.zh}));
   }
-  const ok=y=>/^[a-z]{3,}$/.test(y)&&!DULL.has(y)&&!FN.has(y)&&!BAD.test(y)&&y!=w.toLowerCase()&&bases(y).some(b=>know.has(b)),tg=(d,t)=>(d.tags||[]).includes(t),jobs=[];
+  const ok=y=>/^[a-z]{3,}$/.test(y)&&!DULL.has(y)&&!FN.has(y)&&!PREP.has(y)&&!BAD.test(y)&&y!=w.toLowerCase()&&bases(y).some(b=>know.has(b)),tg=(d,t)=>(d.tags||[]).includes(t),jobs=[];
   const nx=dm('rel_bga');
   if(/\bn\./.test(p))jobs.push(dm('rel_jjb').then(a=>a.filter(d=>ok(d.word)&&d.tags?.[0]=='adj').map(d=>d.word+' '+w)),nx.then(a=>a.filter(d=>ok(d.word)&&d.tags?.[0]=='n').map(d=>w+' '+d.word)));
   if(/adj\./.test(p))jobs.push(dm('rel_jja').then(a=>a.filter(d=>ok(d.word)&&d.tags?.[0]=='n').map(d=>w+' '+d.word)));
@@ -14615,9 +14615,10 @@ async function moreEx(x,know,cs){
   for(const s of c)s.k=hard(s.en)*2-(s.exz?1:0)-(mean.some(z=>s.exz.includes(z))?2:0)+(s.exz&&!mean.some(z=>s.exz.includes(z))?1.5:0)-(cs.some(k=>s.en.toLowerCase().includes(k.t))?2:0);
   c=c.filter(s=>!/["“”]/.test(s.en)&&hard(s.en)<2).sort((a,b)=>a.k-b.k);
   const bag=t=>new Set(t.toLowerCase().match(/[a-z']+/g)||[]),old=[...seen].filter(Boolean).map(bag),o=[],same=(a,b)=>[...a].filter(w=>b.has(w)).length/new Set([...a,...b]).size>.6;
-  for(const s of c){const g=bag(s.en);if(old.some(o=>same(g,o)))continue;old.push(g);o.push(s);if(o.length==2)break}
-  for(const s of o)if(!s.exz){s.exz=await zhTW(s.en);s.mt=1}
-  return o;
+  for(const s of c){const g=bag(s.en);if(old.some(o=>same(g,o)))continue;old.push(g);o.push(s);if(o.length==5)break}
+  // 翻成中文後再看意思對不對得上，避免給到同一個字的別種意思；都對不上就只給一句
+  const good=[];for(const s of o){if(!s.exz){s.exz=await zhTW(s.en);s.mt=1}if(mean.some(z=>s.exz.includes(z)))good.push(s);if(good.length==2)break}
+  return good.length?good:o.slice(0,1);
 }
 async function moreNet(x){
   const know=knowSet(),had=[x.use,...(x.more||[]).map(m=>m.use),...(N[x.w]?.skip||[])].filter(Boolean).join('；').toLowerCase();
