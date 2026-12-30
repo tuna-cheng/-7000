@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>傳說對決攻略系統</title>
+<meta name="claude:search" content="傳說對決（Arena of Valor）2026 攻略網頁。首頁是「這波開不開」應變練習，每次換一個條件看結果怎麼變，另有對應輸法的短動畫，另有順風逆風、翻盤時機與開團時機教學，可點時間看地圖該做什麼、看五條路打法、查英雄與克制、勾選敵方陣容得到出裝與打法建議，並有全英雄分路查詢與進場時機、團戰好壞站位對照圖，以及魔龍、凱撒、史詩巨獸處理。深綠色戰場風格，手機可用。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{--bg:#0f302b;--deep:#0a231f;--card:#184139;--line:#2f6257;--ink:#eff7f1;--soft:#b9d3c8;--river:#4fd0d3;--hot:#ff8064;--on:#2a0d06}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}h1{font-size:clamp(32px,6vw,50px);line-height:1.1;font-weight:900}h2{font-size:clamp(26px,4.4vw,38px);line-height:1.2;font-weight:900}h3{font-size:19px;line-height:1.35;font-weight:700}
+ul,ol{padding-inline-start:1.3em}li{margin-block:5px}li::marker{color:var(--river);font-weight:700}
+.band{padding:clamp(32px,5vw,60px) max(5vw,16px)}.band>*{max-width:1180px;margin-inline:auto}.band.d{background:var(--deep)}
+.sub{color:var(--soft);margin-top:8px!important;margin-bottom:20px!important}.sub,.note{max-width:1180px}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.c{background:var(--card);border-radius:12px;padding:18px}.c h3{margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px!important}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:22px;min-height:44px;padding:6px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--river);border-color:var(--river);color:#06282a;font-weight:700}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+a{color:var(--river)}b{color:#fff}.hot{color:var(--hot);font-weight:700}
+.note{font-size:14px;color:var(--soft);margin-top:14px!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep);display:flex;overflow-x:auto;padding:0 max(5vw - 12px,4px);border-bottom:1px solid var(--line);scrollbar-width:none}
+nav a{flex:none;padding:12px;color:var(--ink);text-decoration:none;font-size:15px}
+.top{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+#map{width:100%;max-height:560px;display:block}#map text{font:700 14px "Noto Sans TC",sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#0a231f;stroke-width:4px}
+.z{opacity:.4;transition:opacity .25s}.z.on{opacity:1}.z .r{fill:none;stroke:var(--hot);stroke-width:0}.z.on .r{stroke-width:4}
+#ph{margin-top:18px;min-height:230px}#ph h3{color:var(--hot);font-size:22px;margin-bottom:6px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}#ph{min-height:0}}
+</style>
+<nav aria-label="章節"><a href="#start">回首頁</a><a href="#lead">順風逆風</a><a href="#map-top">地圖</a><a href="#lanes">五路打法</a><a href="#objectives">大物件</a><a href="#teamfight">團戰</a><a href="#heroes">角色</a><a href="#counter">克制</a><a href="#items">出裝</a><a href="#extra">補充觀念</a><a href="#practice">練習</a><a href="#patch">版本</a></nav>
+<main>
+<style>#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#tabs button{padding:6px 4px}#tabs button:last-child{grid-column:1/-1;border-color:var(--hot)}#tabs button:last-child[aria-pressed=true]{background:var(--hot);color:#2a0d06}
+#play{display:grid;gap:12px}
+#bars{display:flex;gap:5px}#bars i{flex:1;height:5px;border-radius:3px;background:var(--line);overflow:hidden}#bars i b{display:block;height:100%;width:0;background:var(--river)}
+#play svg{display:block;width:100%;max-height:52vh;border-radius:16px;background:#1d5a45}
+#play svg text{font:700 17px "Noto Sans TC",sans-serif;text-anchor:middle;fill:#06201c}
+#play svg .lb{fill:#fff;paint-order:stroke;stroke:#0a231f;stroke-width:5px;font-size:18px}
+.a{transition:transform var(--d,.9s) ease-in-out,opacity .4s}.a.dead{opacity:.18}.a.gone{opacity:0}
+.fx{animation:fx .9s ease-out forwards;transform-box:fill-box;transform-origin:center}@keyframes fx{from{transform:scale(.3);opacity:1}to{transform:scale(1.25);opacity:0}}
+.say{animation:say 1.8s ease-out forwards}@keyframes say{0%{opacity:0;transform:translateY(10px)}15%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
+#cap{font-size:clamp(21px,5.6vw,30px);line-height:1.35;font-weight:900;min-height:2.7em}
+#st{display:flex;flex-wrap:wrap;gap:6px}#st span{font-size:15px;border-radius:8px;padding:4px 10px;background:var(--card)}#st .y{background:var(--river);color:#06282a;font-weight:700}#st .n{background:var(--hot);color:#2a0d06;font-weight:700}
+#ctl{display:grid;gap:8px;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}#ctl .go{background:var(--hot);color:#2a0d06;border:0;font-weight:900;font-size:22px;min-height:60px}#ctl .back{background:#6fbcff;color:#06201c;border:0;font-weight:900;font-size:22px;min-height:60px}
+#tabs button{border-radius:12px}#ctl button{border-radius:12px}#tabs{margin-bottom:12px!important}@media(min-width:820px){#play{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:24px}}@media (prefers-reduced-motion:reduce){.fx{display:none}.say{opacity:1}}
+#start{padding-top:14px}@media(max-width:819px){#play,#play>div{gap:9px!important}#play svg{width:min(100%,38vh);margin-inline:auto}#tabs{gap:6px;margin-bottom:9px!important}#cap{font-size:20px}#ctl .go,#ctl .back{min-height:54px}}
+[data-v][hidden],nav[hidden],#nx[hidden]{display:none}nav a[aria-current]{color:var(--river);font-weight:700;box-shadow:inset 0 -3px var(--river)}#nx a{display:block;background:var(--river);color:#06282a;font-weight:700;text-decoration:none;border-radius:12px;padding:14px 18px;text-align:center}</style>
+<style>#start{padding-top:22px}#ask{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}#ask button{border-radius:12px;min-height:52px;text-align:start;font-size:17px;font-weight:700;padding:10px 18px}
+#rule{background:var(--hot);color:#2a0d06;border-radius:12px;padding:12px 16px;margin-bottom:12px!important}#rule b{display:block;color:#2a0d06;font-size:20px;line-height:1.35}#rule span{font-size:14px}
+#st button{min-height:44px;padding:4px 12px;font-size:15px;border-radius:10px}#st .bad{border-color:var(--hot);color:var(--hot)}#st .ch{outline:3px solid var(--hot);outline-offset:1px}#home #cap{font-size:18px;font-weight:700;min-height:3em;order:-2}#home #bars{display:none}#home #ctl{order:-1}#home #st{order:-1}#more{display:flex;flex-wrap:wrap;gap:4px 18px}#more a{padding:9px 0}#start [hidden],#player [hidden]{display:none}</style>
+<section class="band" id="start"><div id="home"><h1 style="font-size:clamp(25px,5.5vw,42px)">這波，開不開？</h1><p class="sub" style="margin-block:2px 10px!important;font-size:15px">條件一變，答案就可能不一樣。</p><div id="sand"></div>
+<h2 style="font-size:24px;margin:36px auto 12px">想看為什麼輸，選一個最像的</h2><div id="ask"></div>
+<p class="note" style="margin-top:30px!important">要查資料再看這些</p><div id="more"></div></div>
+<div id="focus" hidden><p style="margin-bottom:10px"><button type="button" id="bk">回首頁</button></p><div id="rule"></div></div>
+<div id="player"><div id="tabs" role="group" aria-label="動畫教學"></div>
+<div id="play"><div><div id="bars" aria-hidden="true" style="margin-bottom:10px"></div><svg viewBox="0 0 400 330" role="img" aria-label="對戰動畫，內容由旁邊文字說明"><g id="bg"></g><g id="ac"></g><g id="fx"></g></svg></div>
+<div style="display:grid;gap:12px"><div id="st"></div><p id="cap" aria-live="polite"></p><div id="ctl"></div></div></div>
+<p class="note">藍色是我方，紅色是敵方。畫面是簡化示意，數字是練習用的判斷標準。</p></div></section>
+<style>#lead{padding-top:14px}#tabs.m1{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}#teamfight{padding-top:14px}#tabs.m2{grid-template-columns:repeat(3,minmax(0,1fr))}#tabs.m1 button{padding:6px 2px}#lead h3.big{font-size:23px;margin-top:34px}</style>
+<section class="band" id="lead"><h2 style="font-size:clamp(23px,4vw,38px)">順風不送，逆風找機會</h2><p class="sub" style="margin-block:2px 10px!important;font-size:15px">先看動畫，再練 10 題。</p>
+<div id="slot"></div>
+<h3 class="big">逆風：現在能不能找機會？</h3><p class="sub">勾選目前的情況，馬上告訴你該開還是該等。</p>
+<div class="chips" id="cq" role="group" aria-label="目前情況"></div><div class="c" id="ca" aria-live="polite"></div>
+<h3 class="big" style="margin-bottom:12px">整場照這個走</h3><div class="g" id="lc"></div></section>
+<section class="band" id="map-top"><div class="top">
+<div><h2>地圖：幾分鐘該搶什麼</h2>
+<p class="sub">2026 十週年裂隙穿梭版本，資料整理到 12 月。點時間，看那時地圖上該搶什麼。</p>
+<div class="chips" id="times" role="group" aria-label="對戰時間"></div>
+<div id="ph" aria-live="polite"></div></div>
+<svg id="map" viewBox="0 0 400 400" role="img" aria-label="戰場示意圖，我方在左下、敵方在右上，凱撒池在左上河道、魔龍池在右下河道">
+<rect width="400" height="400" rx="18" fill="#1d5a45"/>
+<g fill="#174a3a"><path d="M75 90 180 195 80 300Z"/><path d="M100 325 205 220 305 320Z"/><path d="M100 75 200 175 300 78Z"/><path d="M325 95 225 200 322 300Z"/></g>
+<path d="M50 50Q130 100 200 200T350 350" fill="none" stroke="#2f9fa6" stroke-width="34" stroke-linecap="round"/>
+<path d="M50 50Q130 100 200 200T350 350" fill="none" stroke="#62d6d8" stroke-width="3" stroke-dasharray="14 18" opacity=".6"/>
+<g fill="none" stroke="#d9c79a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path class="z" data-z="cl" d="M42 358V56Q42 42 56 42H358"/><path class="z" data-z="dl" d="M42 358H344Q358 358 358 344V42"/><path class="z" data-z="mid" d="M42 358 358 42"/></g>
+<g fill="#5db4ff" stroke="#0a231f" stroke-width="2" id="tb"></g><g fill="#ff6d5c" stroke="#0a231f" stroke-width="2" id="tr"></g>
+<path d="M18 382V338l22-18 22 18v44Z" fill="#5db4ff"/><path d="M18 382V338l22-18v62Z" fill="#8bcbff"/><path d="M338 80V36l22-18 22 18v44Z" fill="#ff6d5c"/><path d="M338 80V36l22-18v62Z" fill="#ff9b8a"/>
+<text x="42" y="396">我方</text><text x="358" y="98">敵方</text>
+<g class="z" data-z="cp"><circle class="r" cx="122" cy="112" r="31"/><circle cx="122" cy="112" r="25" fill="#3b1f4d"/><path d="M108 122q-4-20 6-24l2 7h12l2-7q10 4 6 24-14 12-28 0Z" fill="#c78cf0"/><circle cx="117" cy="114" r="2.5" fill="#fff"/><circle cx="127" cy="114" r="2.5" fill="#fff"/><text x="122" y="160">凱撒池</text></g>
+<g class="z" data-z="dp"><circle class="r" cx="278" cy="282" r="31"/><circle cx="278" cy="282" r="25" fill="#6a4a12"/><path d="M262 290q2-22 18-20l-4-10 12 8q12 6 8 20l-8-2-4 8q-12 4-22-4Z" fill="#ffe08a"/><circle cx="285" cy="278" r="2.5" fill="#3a2600"/><text x="278" y="330">魔龍池</text></g>
+<g id="bf"></g>
+<g class="z" data-z="river"><circle class="r" cx="200" cy="200" r="34"/><text x="200" y="205">中路河道</text></g>
+</svg></div>
+<p class="note">地圖是簡化示意圖。0:30、2:00、8:00 取自 2026/11 玩家攻略站，15:00 與 20:00 取自官方 9/23 公告。</p></section>
+
+<section class="band d" id="map-basic"><h2>地圖觀念：先懂這六件事</h2><p class="sub">不知道要做什麼時，照順序檢查：兵線 → 小地圖 → 下一個大物件。</p>
+<div class="g" id="mb"></div></section>
+
+<style>
+.lane{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.lane .w{grid-column:1/-1}
+.row{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line)}.row:first-of-type{border:0}.row b{color:var(--river)}
+@media(max-width:640px){.lane{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="lanes"><h2>五條路怎麼打</h2><p class="sub">選你要打的位置。</p>
+<div class="chips" id="lt" role="group" aria-label="位置"></div><div id="lp"></div></section>
+
+<section class="band d" id="objectives"><h2>魔龍、凱撒、史詩巨獸</h2><p class="sub">大物件的價值是「換到塔」。拿完沒有推進，等於只賺到一半。</p>
+<div class="g" id="ob"></div>
+<h3 style="margin-top:32px;font-size:23px">現在該不該打？</h3><p class="sub">勾選目前符合的情況，直接看建議。</p>
+<div class="chips" id="dq" role="group" aria-label="目前情況"></div><div class="c" id="da" aria-live="polite"></div>
+<div class="g" style="margin-top:14px"><div class="c"><h3>開打前 30 秒的步驟</h3><ol><li>先把中路和靠近龍池那路的兵線推過河。</li><li>輔助、坦克先進河道草叢占視野。</li><li>打野留著重擊，不拿來清小怪。</li><li>輸出站在龍池外側，面向敵人會來的方向。</li><li>血量剩三成左右先看敵方打野在哪，再決定收尾或停手。</li></ol></div>
+<div class="c"><h3>敵方正在打，我們怎麼辦</h3><ol><li>人數夠：先打敵人，不要搶著打龍。</li><li>人數不夠：馬上推另一邊的塔，或拿另一隻大物件。</li><li>只有打野活著：在牆外等血量，搶完就走。</li><li>已經來不及：退回守塔、清兵，不要一個一個進河道。</li></ol></div></div></section>
+
+<style>
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px!important}.duo figure{margin:0;background:var(--card);border-radius:12px;overflow:hidden}.duo svg{display:block;width:100%}
+.duo svg text{font:700 16px "Noto Sans TC",sans-serif;text-anchor:middle;fill:#06201c}.duo svg .lb{fill:#fff;paint-order:stroke;stroke:#0a231f;stroke-width:4px;font-size:15px}
+.duo figcaption{padding:12px 16px 16px}.duo figcaption h3{color:var(--river)}.duo .bad h3{color:var(--hot)}
+@media(max-width:640px){.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="teamfight"><h2 style="font-size:clamp(23px,4vw,38px)">團戰：人到了才開</h2><p class="sub" style="margin-block:2px 10px!important;font-size:15px">先看動畫，再練判斷。下面有站位圖可以查。</p><div id="slot2"></div>
+<h3 style="font-size:23px;margin:34px auto 12px">團輸了，問題出在哪？</h3><p class="sub" style="margin-top:0!important">看重播，停在開團那一秒，從上往下問。第一個答「沒有」的就是原因。</p><div class="c" id="why"></div>
+<h3 style="font-size:23px;margin-top:34px">打之前，畫面要長這樣</h3><p class="sub">選情境，比對你現在的畫面。像「可以打」就上，像「先退」就別接。</p>
+<div class="chips" id="sc" role="group" aria-label="團戰情境"></div>
+<div class="duo" id="duo"></div><div class="g" id="sg"></div>
+<p class="note" style="margin-bottom:30px!important">藍色是我方，紅色是敵方。凱＝凱撒路、中＝中路、魔＝魔龍路射手、野＝打野、輔＝輔助。站位是一般團戰原則整理，不是官方勝率統計。</p>
+<h3 style="font-size:23px;margin-bottom:12px">五個位置各自什麼時候進場</h3><div class="g" id="en5"></div>
+<h3 style="font-size:23px;margin:30px auto 12px">團戰流程</h3>
+<div class="g" id="tf"></div></section>
+
+<style>
+input[type=search]{font:inherit;width:100%;max-width:360px;min-height:46px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:block;margin-bottom:12px}
+.nm{display:flex;flex-wrap:wrap;gap:8px}#pk{max-height:250px;overflow-y:auto;padding:6px}.nm button{padding:5px 13px}.nm i{font-style:normal;font-size:13px;margin-inline-start:6px;color:var(--soft)}.nm i.t0{color:var(--hot);font-weight:700}.nm [aria-pressed=true] i{color:#06282a}
+.h header{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}.h header h3{margin:0;font-size:21px}.h header span{color:var(--soft);font-size:14px}.h header i{margin-inline-start:auto;font-style:normal;font-weight:900;color:var(--soft)}.h header i.t0{color:var(--hot)}
+.h p{font-size:15px;margin-top:4px}.h p b{color:var(--river)}.h .go{background:var(--deep);border-radius:8px;padding:9px 12px;margin-block:8px}#heroes .go{background:#23574c}.h .go b{color:var(--hot)}
+.type{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-bottom:26px!important}
+#pk{margin-bottom:12px!important}#pk button{padding:4px 13px}
+#res ul{margin-bottom:12px}
+</style>
+<section class="band d" id="heroes"><h2>角色認識</h2><p class="sub">選分路，點名字看打法。共 132 位，走多路的英雄每一路都找得到。</p>
+<label for="hs">找英雄或特性</label><input id="hs" type="search" placeholder="例如：回血、位移、凡恩" autocomplete="off">
+<div class="chips" id="hf" role="group" aria-label="分路篩選"></div><p id="hn" class="note" style="margin:0 auto 10px!important" aria-live="polite"></p><div id="hd" style="margin-bottom:14px!important"></div><div class="nm" id="hl"></div><p class="note">T0、T1 與 115 位英雄的分路依 2026/11 玩家攻略站，沒標的不代表弱。攻略站沒列的新英雄，分路是依公告和玩家討論暫定。特性與進場時機是整理的建議，不是官方數據。</p></section>
+
+<section class="band" id="counter"><h2>克制：誰怕誰，為什麼</h2><p class="sub">克制看的是機制，不是名字。先懂職業關係，再用下面的工具查敵方陣容。</p>
+<div class="type" id="ty"></div>
+<h3 style="font-size:23px">敵方陣容分析</h3><p class="sub">最多點 5 個敵方英雄，會列出該帶的反制裝和打法。</p>
+<label for="ps">搜尋敵方英雄</label><input id="ps" type="search" placeholder="例如：莫拉" autocomplete="off"><div class="chips" id="pf" role="group" aria-label="敵方分路"></div><div class="nm" id="pk" role="group" aria-label="敵方英雄"></div><p><button id="cl" type="button">清除選擇</button></p>
+<div class="c" id="res" style="margin-top:14px!important" aria-live="polite"></div>
+<p class="note">「弗洛倫怕葉娜、瑞克」與「夜叉怕弗洛倫、瑪迦」來自玩家攻略站。其餘依英雄機制整理，不是官方勝率，熟練度常常比克制更重要。</p></section>
+
+<section class="band d" id="items"><h2>出裝理解</h2><p class="sub">不要背整套。每次開商店只問：我缺傷害、缺生存，還是敵人有東西要反制？</p>
+<div class="g" id="im"></div><h3 style="margin:30px auto 12px;font-size:23px">看到什麼，就出什麼</h3><div class="g" id="ic"></div>
+<p class="note">裝備名稱與效果會改，買之前看一下商店說明。輔助主動技能的切換方式也以遊戲內為準。</p></section>
+
+<section class="band" id="extra"><h2>補充觀念</h2><p class="sub">你沒列到，但最影響勝率的部分。</p><div class="g" id="ex"></div></section>
+
+<style>
+#pr label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}#pr label:first-child{border:0}#pr input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--river)}#pr input:checked+span{color:var(--soft);text-decoration:line-through}
+</style>
+<section class="band d" id="practice"><h2>練習清單</h2><p class="sub">一次只練一項，練到不用想再換下一項。勾選會留在這台裝置的瀏覽器。</p><div class="c" id="pr"></div></section>
+
+<section class="band" id="patch"><h2>2026 版本重點</h2><p class="sub">會影響打法的改動，新的在前面。</p><div class="c" id="pa"></div>
+<h3 style="margin-top:28px">資料來源</h3><ul style="margin-top:6px"><li><a href="https://moba.garena.tw/news/show/5793">官方 11/26 更新公告</a></li><li><a href="https://moba.garena.tw/news/show/5716">官方 9/23 十週年版本公告</a>、<a href="https://moba.garena.tw/news/show/5719">平衡性調整</a></li><li><a href="https://moba.garena.tw/news/show/5423">官方 1/14 創新紀元版本公告</a></li><li><a href="https://kwcomm.tw/AI/aov/meta-tier-list-2026-lanes-guide.html">玩家攻略站：五路英雄榜</a>、<a href="https://kwcomm.tw/AI/aov/jungle-rotation-slayer-dragon-macro-guide.html">雙龍時間與打野</a>、<a href="https://kwcomm.tw/AI/aov/counter-items-anti-heal-cleanse-guide.html">反制出裝</a></li></ul>
+<p class="note">玩家整理的攻略，非 Garena 官方網頁。路線打法、團戰與英雄克制包含一般 MOBA 觀念整理。</p></section>
+<div class="band" id="nx" style="padding-top:0"></div></main>
+
+<script>{
+const $=i=>document.getElementById(i),L=(a,t='ul')=>`<${t}>${a.map(x=>`<li>${x}</li>`).join('')}</${t}>`,card=([h,a,t])=>`<article class="c"><h3>${h}</h3>${Array.isArray(a)?L(a,t):`<p>${a}</p>`}</article>`;
+let st={};try{st=JSON.parse(localStorage.getItem('aov-guide')||'{}')||{}}catch{}
+const save=()=>{try{localStorage.setItem('aov-guide',JSON.stringify(st))}catch{}};
+const pick=(box,names,cur,fn)=>{const e=$(box);e.innerHTML=names.map((n,i)=>`<button type="button" aria-pressed="${i===cur}">${n}</button>`).join('');e.onclick=v=>{const b=v.target.closest('button');if(!b)return;[...e.children].forEach(x=>x.setAttribute('aria-pressed',x===b));fn([...e.children].indexOf(b))};fn(cur)};
+const ok=(v,n)=>Number.isInteger(v)&&v>=0&&v<n?v:0;
+
+const tw=[[42,280],[42,215],[42,150],[112,288],[140,260],[166,234],[120,358],[185,358],[250,358]];
+$('tb').innerHTML=tw.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7"/>`).join('');
+$('tr').innerHTML=tw.map(([x,y])=>`<circle cx="${400-x}" cy="${400-y}" r="7"/>`).join('');
+$('bf').innerHTML=[[92,220,'智慧','#62b6ff'],[195,300,'力量','#ff8064'],[308,180,'智慧','#62b6ff'],[205,100,'力量','#ff8064']].map(([x,y,n,c])=>`<g class="z" data-z="buff"><circle class="r" cx="${x}" cy="${y}" r="17"/><path d="M${x} ${y-12}l12 12-12 12-12-12Z" fill="${c}"/><text x="${x}" y="${y+31}">${n}</text></g>`).join('');
+
+const P=[
+['0:30','開野，看打野往哪走',['buff','mid'],['兩個 Buff 和野怪出生，打野選一邊開始。','線上先清第一波兵，別急著換血。','0:40 左右留意敵方野區，推測他會先到哪一路。','打野約 1:15 清完野，靠近他終點的那一路最容易被抓。']],
+['2:00','第一條魔龍、第一隻凱撒',['cp','dp'],['兩隻同時出生，先看中路和打野在哪一邊。','魔龍：全隊拿經驗和金幣。','凱撒：召喚先鋒幫忙推外塔。','敵方去打魔龍，我們就換凱撒和凱撒路外塔，不要全隊空手趕過去。']],
+['4:00','換線、抓人、拆外塔',['mid','cl','dl'],['邊路前 4 分鐘是 1 近戰 2 遠程兵，之後恢復一般兵線。','中路先清完兵，再往有機會的邊路移動。','哪一路外塔快倒，就把人數優勢放去那一路。','外塔倒了以後不要一個人站在河道對面清兵。']],
+['8:00','強化雙龍，開始打五人節奏',['cp','dp','mid'],['聖光魔龍、暗影凱撒出生，價值變高。','擊殺暗影凱撒可召喚推進單位，適合拿來拆二塔。','出生前 30 秒先推中線、占草叢。','這段時間落單死一次，常常直接賠掉一個大物件。']],
+['15:00','三隻史詩巨獸隨機來一隻',['cp','mid'],['魔神凱撒、深淵魔龍、太古巨猿隨機一隻，出現在凱撒龍池。','重生時間是 180 秒，打完就記下一次時間。','出生前先推三路兵線，全員帶滿血量和大招。','拿到後立刻集合推進，不要各自回野區刷錢。']],
+['20:00','巨獸變強，沿河道移動',['river','mid','base'],['巨獸受裂隙強化，會在中路河道巡遊，不再固定於龍池。','擊殺方獲得「至黯」覺醒增益，並召喚 3 波凱撒先鋒。','這時復活很久，輸一次團就可能結束。','沒有兵線就不要硬拆主堡，先等先鋒進塔。']]];
+pick('times',P.map(p=>p[0]),1,i=>{const p=P[i];$('ph').innerHTML=`<h3>${p[1]}</h3>${L(p[3])}`;document.querySelectorAll('#map .z').forEach(z=>z.classList.toggle('on',p[2].includes(z.dataset.z)))});
+
+$('mb').innerHTML=[
+['兵線決定你能不能走',['兵線推過河，敵人要先清兵，你才有時間支援或打龍。','自家塔前有大波兵時離開，會同時虧經驗和塔。']],
+['推線、控線、放線',['推線：想支援、回城、打龍時，快速清完。','控線：想讓敵人走遠一點，只補最後一下，讓兵停在自家塔前。','放線：被壓很慘時，放掉小兵保命，比送人頭划算。']],
+['每 5 秒看一次小地圖',['看到幾個敵人？看不到的就當作在你附近。','打野、中路同時消失，邊路立刻往塔後退。']],
+['Buff 各有用途',['智慧岩魔：回能量、減冷卻，適合一直放技能的英雄。','力量岩魔：普攻附帶緩速與額外傷害，適合追人和普攻英雄。']],
+['視野靠人和草叢',['進草叢前先丟技能探路。','坦克或輔助先走，射手和法師不當第一個進草的人。','優先看河道草、龍池入口、自家 Buff 旁。']],
+['塔比人頭值錢',['殺完人後的順序：能拆塔就拆塔 → 能打大物件就打 → 反野 → 回城。','殺完人沒有換到任何東西，優勢很快就消失。']]].map(card).join('');
+
+const EN=[
+['凱撒路',['等輔助先控到人，或敵方先手技能放完。','從側面走進去，目標是敵方射手或法師。','血量剩三成就往回拉，等回復或技能再進第二次。'],'敵方控制還在手上，你一個人從正面走進去。'],
+['中路',['坦克接觸敵人的那一刻，先丟控制。','敵人擠在窄路或龍池口時，放範圍大招。','沒人被控住，就只消耗，不交大招。'],'一開場就把控制往沒人的地方丟。'],
+['魔龍路',['前排已經擋住敵人，你才往前打第一下。','先打最近的人，前排退你就跟著退。','敵方刺客現身並交掉位移後，才放心往前。'],'為了打敵方射手，走到自己坦克前面。'],
+['打野',['團戰開始時先不露面，在側面草叢等。','看到敵方兩個硬控放完，馬上進後排。','殺完一個就用位移出來，等冷卻再進。'],'比坦克先進場，全部控制都丟在你身上。'],
+['輔助',['開團型：射手和中路離你半個螢幕內，才開。','保護型：不先手，等敵方刺客進來再控。','開完馬上回頭看射手是否安全。'],'只有打野跟到就開，後排還在路上。']];
+const LN=[
+{n:'凱撒路',g:'單人抗壓、牽制，中後期在邊線逼敵人來處理你。',h:'戰士、坦克',s:[['0–2 分','前兩波先補兵，記住對手關鍵技能的冷卻。他放空了再換血。'],['2–4 分','凱撒出生前把線推過去，打野來了一起打；沒人來就別自己去河道。'],['4–8 分','外塔拆掉後可以進敵方上半野區壓迫，看不到打野就停。'],['8 分後','大物件在魔龍側：你帶凱撒路吸人。大物件在你這側：提早到場當前排。']],w:['贏線不等於要一直壓。推深又沒視野，是最常見的死法。','打不贏就控線在塔前，吃經驗優先於吃金幣。','帶「傳送」時：先推線再傳去打架。傳送冷卻 90 秒，引導 2 秒。','隊友四人守塔時你去單帶，不要到敵方高地跟三個人單挑。'],m:'隊友要開團，你還在對角線清兵，又沒有傳送。',b:'第一件核心傷害或續航裝 → 鞋子 → 依對線對手出物防或魔防 → 反制裝。'},
+{n:'中路',g:'清線最快，支援兩邊，控制大物件附近的河道。',h:'法師',s:[['0–2 分','快速清第一、二波。創新紀元版本後中路前 4 分鐘是 2 近戰 2 遠程兵。'],['2–4 分','清完兵先看打野要去哪邊，一起過去。沒有機會就回來接下一波。'],['4–8 分','輪流幫兩邊拆外塔，自己的外塔盡量不要第一個倒。'],['8 分後','大物件出生前 30 秒清中線，再先卡河道草叢。']],w:['先清兵再支援。放著兵線走，塔會一直被磨。','控制技能先留著，等對方衝進來再放，比先丟更值得。','走支援路線時繞草叢，不要直接從河道中間走過去。','中塔倒了以後，野區會變得很危險，隊友反應慢就提醒。'],m:'支援撲空後又去另一邊，連續漏掉兩波兵。',b:'第一件魔攻或冷卻裝 → 魔穿鞋或韌性鞋 → 魔攻大件 → 敵方魔防高再補混沌法杖。'},
+{n:'魔龍路',g:'穩定吃錢，先成形，再負責拆塔和團戰輸出。',h:'射手',s:[['0–2 分','邊線前 4 分鐘有 2 隻遠程兵，補刀時更容易被消耗，站在自己小兵後方。'],['2–4 分','線先推過去，才去幫打野打魔龍。線在自家塔前就讓打野自己處理。'],['4–8 分','拆完外塔可以和中路換線，改在較安全的中路吃錢。'],['8 分後','跟著坦克走。先推中線再集合，不單獨去邊線清深兵。']],w:['團戰打離你最近、打得到又安全的人，不要穿過前排追敵方法師。','位移技能留來躲技能，不拿來衝進去打。','看不到敵方刺客時，站在輔助旁邊。','死亡的代價最高：你倒了，隊伍通常拆不動塔也打不動龍。'],m:'有兩件裝備就覺得能單挑，跑去野區找人。',b:'攻速或暴擊核心 → 攻速鞋 → 第二件輸出 → 晨星或天叢雲之刃打坦 → 保命裝。'},
+{n:'打野',g:'決定隊伍節奏：刷野、抓人、控大物件。',h:'刺客、戰士',s:[['0–1:15','順開：從凱撒側 Buff 刷到魔龍側，適合魔龍路強或對面射手好抓。逆開：反過來，適合先幫凱撒路。'],['1:15–2 分','抓一次終點那一路。沒機會就別蹲超過 10 秒，準備第一個大物件。'],['2–8 分','循環：刷野 → 看哪路兵線壓在我方塔前 → 抓人 → 拆塔或拿龍。'],['8 分後','先算大物件時間，再決定去哪刷野。出生前不要跑到地圖另一頭。']],w:['抓人看兵線：敵人越靠近我方塔，越好抓。','重擊留給大物件，血量抓準再按。','落後時刷野加反蹲，不要硬抓第三次同一路。','殺到人以後馬上問：可以拆塔嗎？可以打龍嗎？'],m:'為了抓人漏掉整片野怪，等級被敵方打野拉開。',b:'打野裝 → 核心傷害 → 鞋子 → 穿透或第二傷害 → 仙靈吊墜或死神鐮刀等保命裝。'},
+{n:'輔助',g:'開視野、保護核心、開團或反開團。',h:'坦克、功能型輔助',s:[['0–2 分','先幫中路或打野卡位置，再到魔龍路保護射手。'],['2–4 分','先進魔龍池旁的草叢，擋住對方打野的進場路線。'],['4–8 分','射手安全時去中路和打野一起動，射手被壓就留下。'],['8 分後','大物件前先到場。你的位置決定隊友敢不敢往前。']],w:['經濟留給隊友，不搶小兵最後一下。','開團前確認三件事：隊友在旁邊、輸出有大招、兵線不虧。','對面刺客很強時，控制技能留來保射手，不先開。','輔助主動技能依敵人換：控制多換清心，隱形多換魔眼。'],m:'隊友還在回城就自己衝進去開團。',b:'輔助裝 → 鞋子 → 依敵方傷害補物防或魔防 → 聖光圓盾等團隊防裝。'}];
+pick('lt',LN.map(l=>l.n),ok(st.lane,5),i=>{st.lane=i;save();const l=LN[i];$('lp').innerHTML=`<div class="lane"><div class="c w"><h3>${l.g}</h3><p>常見職業：${l.h}</p></div><div class="c"><h3>時間步驟</h3>${l.s.map(x=>`<div class="row"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><div class="c"><h3>注意事項</h3>${L(l.w)}</div><div class="c"><h3>團戰進場時機</h3>${L(EN[i][1],'ol')}</div><div class="c"><h3>出裝順序</h3><p>${l.b}</p></div><div class="c w"><h3>最常犯的錯</h3><p class="hot">${l.m}</p></div></div>`});
+
+$('ob').innerHTML=[
+['魔龍（2:00）','全隊得到經驗和金幣。適合想拉開等級、養射手和打野的時候。'],
+['凱撒（2:00）','召喚凱撒先鋒幫忙推塔。適合敵方凱撒路外塔已經殘血的時候。9/23 起擊殺凱撒的先鋒從 1 波變成 2 波。'],
+['聖光魔龍、暗影凱撒（8:00）','暗影凱撒可召喚推進單位拆塔。拿到後選一路集中推，另外兩路的兵也先推出去。'],
+['深淵魔龍（15:00 隨機）','掉落「黑暗之賜」，要走過去撿，效果是免死一次。優先讓主要輸出或開團的人拿到。'],
+['太古巨猿（15:00 隨機）','全隊有震地傷害和回復，擊殺者獲得「巨猿助力」。適合近身打長時間團戰。'],
+['魔神凱撒（15:00 隨機）','全隊大量護盾和傷害加成。護盾還在時直接推塔開團。'],
+['20:00 強化巨獸','拿到「至黯」覺醒增益和 3 波凱撒先鋒。這通常是決定勝負的一波，五個人都要到。'],
+['雙龍會反擊','雙龍有「本源轟擊」。已經拿到光、暗羈絆的英雄去打，會被鎖定並承受更強的攻擊，領先方也不能隨便硬開。']].map(card).join('');
+const Q=[['敵方打野死了',3],['敵方少 2 人以上',3],['附近兵線已推過河',2],['我方打野有重擊',2],['主要輸出在場、血量夠',2],['看不到敵方 3 人以上',-3],['我方打野死了',-4],['敵方兵線正在拆我們的塔',-3]];let dq=new Set([2,3,4]);
+const ds=()=>{$('dq').innerHTML=Q.map((q,i)=>`<button type="button" aria-pressed="${dq.has(i)}">${q[0]}</button>`).join('');let s=0;dq.forEach(i=>s+=Q[i][1]);if(dq.has(6)&&dq.has(3))s-=2;
+const r=dq.has(6)?['先不要打','沒有重擊很容易被搶。改清兵、守視野，等打野復活。若敵方五人全倒，才直接推塔或拿龍。']:s>=7?['可以直接打','輸出全開，坦克站在敵人會來的入口。打完馬上推最近的塔。']:s>=4?['可以開，但準備轉打人','先打掉一部分血量，敵人靠近就停手接團，不要一邊被打一邊硬收。']:s>=1?['先做準備','先推兵線、占草叢、等人到齊，再開打。']:['不要打','先守塔清兵。看不到敵人時進龍池，最容易被一次包圍。'];
+$('da').innerHTML=`<h3 class="hot">${r[0]}</h3><p>${r[1]}</p>`};
+$('dq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=[...$('dq').children].indexOf(b);dq.has(i)?dq.delete(i):dq.add(i);if(dq.has(i)){if(i===0||i===3)dq.delete(6);if(i===6){dq.delete(3)}}ds();$('dq').children[i].focus()};ds();
+
+$('why').innerHTML=[['開的時候，射手和中路打得到人嗎？','開太早。後排進畫面再開。'],['打得到，那他們有出手嗎？','隊友沒跟。開之前先按集合，還是不跟就改保護射手。'],['有出手，對面有死人嗎？','傷害不夠或打錯人。先打最近的，經濟落後就只抓落單。'],['有死人，那你們有收手嗎？','打贏沒收。換到人就撤，或直接拆塔。']].map((x,k)=>`<div class="row"><b>第 ${k+1} 問</b><span><b style="color:#fff">${x[0]}</b><br><span class="hot">沒有：</span>${x[1]}</span></div>`).join('');
+$('en5').innerHTML=EN.map(e=>`<article class="c"><h3>${e[0]}</h3>${L(e[1],'ol')}<p style="margin-top:8px"><span class="hot">不要：</span>${e[2]}</p></article>`).join('');
+
+const U=(a,c)=>a.map(([n,x,y])=>`<circle cx="${x}" cy="${y}" r="17" fill="${c}" stroke="#0a231f" stroke-width="3"/><text x="${x}" y="${y+6}">${n}</text>`).join(''),
+B=a=>U(a,'#6fbcff'),E=a=>U(a,'#ff8a7a'),T=(x,y,t)=>`<text class="lb" x="${x}" y="${y}">${t}</text>`,
+W=(x,y,c)=>[0,1,2,3].map(i=>`<rect x="${x+(i%2)*13}" y="${y+(i>>1)*13}" width="9" height="9" rx="2" fill="${c}"/>`).join(''),
+A=d=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ar)"/>`,
+TW=(x,y,c)=>`<path d="M${x-13} ${y+20}v-28l13-14 13 14v28Z" fill="${c}" stroke="#0a231f" stroke-width="3"/>`,
+G=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#2f8a52"/>`,
+PIT=(x,y)=>`<circle cx="${x}" cy="${y}" r="38" fill="#3b1f4d" stroke="#c78cf0" stroke-width="3"/>`,
+F=(k,b,cap)=>`<figure class="${k?'bad':''}"><svg viewBox="0 0 360 230" role="img" aria-label="${cap[0]}：${cap[1]}"><defs><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#fff"/></marker></defs><rect width="360" height="230" fill="#1d5a45"/>${b}</svg><figcaption><h3>${k?'先退：':'可以打：'}${cap[0]}</h3><p>${cap[1]}</p></figcaption></figure>`;
+const S=[
+['正面五打五',G(150,10,70,42)+A('M205 31Q265 22 318 62')+B([['輔',180,95],['凱',180,150],['中',112,120],['魔',45,130],['野',188,31]])+E([['輔',245,115],['凱',250,165],['中',300,120],['魔',326,95],['野',300,175]]),['前後分層，側面有人','輔助和凱撒路擋在前，中路在中間，射手在最後，打野在側草等。'],
+B([['魔',195,120],['中',180,170],['輔',60,60],['凱',45,175],['野',235,85]])+E([['輔',262,120],['凱',262,170],['中',300,85],['魔',330,130],['野',215,40]])+A('M212 54 203 92'),['射手站最前面','坦克還在後面，射手先接觸敵人，敵方打野已經從側面靠近。'],
+['五個人都在一個螢幕內，沒有人在回城。','看得到敵方打野，或知道他剛死。','至少兩個關鍵大招好了。'],['輔助控到第一個人。','中路接控制，凱撒路上前。','射手打最近的人。','打野等敵方控制放完，從側面進後排。']],
+['搶大物件',PIT(75,125)+T(75,180,'大物件')+G(150,8,64,40)+B([['野',98,108],['魔',122,150],['中',150,105],['凱',200,150],['輔',198,85]])+E([['輔',285,80],['凱',290,130],['中',328,105],['魔',330,160],['野',318,45]]),['先到，並擋住入口','輔助和凱撒路卡在敵人和龍池中間，打野留重擊，輸出可以同時打龍也能轉頭打人。'],
+PIT(105,120)+T(105,192,'大物件')+B([['野',105,120],['魔',72,108],['中',88,150],['凱',135,95],['輔',122,150]])+E([['輔',190,80],['凱',195,165],['中',245,120],['魔',290,125],['野',40,45]]),['五個人擠在龍池裡','沒人顧入口，一個範圍控制就能打到全部人，打野也可能從牆外搶走。'],
+['中路兵線已經推過河。','河道草叢有我們的人。','我方打野活著，重擊好了。'],['先占入口草叢，再開打。','敵人一靠近，全員停手轉打人。','打贏一人以上再回頭收大物件。','拿到後集合推最近的一路。']],
+['抓落單',G(208,8,70,42)+B([['輔',165,85],['野',235,30],['中',125,130],['凱',200,170],['魔',70,130]])+E([['中',222,110],['魔',340,40]])+A('M180 91 199 101')+A('M206 153 215 134'),['多打一，退路被封','前後都有人，敵方隊友在很遠的地方。控住後 3 秒內可以打死。'],
+TW(285,115,'#ff6d5c')+B([['野',235,115],['中',165,90],['凱',150,150],['魔',95,120],['輔',45,170]])+E([['中',325,115],['輔',300,50],['凱',300,180],['魔',338,65],['野',250,40]]),['追到敵方塔下','隊形拉成一直線，敵方四個人在等，最前面的人會先死。'],
+['落單的人身邊一個螢幕內沒有隊友。','我們到場人數多兩個以上。','附近沒有敵方防禦塔。'],['打野或輔助先卡他回家的路。','第一個控制結束前接第二個控制。','超過 5 秒沒打死就停止追擊。','殺完立刻拆塔或拿大物件。']],
+['進攻高地',TW(265,115,'#ff6d5c')+W(222,105,'#6fbcff')+B([['輔',185,75],['凱',180,155],['中',125,100],['魔',145,205],['野',75,130]])+E([['輔',315,65],['凱',315,165],['中',340,115]])+T(232,90,'兵線'),['兵線先進塔，人在後面','小兵擋塔的攻擊，射手在旁邊拆塔，其他人防著敵方衝出來。'],
+TW(235,115,'#ff6d5c')+B([['凱',268,95],['野',275,150],['輔',210,65],['魔',165,130],['中',120,90]])+E([['輔',310,70],['凱',312,170],['中',338,118],['魔',335,30],['野',330,210]]),['沒有兵線就越塔','塔會一直打我們的人，敵方復活後還能馬上回來。'],
+['一波大兵或凱撒先鋒正在進塔。','敵方至少少一人，或另一路也有兵壓著。','知道敵方誰有先手開團技能。'],['等兵線先接觸防禦塔。','射手拆塔，前排站射手旁邊。','敵人衝出來，先打衝最前面的。','塔倒就看血量，不夠便全員後退。']],
+['防守高地',TW(105,115,'#6fbcff')+W(170,105,'#ff8a7a')+B([['輔',85,60],['凱',88,170],['中',45,95],['魔',35,145],['野',35,200]])+E([['輔',222,85],['凱',222,150],['中',275,115],['魔',325,115],['野',290,55]]),['站在塔後，等敵人進來','塔幫忙打，中路和射手只清兵，控制留給踏進塔範圍的人。'],
+TW(65,115,'#6fbcff')+B([['凱',215,110],['輔',165,165],['中',130,80],['魔',95,165],['野',180,40]])+E([['輔',255,85],['凱',260,140],['中',305,115],['魔',335,155],['野',300,50]]),['一個一個走出塔','人數沒有優勢還離開塔，剛好讓敵人逐一處理。'],
+['大家都在塔的範圍內。','中路和射手清得掉這波兵。','敵人走進塔內，或已經空掉關鍵技能。'],['先清兵，不追人。','敵人進塔，輔助先控最前面的。','全隊一起打同一個人。','守住後把三路兵推出去。']],
+['四一分推','<path d="M20 35H340M20 165H340" stroke="#d9c79a" stroke-width="22" opacity=".45"/>'+T(130,18,'邊路')+T(60,223,'中路')+W(262,22,'#6fbcff')+TW(325,42,'#ff6d5c')+B([['凱',235,35],['輔',185,145],['野',150,190],['中',125,145],['魔',75,170]])+E([['凱',290,72],['輔',262,150],['中',300,185],['魔',335,160]]),['四人守著不接，一人推塔','敵人派人回去守，正面就少人。敵人不回去，邊塔就會倒。'],
+'<path d="M20 35H340M20 165H340" stroke="#d9c79a" stroke-width="22" opacity=".45"/>'+T(130,18,'邊路')+T(120,223,'中路')+B([['凱',45,35],['輔',210,145],['野',220,190],['中',165,150],['魔',130,180]])+E([['輔',252,130],['凱',262,175],['中',300,145],['魔',335,175],['野',185,105]]),['四打五，還有一人在清兵','邊路的人幫不上忙也沒拆到塔，正面少人卻先開戰。'],
+['邊路英雄能單挑，或有位移可以逃。','正面四人有清線能力，守得住。','單帶的人知道敵方打野在哪。'],['邊線先推過河，四人才到中路露面。','敵人往邊路走，正面就逼塔。','敵人五人衝中路，正面後退，邊路拆塔。','單帶的人看到兩人來抓就撤。']]];
+pick('sc',S.map(x=>x[0]),0,i=>{const x=S[i];$('duo').innerHTML=F(0,x[1],x[2])+F(1,x[3],x[4]);$('sg').innerHTML=card(['三項都有，勝率才高',x[5]])+card(['進場順序',x[6],'ol'])});
+
+$('tf').innerHTML=[
+['開打前先問四個問題',['人數有沒有比較多？','大招和主要裝備好了沒？','兵線會不會讓我們掉塔？','打贏能拿到什麼？塔、龍或主堡。'],'ol'],
+['開戰順序',['坦克先控到人，或逼出對方位移。','法師接控制和範圍傷害。','射手從最近的目標開始打。','刺客等對方控制技能放完，再進後排。'],'ol'],
+['團戰結束後',['贏兩人以上：推塔、打大物件。','只贏一人且大家殘血：推一波兵就回城。','輸了：剩下的人守塔清兵，不去救已經救不到的隊友。']],
+['不該打的團',['少人、關鍵大招沒好。','敵方剛拿增益，先拖到時間過。','狹窄入口對上範圍控制多的陣容，改去寬的地方打。']],
+['守高地',['站在塔後清兵，不出塔找人。','範圍控制留給擠在門口的敵人。','守住一波後先把三路兵推出去，再去搶大物件。']]].map(card).join('');
+
+const LN5={凱:'凱撒路',野:'打野',中:'中路',魔:'魔龍路',輔:'輔助'};
+const H=`弗洛倫|凱野|T0|戰士|撿花觸發最大生命百分比真傷，單挑和續航都強|葉娜、瑞克、連續控制|花落地時拉開距離，不要站在花旁邊換血|回血,真傷,物理|隊友先接戰後從側面進，等第一朵花出現再貼上去；花撿完、技能空了就退。
+葉娜|凱|T0|戰士|雙形態切換，有護盾，11/26 再增強護盾與傷害|遠距離消耗、連續控制|等護盾消失再打，前期不要長時間硬換|護盾,物理|護盾和強化都準備好才進，先打邊緣的人；護盾消失前決定要殺還是退。
+夜叉|凱輔|T0|戰士|單挑、分推強，大招能困住一個人|弗洛倫、瑪迦|不要單獨去守他，兩人一起處理|分推,物理|敵方核心離隊友較遠時，用大招留住他；旁邊有兩人以上就不要開。
+愛里|凱|T1|戰士|多段突進，切後排，有回復|硬控、拘魂|控制留到她衝進來再放|回血,位移,物理|敵方硬控交掉後再切後排，留一段位移出來。
+瑞克|凱輔|T1|戰士|三種劍型態切換，連招爆發高|被風箏、硬控|看他換型態後的空檔再打|爆發,控制,物理|先選好型態再進，等敵方控制交完接整套連招。
+筱清|凱野|T1|戰士|近身連招，持續作戰|被風箏、控制|躲開起手再還手|物理|等敵方拉開距離的技能用掉再貼身，優先處理前排旁的輸出。
+龍馬|凱野|T1|戰士|攻擊距離比一般戰士長，適合消耗。9/23 有削弱|能快速貼身的戰士|等長槍技能放空再上前|消耗,物理|先在最遠攻擊距離消耗，對方掉到半血左右再往前。
+塔拉|凱野輔||坦克|血越少攻擊越高，大招大量回血，好上手|拘魂、百分比傷害|大招開著就先退，別在她殘血時單挑|回血,坦,物理|先扛第一輪傷害，血量偏低時開大招回復並往前壓，不要等到快死才按。
+納克羅斯|野|T0|刺客|多段位移，刷野、反野都快|指向控制、硬控|等他位移用完再控|位移,爆發,物理|團戰開始後約 2 到 3 秒，看到控制放完再切射手；殺完立刻位移出來。
+星葵|野|T0|刺客|靈活進場收割，11/26 增強被動傷害|硬控、前期被入侵|前期多看她野區，團戰留控制|位移,爆發,物理|側面等敵方前排往前走，後排露空再進；收不掉就先撤。
+潘因|野中|T0|刺客|爆發高，擅長秒後排|仙靈吊墜、有人保護的射手|後排靠近輔助，不走單|爆發,魔法|敵方後排剛用掉位移或護盾時進，先秒法師或射手。
+綺蘿|野|T1|刺客|能利用地形接近後排|控制、魔防|站位離牆遠一點|爆發,位移,魔法|繞到牆或側面，等敵人都看向正面再進。
+悟空|凱野|T1|刺客|隱身靠近，強化普攻爆發|魔眼、物防|脆皮別單獨走，聽到或看到異常就先退|隱身,爆發,物理|隱身靠近落單的脆皮；有人站在他旁邊就再等，不急著打。
+祖卡|凱野||戰士|位移多、技能帶護盾，適合抓沒位移的人|控制、坦克|跳過來的瞬間控住|位移,爆發,護盾,物理|射手交出位移後跳進去，技能打完就離開，不留在原地普攻。
+莉莉安|中|T0|法師|消耗和近身刺殺都可以|貼身刺客、魔防|走斜線躲技能，血量不滿別站前面|消耗,爆發,魔法|先遠距離消耗，目標血量不夠撐一輪時再靠近收尾。
+拉茲|中|T0|法師|草叢埋伏，近身爆發帶控制|長手、先被探到草叢|進草前先丟技能|爆發,控制,魔法|在草叢等敵人先走進來，第一下控到人才接整套。
+令月|中|T0|法師|射程遠，控制區域強|能繞後的刺客|別和她遠距離互耗，直接找角度進場|消耗,控制,魔法|維持最遠距離，敵人擠在入口時放控制，不主動往前走。
+洛里昂|中|T1|法師|團控範圍大，團戰續航好|爆發切入、分散站位|別擠在一起|控制,魔法|敵方兩人以上靠在一起、前排已接觸時，再放團控。
+圖倫|中野凱|T1|法師|位移多、收割快，逆風較難打|硬控、魔防|殘血先退，不給他收頭|位移,爆發,魔法|前半段只在外圍消耗，有人殘血再用位移進去收。
+克里希|中|T1|法師|清線快、有範圍控制，適合新手|刺客、有位移的英雄|側向走位躲擊飛|控制,魔法|等輔助控到人後接範圍技能，確保第一個控制打得中。
+蘿兒|中|T1|法師|持續施法、有回復，9/23 增強|硬控、拘魂|打斷她，不讓她一直放|回血,魔法|敵方打斷技能放完後進到中距離持續輸出，被近身就先拉開。
+普雷塔|中||法師|2026 重製，可遠程消耗，也可靠強化普攻輸出。11/26 有削弱|刺客、沒有位移|繞側面接近，別慢慢互耗|消耗,魔法|開打前先疊消耗，前排接戰後在後方持續打，沒人保護時不要站前面普攻。
+貂蟬|中||法師|冰凍控制多，自帶護盾|清心、遠距離|分散站位，等冰凍放完再進|控制,魔法|敵人衝進來的瞬間冰凍，先保後排，再對擠在一起的人放大招。
+亥犽|魔|T0|射手|真傷加位移，後期打坦克很快|前期壓制、硬控|成形前多抓他，不靠疊防硬扛|真傷,位移|前排擋住後從最近的坦克開始打，敵方突進用掉才往前移動。
+蘇|魔|T0|射手|超遠狙擊，能提供視野|快速貼身、側翼繞後|不要站直線不動，逼他近身打|消耗,物理|開打前先狙掉一個人的血，團戰中站側後方；有人繞後就先移動。
+卡芬妮|魔|T1|射手|兩種射擊模式，可邊走邊射，也能遠距離開砲|控制、物防|一次控死，別追著她跑|消耗,物理|前排接戰後切連射邊走邊打，敵人殘血再切砲擊收尾。
+凡恩|魔|T1|射手|飛鏢有不同效果，黃鏢可暈人，適合新手|長手、控制|換血前留意黃鏢|控制,物理|先丟黃鏢留住衝過來的人，確定安全再持續輸出。
+堇|魔|T1|射手|位移後強化攻擊，短時間傷害高|被貼身連控、物防|翻滾用掉後再打她|位移,爆發,物理|留翻滾等敵方第一個突進，躲掉後再反打。
+特爾安娜絲|魔||射手|射程長、輸出穩，好上手但沒位移|刺客、位移戰士|從側面切，不要正面走過去|物理|坦克接觸後才走進射程，身邊一定要有輔助。
+勇|魔||射手|後期普攻輸出高，9/23 增加視野能力|刺客、突進|前期壓線，不讓他安穩發育|物理|先用長距離技能消耗並找視野，前排站穩再持續普攻。
+伯頓|輔|T0|坦克|開團和保護都行，9/23 提高減傷上限|百分比傷害、穿透|先打他後面的人|坦,控制|敵方核心走到我方可跟上的距離時開；隊友沒到就只擋位。
+薩尼|輔|T0|坦克|控制直接、自己能回血，適合新手|被拉開、穿透|別站他和牆中間|坦,控制,回血|隊友有大招時控最前面的人；我方射手被切就回頭保護。
+芽芽|輔|T0|輔助|跟著核心提供護盾|爆發集火|先逼出護盾，再集中一個人|護盾|敵方準備爆發的那一刻給護盾，不要提早用掉。
+皮皮|輔|T0|輔助|能把隊友收進肚子裡保護|分散戰場、打時間差|等他吐出人再放大招|坦|看到隊友即將被控死再收進來，放出位置選在我方後排。
+牛魔王|輔|T1|坦克|衝撞開團、連續控制，9/23 有削弱|清心、站位分散|後排保持距離，開完就反打|坦,控制|敵人背後靠牆或兩人以上靠近時衝撞，控完由隊友接。
+夸克|輔|T1|坦克|鉤子抓單強|有小兵或坦克擋在前面、清心|走位不要停，躲草叢視角|坦,控制|鉤子只在隊友能馬上打到的距離出；沒勾到就先退。
+若伊|輔|T1|輔助|大招能把隊友帶到場，11/26 新增護盾|打斷節奏、快速擊殺|開打前算好會多出人|護盾|先到側面站好位置，確認隊友都準備好再帶人進場。
+海倫|輔||輔助|團隊回復能力強|拘魂、爆發集火|先處理她，或一次打死一個|回血|第一輪傷害打完、多人掉血時再放回復，不在滿血時用。
+提米|輔||輔助|幫隊友加錢，大招可復活隊友|先殺提米、拖過大招時間|別把全部技能用在有復活的人身上|護盾|核心快被集火時提前開復活，不要等他倒了才想到。
+阿萊斯特|中輔||法師|大招可壓制單一目標，9/23 增強|被打斷、有人先解決他|清心解不掉壓制，核心別先露位置|壓制,控制,魔法|敵方核心走進我方隊形、旁邊沒人能打斷你時再壓制。
+凱恩|凱野輔||刺客|隱身靠近，標記後短時間爆發高|魔眼、物防|脆皮不走單，看到他消失就靠向隊友|隱身,爆發,物理|隱身繞到側面，等射手身邊沒人再出手，殺不掉就走。
+布萊特|野||刺客|突進快，兩段斬擊都有高傷害|硬控、物防|他突進後立刻接控制|位移,爆發,物理|等敵方控制交完，從側面突進打第一套，不要正面走進去。
+刀鋒寶貝|野||刺客|擊殺後技能重置，越殺越順|硬控、物防|別留殘血的人在前面讓她重置|爆發,位移,物理|先等有人殘血，收掉第一個再靠重置打第二個。
+銀晝|野輔||刺客|鎖鏈命中後能拉近敵人或自己|有兵或坦克擋住、控制|走位不要直線，站在前排後方|位移,控制,物理|先丟鎖鏈，中了隊友又在旁邊才進；沒中就等下一次。
+閃電俠|野中||刺客|跑速很快，範圍魔法傷害|硬控、魔防|他衝進來時先控再打|位移,爆發,魔法|敵人擠在一起時衝進去放大招，放完馬上跑出來。
+科里納卡|野|T1|刺客|飛行突進，秒後排能力強|硬控、抱團|後排靠近輔助，別站空曠處|位移,爆發,物理|從側面飛向敵方射手，確定前排來不及回頭再開。
+莫拉|凱野|T1|刺客|多段位移，大招期間很難被選中|指向控制、拘魂|等他位移結束那一下再控|位移,爆發,物理|先用普攻疊好大招，再用位移進後排；被集火時開大躲技能。
+奎倫|野||刺客|隱身加背後攻擊，爆發很高|魔眼、物防|團戰時背對隊友，不背對草叢|隱身,爆發,物理|繞到後方，從背後出手；打不死先隱身離開。
+蘇離|野||刺客|用血量換技能，能吸血續航|拘魂、集火|先降低回復再打她|回血,爆發,物理|血量夠時才進，打到兩人以上才有回復。
+齊爾|野||刺客|風的分身和突進，大招期間難以攻擊|硬控、魔防|他大招落地時接控制|位移,爆發,魔法|技能先消耗一輪，敵人半血再突進開大。
+阿茲卡|中||法師|沙土控制連續，團戰能暈住多人|貼身刺客、沒位移|從側面切，或逼他先交技能|控制,消耗,魔法|站在前排後面，敵人擠在一起時放控制。
+邦尼|中||法師|範圍技能，適合站遠處消耗|刺客、突進|走位躲技能，抓空檔靠近|消耗,魔法|前排接戰後再放技能，不要當第一個露面的人。
+達爾西|中||法師|次元之門能把離開的人拉回來|位移多的刺客、魔防|別在門的範圍裡戀戰|控制,爆發,魔法|敵人走進範圍再開門，拉回的瞬間接爆發。
+狄拉克|中||法師|蓄好技能後一次爆發，距離遠|貼身刺客|別站直線，看到他蓄技能先側移|消耗,爆發,魔法|先把技能準備好，隊友控到人再一次打出。
+伊格|中||法師|遠距離火焰消耗，範圍傷害穩|刺客、突進戰士|不要對峙太久，從側面開|消耗,魔法|全程保持最遠距離，敵人站定時再放大招。
+伊耿士|中||法師|範圍燃燒傷害，11/26 增強傷害與回復|刺客、分散站位|別擠在一起吃範圍|爆發,回血,魔法|敵方三人靠近時開大，單人就用小技能消耗。
+盧蜜亞|中|T1|法師|超遠支援大招，控場距離長|貼身刺客|走側面，別在她正前方走直線|消耗,控制,魔法|隊友在別路開打時先放遠程大招，再走過去。
+依夏|中||法師|和夥伴夢夢一起打，能控住單人|集火、位移|先處理本體，別追著夢夢打|控制,魔法|夢夢先上控人，自己留在後面接傷害。
+金納|中||法師|比一般法師耐打，近距離持續傷害|長手、拘魂|拉開距離打，不讓他貼著|坦,魔法|跟在坦克旁進場，站進人堆持續傷害。
+卡莉|中||法師|大招原地引導，傷害很高|任何打斷|留一個控制專門打斷她大招|爆發,魔法|確認敵方打斷技能都交了，再開大。
+颯枷|中||法師|連續位移到空中，打斷難、傷害高|開場先控、魔防|他起飛前先控住|位移,爆發,魔法|先用小技能碰到人，再接位移連招，沒準備好不要硬飛。
+瑪迦|中||法師|邊打邊回血，適合站在人堆裡|拘魂、風箏|先出拘魂，別跟他近身互耗|回血,魔法|技能先打到人疊好強化，再往前貼。
+穆加爵|中||法師|毒會累積，拖越久越痛|爆發、刺客|速戰速決，別邊退邊吃毒|消耗,回血,魔法|開戰前先疊毒，疊滿再引爆，不急著衝。
+娜塔亞|中||法師|大招射線傷害高，能暈人|側面切入、位移|她開大時往旁邊走，別往後直退|控制,爆發,魔法|先暈到人再開大；隊友控住時也可以直接接。
+瀾|中||法師|護盾、回復加控制，偏保護隊友|拘魂、爆發集火|先打掉她保護的人或先控她|護盾,回血,控制,魔法|跟著前排走，隊友被打時才給護盾，再接大招控制。
+薇菈|中||法師|單體暈人加爆發，好上手|位移、清心|注意她在不在草叢，別落單|控制,爆發,魔法|躲草叢等人靠近，先暈再放全部技能。
+希露卡|魔||射手|架砲遠程攻擊，守線和推塔強|側面突進、沒位移|不要正面走過去，從側面切|消耗,物理|先架好砲再開戰，敵人繞過來就提早收砲。
+蘭鐸|野魔|T1|射手|位移很多，邊閃邊打|範圍控制、指向控制|留範圍控制，別用單發技能追|位移,物理|等硬控交完再往前打，留一段位移退回來。
+菲尼克|野魔||射手|範圍傷害高，刷野清線快|貼身刺客|別擠在一起吃彈射|爆發,物理|敵人擠在窄路時放大招，效果最好。
+拉維爾|魔||射手|攻速高，持續輸出和遠程支援|突進、控制|前期多壓，不讓他安穩發育|控制,物理|前排站穩後才開始普攻，大招拿來留人或收尾。
+琳蒂|魔||射手|草叢附近強，能探視野、強化攻擊|空曠地形、突進|別進她占住的草叢區|位移,物理|繞草叢打，先探到人再開第一槍。
+摩恩|魔||射手|比一般射手耐打，近中距離傷害高|長手射手|保持距離，別跟他貼著互打|坦,控制,物理|敵人衝進來時反而可以打，靠控制留人。
+史蘭茲|魔||射手|遠距離長槍能暈人|小兵擋槍、突進|站在兵後面，別走直線|控制,消耗,位移,物理|先丟長槍，暈到人隊友才上。
+緹莉|魔||射手|普攻會迴旋，走位影響傷害|突進、硬控|貼近她，讓她沒時間走位|物理|前排接戰後斜著走位打，讓迴旋的攻擊也打到人。
+小丑|魔||射手|近距離爆發高，標記疊好很痛|長手、控制|別讓他靠近疊標記|爆發,物理|敵人衝過來時再打，近距離一套帶走。
+索文|魔|T1|射手|可換不同子彈，因應目標|突進、控制|看他換彈的空檔進攻|控制,物理|開戰前先換好需要的子彈，再走進射程。
+靈靈|魔||射手|爆炸範圍大，推塔快|刺客、沒位移|別擠在一起，直接切她|爆發,物理|敵方控制交掉後再開大招，站在坦克後面放。
+愛麗絲|輔||輔助|暈人、加速、護盾都有，好上手|爆發集火、血少|先打她，她很脆|控制,護盾,魔法|隊友要衝時給加速，等敵人站定再放大範圍。
+安奈特|中輔||輔助|風能推開敵人，還能回復|長手消耗、拘魂|等她大招結束再進|控制,回血,魔法|有人切射手時再用風推開，大招留到對方全進來。
+查戈納爾|輔||輔助|能幫隊友解除和抵抗控制|持續傷害、拘魂|先逼他解控，再放主要控制|坦,魔法|隊友快被控住時開大，不要一開場就用。
+克萊斯|輔||輔助|變身後能控一群人，護盾保排|先拉扯、變身前打他|他沒變身時先開戰|控制,坦,護盾|能量滿了再找團戰，變身跳進人堆。
+哥德爾|輔||輔助|推開和暈人，大招引導控一片|打斷、分散站位|留控制打斷他大招|控制,護盾,魔法|等敵方打斷技能交了，再對擠在一起的人放大。
+卡瑞茲|輔||輔助|能讓隊友隱身，並把敵人拉到一起|魔眼、分散站位|他消失時先散開，開魔眼|隱身,控制|帶隊友隱身靠近，拉到兩人以上再開打。
+朗博|輔|T1|輔助|範圍控制穩，好上手的前排|穿透、拉扯|別站在一起被他一次控到|坦,控制|走到人堆中間再放大，隊友要在後面跟得到。
+艾瑞|輔||坦克|大招壓制單人|被打斷、隊友集火她|核心站遠一點，先逼她交大|壓制,回血,坦|只壓敵方最強的那個，隊友要能立刻打到。
+阿塔|凱輔||坦克|回復強，越打越久|拘魂、真傷|先上拘魂，最後再打他|回血,坦,控制|先衝撞進去吃技能，靠回復撐住給隊友輸出。
+麥克思|凱輔||坦克|大招可以遠距離飛向目標|控制、抱團|看到他飛過來就靠近隊友|坦,位移|看到敵方有人落單，再用大招飛過去。
+美娜|凱輔||坦克|鐮刀勾人加嘲諷，能逼人打她|拉開距離、穿透|別擠在她旁邊開技能|坦,控制,回血|閃現或側面靠近，嘲諷兩人以上再給隊友輸出。
+歐米茄|輔||坦克|拆塔快，近身控制多|被拉扯、長手|他靠近塔時先清兵|坦,控制,分推|前期跟著推塔，團戰擋在射手前面控人。
+渥馬爾|輔||坦克|擊飛和暈人多，近身很難走掉|風箏、穿透|保持距離，不讓他貼上|坦,控制|從側面或草叢靠近，先控後排再給隊友接。
+諾可西|凱輔||坦克|護盾厚，能把人拖著走，9/23 增強|拉開距離、穿透|注意別被她拖進對方人堆|坦,護盾,控制|先開護盾再進，把敵方輸出拖到隊友面前。
+贊尼爾|凱輔||坦克|大招可遠距離支援隊友並給護盾|斷他支援、分開打|他不在畫面時也要當作會到|坦,護盾,分推|平常帶邊線，隊友被開的瞬間用大招過去。
+古木|凱輔|T1|坦克|定住一大片區域，前排厚|穿透、分散站位|別在窄路跟他打|坦,控制|卡住入口再放控制，讓敵人進退不得。
+亞連|凱||戰士|雙劍連招，熟練後單挑強|硬控、被風箏|他連招途中打斷|爆發,位移,物理|先把強化準備好，敵方控制交了再接連招。
+艾蜜莉|凱||戰士|開大後攻防都提高，單挑強|被風箏、控制|她開大時先拉開，結束再打|位移,物理|隊友先開，開大招後從側面追後排。
+阿杜恩|凱輔||戰士|護盾加控制，前排穩|穿透、真傷|先打他後面的人|坦,護盾,控制,物理|護盾開好先衝，控到人給隊友接。
+莫托斯|凱輔||戰士|操作簡單，能沉默並跳向目標|被風箏|保持距離，別讓他貼身|坦,控制,物理|鎖定敵方法師，沉默後接大招跳過去。
+艾翠絲|凱野||戰士|突進斬擊，對殘血傷害高|硬控、拘魂|血量低時先退，別讓她收|位移,回血,物理|前面先消耗，敵人半血以下再突進收掉。
+夜姬|凱野||戰士|突進後續航強，追人能力好|拘魂、連續控制|等她突進完再控|位移,回血,物理|隊友先控到人再進，靠大招回復撐住第二輪。
+埃羅|凱野||戰士|疊攻速後持續傷害很高|被風箏、硬控|他疊起來前先拉開|回血,物理|先在前排身上疊好層數，再轉打後排。
+凱格路士|凱||戰士|越打越強，持續普攻傷害高|開場爆發、被風箏|不讓他一直打到人|物理|等第一波技能過了再進，先打最近的疊層數。
+呂布|凱野||戰士|大招期間吸血，正面很能打|拘魂、控制|他開大時先跑，別硬拼|回血,物理|確定能打到兩人以上再開大，走進去持續普攻。
+馬洛斯|凱輔||戰士|範圍真傷，大招跳進人堆|被風箏、位移|別擠在一起，他跳下來就散開|真傷,坦,控制|技能先強化好，看到兩三人擠一起再跳。
+洛克|凱野||戰士|散彈近距離傷害高，有護盾|被拉開距離、控制|不讓他貼臉|護盾,爆發,物理|開大抵抗控制後貼近射手，近距離開火。
+司科德|凱野||戰士|拳頭越疊越痛，打人拆塔都快|被風箏、硬控|別讓他安穩疊層數|分推,爆發,控制,物理|前期多吃兵疊層數，團戰繞側面打一拳就走。
+超人|凱輔||戰士|飛行跑線快，常突然出現|控制、守線|他消失就提醒隊友|分推,位移,控制,物理|先帶線逼人來守，隊友開戰再飛進側面。
+霧己|凱野輔||戰士|解除封印後有大量護盾和真傷|被風箏、等護盾過|他變身時先退|護盾,真傷,物理|累積好能變身再進，變身時間內打完就退。
+緋淚|凱野輔||戰士|鎖鏈留人，近身纏鬥久|位移、拘魂|別走直線，躲鎖鏈|控制,回血,物理|先用鎖鏈勾到人，隊友在旁才開大。
+安格列|凱野||戰士|變身騎戰後很難馬上打死，大招會壓制人|拉扯、拖過變身時間|他開大就退，不要硬打；清心解不掉壓制|壓制,坦,物理|大招好了才進，先抓敵方後排，變身結束前撤。
+維羅|凱輔||戰士|耐打，能反擊並回復|拘魂、真傷|別一直把技能打在他身上|坦,回血,物理|走在最前面吸技能，擋住往射手的路。
+神力女超人|凱野||戰士|套索控人，有護盾能突進|被風箏、控制|躲開套索，再反打|控制,護盾,物理|套到人再跳進去，沒套中先等。
+青硯|凱野||戰士|後期單挑很強，12 等後明顯變強|前期壓制、硬控|前期多入侵他野區|爆發,物理|12 等前少硬打，成形後從側面找落單的人。
+趙雲|野||戰士|普攻強化，操作簡單，新手好上手|被風箏、控制|保持距離，用控制拖住|物理|隊友先控到人再開大招貼身打。
+瑟斐斯|野||戰士|血越少越耐打，大招跳進人堆擊飛|拘魂、連續控制|一次打死，別留殘血的他|位移,控制,坦,物理|側面跳進兩人以上的位置，隊友要能馬上跟。
+貝揚|凱野輔||戰士|強化普攻會回復，打到人就變硬|拘魂、被風箏|別跟他長時間互打|回血,坦,物理|先碰到前排疊防禦，再往後排推進。
+蝙蝠俠|野||刺客|隱密移動、支援快，專抓落單|魔眼、抱團|不走單，看不到他就別深入|隱身,爆發,物理|看哪路有人落單，隱密過去，一套帶不走就撤。
+森圖爾特|魔|T1|射手|射程長，能短暫免疫物理傷害|魔法刺客、硬控|等他免疫結束再打，或用魔法傷害|消耗,物理|先遠距離消耗，物理刺客切進來時再開保命技。
+艾琳|魔||射手|強化普攻後可飛行，物理魔法都能出|控制、突進|她飛完落地時接控制|位移,爆發|先在外圍疊印記，六層可開大時再往前。
+夏洛特|凱||戰士|劍招連段，抓時機能擋控制|被風箏、長手|別把關鍵控制丟在她出招時|控制,物理|先疊好劍招，敵方技能丟出來時反手進。
+狂鐵|凱||戰士|能量足夠時技能強化，換血強|被風箏、能量用完時|他放完強化技能再打|護盾,控制,物理|能量滿再進，連放強化技能，空了就退。
+海諾|中||法師|能切換狀態，傷害和保護兼有|刺客、打斷|他切換後技能空窗時進攻|控制,魔法|先看隊友需要傷害還是保護，再決定切換。
+司空震|魔凱||法師|靠持續攻擊累積傷害，團戰越久越強|開場爆發、被風箏|前期多抓他，團戰先控他|爆發,魔法|讓前排先接戰，自己跟在後面持續打，不當第一個。
+歌芙拉|中||法師|召喚鐵衛探視野、推塔，還能暈人|貼身刺客、先清鐵衛|鐵衛啟動前先退開或打掉|消耗,控制,分推,魔法|先放鐵衛占位置，暈到人再接全部傷害。
+朵莉亞|輔||輔助|幫隊友回復，還能讓隊友技能更快好|拘魂、先殺她|開戰先控她或她跟的人|回血,魔法|隊友放完大招後馬上接她的大招，讓他再放一次。
+明世隱|輔||輔助|連著隊友提高攻擊，也能連敵人削弱|切斷連結、爆發|先逼開被他連著的人|護盾,魔法|開戰就連住主要輸出，保持距離不要斷線。
+比洛爾|凱野||刺客|追殘血時速度很快，能連續衝鋒|硬控、抱團|殘血先退出他的視線|位移,爆發,物理|等有人殘血再進，收掉一個接著找下一個。
+布萊恩|魔||戰士|光暗兩種型態，光型態遠攻，暗型態貼身快打|前期壓制、硬控空檔|看他型態：光型態要貼近，暗型態要拉開|位移,控制,回血,物理|先用光型態消耗，敵人變少再切暗型態追。
+少司緣|輔||輔助|連線治療隊友並加速，也能定住敵人|拘魂、分散站位|別和隊友靠太近讓她連控|回血,控制,魔法|先給前排連線治療，敵人靠在一起再開大。
+元流之子（射手）|魔||射手|連射弩箭，持續傷害高|突進、控制|他開始連射時接控制|物理|前排站穩後再連射，敵人靠近就先拉開。
+元流之子（法師）|中||法師|強化技能，範圍傷害和回復都有|硬控、拘魂|別擠在一起吃彈射|爆發,回血,控制,魔法|先存好「流」，隊友接戰後一次放出。
+拓冥|凱||戰士|高速移動，配合聖槍連續突進|範圍控制、硬控|留控制等他撿槍那一下|位移,物理|先丟好聖槍想好路線，控制交完再高速進場。
+艾薇塔|中||法師|遠程消耗，能聚攏擊飛，大招自動追人又有護盾|刺客，自己沒有位移|躲掉她二技能後直接貼上去|消耗,控制,護盾,魔法|先用二技能聚住人，再放大招和一技能。`.split('\n').map(r=>{const[n,l,t,j,s,f,d,g,e]=r.split('|');return{n,l:[...l].map(x=>LN5[x]),t,j,s,f,d,g:g.split(','),e}});
+const LF=['全部','凱撒路','打野','中路','魔龍路','輔助'];let hf=1,hp='弗洛倫';
+const hit=(h,q)=>!q||[h.n,h.j,h.t,h.s,h.f,h.d,...h.l,...h.g].join(' ').includes(q);
+const nb=(h,on)=>`<button type="button" data-n="${h.n}" aria-pressed="${on}">${h.n}${h.t?`<i class="${h.t==='T0'?'t0':''}">${h.t}</i>`:''}</button>`;
+const dh=()=>{const q=$('hs').value.trim(),a=H.filter(h=>(q||!hf||h.l.includes(LF[hf]))&&hit(h,q)).sort((x,y)=>(x.t||'T9').localeCompare(y.t||'T9'));if(a.length&&!a.some(h=>h.n===hp))hp=a[0].n;const h=H.find(x=>x.n===hp);
+$('hn').textContent=q?`全部分路找到 ${a.length} 位`:`${LF[hf]} ${a.length} 位，點名字看打法`;
+$('hd').innerHTML=a.length?`<article class="c h"><header><h3>${h.n}</h3><span>${h.l.join('、')}・${h.j}</span>${h.t?`<i class="${h.t==='T0'?'t0':''}">${h.t}</i>`:''}</header><p><b>特性</b> ${h.s}</p><p class="go"><b>進場時機</b> ${h.e}</p><p><b>怕</b> ${h.f}</p><p><b>對付他</b> ${h.d}</p></article>`:'<p>沒有符合的英雄，換個關鍵字試試。</p>';
+$('hl').innerHTML=a.map(x=>nb(x,x.n===hp)).join('')};
+pick('hf',LF,1,i=>{hf=i;$('hs').value='';dh()});$('hs').oninput=dh;
+$('hl').onclick=e=>{const b=e.target.closest('button');if(!b)return;hp=b.dataset.n;dh();const t=$('hd').getBoundingClientRect().top;if(t<60)scrollTo({top:scrollY+t-70})};
+
+$('ty').innerHTML=[
+['刺客 → 剋射手、法師','後排血少，一輪技能就會倒。怕有硬控和護盾的輔助。'],
+['射手 → 剋坦克','持續輸出加穿透，能慢慢打掉高血量。怕刺客貼身。'],
+['法師 → 剋扎堆的陣容','範圍傷害和控制能一次打到多人。怕位移多、會繞後的英雄。'],
+['坦克 → 剋刺客','血多、有控制，刺客一輪殺不死他就會被留下。怕真傷和穿透。'],
+['戰士 → 剋沒位移的英雄','耐打又能貼身，拖得越久越有利。怕被風箏和拘魂。'],
+['保排輔助 → 剋單點爆發','一個護盾就能讓對方白放大招。怕遠距離消耗和多點開戰。']].map(card).join('');
+const R={回血:['拘魂錄（法師）或拘魂刀（物理），一隊有人出就好，不必五個人都買。','有人回血多：先降低回復，再集中打一個目標。'],
+隱身:['輔助主動技能換成魔眼。','有隱身：脆皮不走單，兩人以上一起進野區。'],
+控制:['輔助換清心，其他人考慮韌性鞋。','控制多：不要站在一起，等他們放完再反打。'],
+壓制:['清心解不掉壓制，核心考慮死神鐮刀等保命裝。','有壓制：先逼他用大招，或由前排站前面吃掉。'],
+坦:['射手出晨星、天叢雲之刃；法師出混沌法杖、惡魔微笑。','坦克多：別被坦克引走技能，能打後排就先打後排。'],
+消耗:['先補一點血量或對應防裝，撐過互耗。','消耗強：不要對峙太久，從側面開戰或換邊推塔。'],
+分推:['留清線快、能守塔的人；自己帶傳送更好處理。','會分推：派一到兩人去守，另外的人趁機推中或拿龍。'],
+真傷:['真傷不吃雙防，別只疊防禦，補血量、護盾和控制更有用。','有真傷：前期多壓他，不讓他安穩成形。'],
+位移:['選指向技或範圍控制，別用難中的技能先手。','位移多：等他用掉位移再放控制。'],
+護盾:['不要把爆發打在護盾上。','有護盾：先逼出來，退兩秒再打第二輪。']};
+let en=new Set((Array.isArray(st.en)?st.en:['弗洛倫','悟空','貂蟬']).filter(n=>H.some(h=>h.n===n)).slice(0,5)),msg='';
+let pf=1;const de=()=>{const q=$('ps').value.trim(),y=$('pk').scrollTop;$('pk').innerHTML=H.filter(h=>en.has(h.n)||((q||h.l.includes(LF[pf]))&&hit(h,q))).sort((x,y)=>en.has(y.n)-en.has(x.n)).map(h=>nb(h,en.has(h.n))).join('');
+$('pk').scrollTop=y;
+const a=H.filter(h=>en.has(h.n)),c={};a.forEach(h=>h.g.forEach(g=>c[g]=(c[g]||0)+1));
+const its=[],pl=[];
+if(c.爆發){if(a.some(h=>h.g.includes('爆發')&&h.g.includes('魔法')))its.push('有魔法爆發：後排第 3、4 件考慮仙靈吊墜。');if(a.some(h=>h.g.includes('爆發')&&h.g.includes('物理')))its.push('有物理爆發：前排出尖刺甲冑、不祥徵兆，脆皮備死神鐮刀。')}
+const ph=c.物理||0,mg=c.魔法||0;if(ph>=3)its.push('物理傷害偏多：前排先補物防，鞋子可換護衛軍戰靴。');if(mg>=3)its.push('魔法傷害偏多：前排先補魔防。');
+Object.keys(R).sort((x,y)=>(c[y]||0)-(c[x]||0)).forEach(g=>{if(c[g]){its.push(R[g][0]);pl.push(R[g][1])}});
+$('res').innerHTML=(msg?`<p class="hot">${msg}</p>`:'')+(a.length?`<h3>${a.map(h=>h.n).join('、')}</h3><p><b>出裝與選擇</b></p>${L(its.length?its:['沒有特別需要反制的機制，照自己的核心裝出。'])}<p><b>團隊打法</b></p>${L(pl.length?pl:['正常對線，注意站位即可。'])}<p><b>逐一處理</b></p>${L(a.map(h=>`<b>${h.n}</b>：怕${h.f}。${h.d}。`))}`:'<p>還沒選敵方英雄。從上面點一個開始。</p>');msg=''};
+$('pk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.n;if(en.has(n))en.delete(n);else if(en.size<5)en.add(n);else msg='已經選滿 5 個，先點掉一個再選。';st.en=[...en];save();de();const x=[...$('pk').children].find(x=>x.dataset.n===n);if(x)x.focus({preventScroll:true})};$('ps').oninput=()=>de();
+$('cl').onclick=()=>{en.clear();st.en=[];save();de()};pick('pf',LF.slice(1),0,i=>{pf=i+1;$('ps').value='';de()});
+
+$('im').innerHTML=[
+['出裝四步驟',['先出一件讓技能組能運作的核心裝。','補鞋子，跑得到位置比多一點傷害重要。','第二件核心，開始有團戰能力。','第三件起看敵方陣容，換反制裝或防裝。'],'ol'],
+['攻擊力、攻速、暴擊',['靠普攻打：攻速和暴擊互相配合。','靠技能打：攻擊力、冷卻、穿透比較重要。','不要只買同一種屬性，缺一塊傷害就上不去。']],
+['穿透什麼時候買',['敵人開始有防裝，再買穿透才划算。','敵方都是脆皮，先堆攻擊力。','真傷英雄不靠穿透打坦，優先滿足自己的核心。']],
+['血量和雙防要一起',['只有血沒有防：會被持續傷害磨掉。','只有防沒有血：會被真傷和爆發打倒。','先看敵方誰最肥，再決定物防或魔防。']],
+['吸血已經改制',['1/14 起魔法吸血變成裝備基礎屬性。','生命法杖有 25% 魔法吸血，每 2% 魔法吸血再換 1% 冷卻縮減。','續航法師值得試，但敵方有拘魂就別全押吸血。']],
+['冷卻縮減別溢出',['一般上限是 40%，買之前先看面板。','已經滿了，再買只會浪費那部分屬性。']]].map(card).join('');
+$('ic').innerHTML=[
+['回血很多','拘魂錄、拘魂刀、炎魔戰甲。炎魔戰甲 1/14 起也有拘魂效果，降低 40% 生命恢復。'],
+['魔法爆發','仙靈吊墜：脫離戰鬥後獲得護盾，並增加魔防。'],
+['物理爆發','尖刺甲冑：平常反彈 5% 傷害，主動開啟後 3 秒提高到 25%。也可以搭不祥徵兆。'],
+['坦克很多','物理用晨星、天叢雲之刃。魔法用混沌法杖、惡魔微笑。'],
+['後期會被秒','涅槃之刃能復活，死神鐮刀提供短暫無敵。先確認金幣夠不夠換裝。'],
+['射手想保命','隱襲手弩（9/23 新裝）：遠程主動隱身 2.5 秒並加速、回血，冷卻 75 秒。'],
+['前排想保護隊友','聖光圓盾（9/23 新裝）：打到敵方英雄時，自己和附近血最少的隊友得到護盾。']].map(card).join('');
+
+$('ex').innerHTML=[
+['選角順序',['先補隊伍缺的：前排、控制、物理傷害、魔法傷害、清線。','沒搶到先選時，把最不會應付的英雄禁掉。','自己練熟的 T1，通常比不熟的 T0 好用。','每個位置練 2 到 3 個英雄就夠。']],
+['挑戰者技能',['閃現：最通用，保命和開團都能用。','懲擊（重擊）：打野必帶。','傳送：適合凱撒路帶線後支援。','至黯之種：本季限定。目前技能的剩餘冷卻減半，並給護盾、召喚野獸緩速敵人。適合靠連招吃飯的英雄。']],
+['奧義與魔紋',['奧義補開局屬性：射手補攻速或暴擊，法師補穿透，坦克補生存。','魔紋改變打法：先選符合英雄機制的主線，再選保命或節奏。','新魔紋「地頭蛇」：在自己半場增加 3% 傷害和跑速。','新魔紋「生命援護」：每 15 秒治療附近英雄，適合輔助。']],
+['回城時機',['推完一波兵再回，損失最少。','大物件出生前 30 到 40 秒就先回，補血補裝。','錢夠買下一件重要裝備，就別拖。']],
+['溝通用信號就好',['出發前按「集合」，看到人消失按「撤退」。','大物件提早提醒一次，不要一直洗。','隊友犯錯不要打字吵，會連下一波都打不好。']],
+['對戰後檢討',['只看自己的死亡：當時有看到幾個敵人？','每場找一個錯，下場只改那個。','連輸兩場就先休息。']],
+['常用術語',['康特（counter）：克制。','Gank：抓人。反蹲：等敵人來抓時反打。','Poke：遠距離消耗。風箏：邊退邊打。','單帶：一個人推邊線。4-1：四人集合，一人單帶。']]].map(card).join('');
+
+const PR=['對線時每 5 秒看一次小地圖，連續三場。','每次大物件出生前 30 秒，先推線再過去。','每場死亡控制在 4 次以內。','殺到人之後，每次都換到塔、龍或兵線。','團戰先打最近的人，不追進敵方後排。','第三件裝備前，先看一次敵方出裝。','固定練一個主位置、兩個英雄，各打 10 場。'];
+st.pr=st.pr&&typeof st.pr==='object'?st.pr:{};
+$('pr').innerHTML=PR.map((p,i)=>`<label><input type="checkbox" id="p${i}" ${st.pr['p'+i]?'checked':''}><span>${p}</span></label>`).join('');
+$('pr').onchange=e=>{st.pr[e.target.id]=e.target.checked;save()};
+
+$('pa').innerHTML=[
+['11/26','增強：若伊、葉娜、伊耿士、星葵。削弱：普雷塔。凡恩的印記改成逐層消失。'],
+['9/23 戰場','三隻史詩巨獸回歸，重生 210 → 180 秒，新增 20 分鐘強化階段。'],
+['9/23 推塔','外塔血量 6000 → 6500，二塔 7500 → 7750。凱撒先鋒擊殺小兵的金幣會分給隊友。'],
+['9/23 移動','新增挑戰者技能「傳送」，傳送陣冷卻改為 60 秒。'],
+['9/23 英雄','增強：普雷塔重製、希露卡、蘭鐸、蘿兒、阿萊斯特、伯頓、卡瑞茲、阿塔、艾蜜莉、諾可西、達爾西。削弱：牛魔王、龍馬。勇、娜塔亞有增有減。'],
+['1/14','邊路前 4 分鐘兵線改 1 近戰 2 遠程。魔法吸血改為裝備基礎屬性。']].map(x=>`<div class="row"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+}</script><script>{
+const $=i=>document.getElementById(i),R='http://www.w3.org/2000/svg';
+const FIELD='<rect width="400" height="330" fill="#1d5a45"/><path d="M0 330 0 285 400 45 400 100 70 330Z" fill="#2f8a94" opacity=".55"/><rect x="150" y="14" width="92" height="50" rx="16" fill="#2f8a52"/><rect x="22" y="196" width="80" height="50" rx="16" fill="#2f8a52"/>',
+JG='<rect width="400" height="330" fill="#174a3a"/><path d="M0 40H400" stroke="#d9c79a" stroke-width="34" opacity=".5"/><path d="M40 330 90 90M200 330V90M360 330 310 90" stroke="#24644f" stroke-width="40"/>';
+// 角色：b 我方 r 敵方 u 敵塔 m 我方兵 w 野怪 D 魔龍 T 文字
+const draw=id=>{const k=id[0],n=id[1];
+if(k==='b'||k==='r')return`<circle r="21" fill="${k==='b'?(n==='你'?'#4fd0d3':'#6fbcff'):'#ff8a7a'}" stroke="${n==='你'&&k==='b'?'#fff':'#0a231f'}" stroke-width="3"/><text y="6">${n}</text><rect x="-21" y="-33" width="42" height="7" rx="3" fill="#0a231f"/><rect class="hp" x="-20" y="-32" width="40" height="5" rx="2" fill="${k==='b'?'#8df0a0':'#ffd0c8'}"/>`;
+if(k==='t')return'<path d="M-18 30V-14L0-34 18-14V30Z" fill="#6fbcff" stroke="#0a231f" stroke-width="3"/>';
+if(k==='u')return'<path d="M-18 30V-14L0-34 18-14V30Z" fill="#ff6d5c" stroke="#0a231f" stroke-width="3"/><rect x="-21" y="-48" width="42" height="7" rx="3" fill="#0a231f"/><rect class="hp" x="-20" y="-47" width="40" height="5" rx="2" fill="#ffd0c8"/>';
+if(k==='m'||k==='n')return[-14,2].map(x=>[-14,2].map(y=>`<rect x="${x}" y="${y}" width="12" height="12" rx="3" fill="${k==='m'?'#6fbcff':'#ff8a7a'}" stroke="#0a231f" stroke-width="2"/>`).join('')).join('');
+if(k==='w')return'<path d="M0-20 18-4 11 18H-11L-18-4Z" fill="#e0b04a" stroke="#0a231f" stroke-width="3"/><circle cx="-6" cy="0" r="3"/><circle cx="6" cy="0" r="3"/>';
+if(k==='D')return'<circle r="36" fill="#6a4a12" stroke="#ffe08a" stroke-width="3"/><path d="M-20 10q2-26 22-24l-5-12 15 10q14 8 9 24l-9-2-5 10q-14 5-27-6Z" fill="#ffe08a"/>';
+return'<text class="lb"></text>'};
+let A={};
+const clear=()=>{$('ac').innerHTML='';$('fx').innerHTML='';A={}};
+const put=(id,[x,y,v],d)=>{let e=A[id];const fresh=!e;if(fresh){e=A[id]=document.createElementNS(R,'g');e.setAttribute('class','a');e.innerHTML=draw(id);$('ac').append(e)}
+if(d)e.style.setProperty('--d',d+'s');e.style.transform=`translate(${x}px,${y}px)`;
+if(id[0]==='T'){e.firstChild.textContent=v||'';return}
+if(v==='?'){e.querySelector('text').textContent='?';e.style.opacity=.6;return}
+if(id[0]==='r'){e.querySelector('text').textContent=id[1];e.style.opacity=''}
+if(typeof v==='number'){const h=e.querySelector('.hp');if(h)h.setAttribute('width',Math.max(0,40*v));e.classList.toggle('dead',v<=0)}};
+const fx=([t,x,y,s])=>{const g=document.createElementNS(R,'g');g.innerHTML=t==='say'?`<text class="lb say" x="${x}" y="${y}">${s}</text>`:`<circle class="fx" cx="${x}" cy="${y}" r="${s||34}" fill="none" stroke="${t==='bad'?'#ff8064':'#fff'}" stroke-width="7"/>`;$('fx').append(g);setTimeout(()=>g.remove(),1900)};
+
+// 每格：[秒, {角色:[x,y,血量]}, [特效], 移動秒數]
+let LS=[
+{n:'該衝',s:[
+{c:'隊友跟得到，才衝。',bg:0,d:5.5,f:[[0,{b你:[90,215,1],b輔:[120,130,1],b中:[60,120,1],r魔:[270,150,1]}],[1,{b輔:[215,130],b中:[150,130]}],[2.2,{b你:[240,185]},0,.5],[2.8,{r魔:[270,150,.4]},['hit',270,150]],[3.5,{r魔:[270,150,0]},['hit',270,150]],[3.7,{},['say',270,110,'擊殺']]]},
+{c:'敵方控制放完，才衝。',bg:0,d:6.5,f:[[0,{b你:[196,40,1],b輔:[150,190,1],r輔:[240,190,1],r中:[300,160,1],r魔:[345,115,1]}],[1.2,{b輔:[150,190,.6]},['bad',150,190,45]],[1.4,{},['say',240,240,'控制用掉了']],[2.6,{},['say',196,95,'現在！']],[3.3,{b你:[320,95]},0,.5],[4,{r魔:[345,115,.3]},['hit',345,115]],[4.7,{r魔:[345,115,0]},['hit',345,115]]]},
+{c:'大招和位移好了，才衝。',bg:0,d:5.5,f:[[0,{b你:[110,200,1],b輔:[150,110,1],r中:[285,140,1],T1:[110,255,'大招 2 秒']}],[1,{T1:[110,255,'大招 1 秒']}],[2,{T1:[110,255,'大招好了']},['hit',110,200,40]],[2.8,{b你:[255,160],T1:[110,255,'']},0,.4],[3.3,{r中:[285,140,.3]},['hit',285,140]],[4,{r中:[285,140,0]},['hit',285,140]]]},
+{c:'三個都有就衝。猶豫，機會就沒了。',bg:0,d:5.5,f:[[0,{b你:[90,210,1],b輔:[150,120,1],r魔:[260,150,1]}],[1.2,{},['say',90,165,'要不要…']],[2,{r魔:[365,70]},0,1.6],[3.4,{},['say',300,130,'跑掉了']]]}]},
+{n:'該撤',s:[
+{c:'看不到兩個人以上，先撤。',bg:0,d:6,f:[[0,{b你:[170,190,1],r魔:[270,140,1],r野:[196,40,'?'],r輔:[360,60,'?']}],[1.5,{b你:[60,280]},0,1],[2.5,{r野:[196,95,1],r輔:[280,190,1]}],[3.4,{},['say',100,240,'躲掉了']]]},
+{c:'血剩三成，人頭再香也撤。',bg:0,d:6.5,f:[[0,{b你:[200,190,.3],r中:[270,140,.15]}],[1.2,{r中:[330,85]}],[1.6,{b你:[285,125]},['say',230,215,'追一下就好']],[2.6,{r輔:[350,130,1],r野:[270,60,1]}],[3.2,{b你:[285,125,0]},['bad',285,125,45]],[3.8,{},['say',230,190,'反被殺']]]},
+{c:'殺完一個，技能空了就撤。',bg:0,d:6,f:[[0,{b你:[250,130,.6],r魔:[285,115,.2],r凱:[370,150,1],r中:[380,60,1]}],[.8,{r魔:[285,115,0]},['hit',285,115]],[1.8,{b你:[80,240]},0,.8],[2.2,{r凱:[260,160],r中:[290,80]}],[3.2,{},['say',110,195,'賺一個就好']]]},
+{c:'撤了不是沒事做，馬上去吃兵或刷野。',bg:1,d:6,f:[[0,{b你:[330,60,.5],w1:[200,190,1],w2:[90,220,1]}],[1,{b你:[225,160]}],[2.2,{w1:[200,190,0]},['say',200,130,'+錢']],[3,{b你:[115,190]}],[4.2,{w2:[90,220,0]},['say',90,160,'+錢']]]}]},
+{n:'追經濟',s:[
+{c:'蹲草叢 30 秒沒抓到，等於 30 秒沒收入。',bg:1,d:6.5,f:[[0,{b你:[200,95,1],w1:[90,200,1],w2:[200,230,1],w3:[325,200,1],T1:[200,310,'收入 0'],r魔:[370,38,1]}],[1.4,{},['say',200,150,'再等一下']],[3,{},['say',200,150,'再等一下']],[4.6,{},['say',250,150,'野怪都沒刷']]]},
+{c:'打野：先刷野，路過再看有沒有機會。',bg:1,d:8,f:[[0,{b你:[90,120,1],w1:[90,220,1],w2:[200,220,1],w3:[325,220,1],T1:[200,310,'收入 0']}],[.6,{b你:[90,175]}],[1.7,{w1:[90,220,0],T1:[200,310,'收入 +1']}],[2.2,{b你:[200,175]}],[3.4,{w2:[200,220,0],T1:[200,310,'收入 +2']}],[3.9,{b你:[325,175]}],[5.1,{w3:[325,220,0],T1:[200,310,'收入 +3']}],[6,{b你:[325,95]},['say',325,75,'順便看線']]]},
+{c:'線上：先清完兵，再去支援。',bg:1,d:6.5,f:[[0,{b你:[90,45,1],n1:[190,40],b輔:[330,250,1],r中:[355,190,1]}],[1.2,{n1:[190,40,0]},['say',190,100,'+錢']],[2,{b你:[300,180]},0,1.2],[3.4,{r中:[355,190,.4]},['hit',355,190]],[4.1,{r中:[355,190,0]},['say',330,140,'錢和人頭都有']]]},
+{c:'最多蹲 10 秒，沒機會就走。',bg:1,d:6.5,f:[[0,{b你:[200,95,1],r魔:[360,38,1],w1:[90,220,1],T1:[200,150,'10']}],[1,{T1:[200,150,'6']}],[2,{T1:[200,150,'3']}],[3,{T1:[200,150,'走']}],[3.6,{b你:[115,185],T1:[200,150,'']}],[4.9,{w1:[90,220,0]},['say',90,160,'+錢']]]},
+{c:'落後時抓靠近我方塔的人，別闖敵方野區。',bg:0,d:6,f:[[0,{b你:[60,220,1],b凱:[90,130,1],r凱:[165,120,1]}],[1.3,{b你:[190,165]},0,.6],[2.1,{r凱:[165,120,.4]},['hit',165,120]],[2.9,{r凱:[165,120,0]},['hit',165,120]],[3.2,{},['say',165,85,'他跑太深']]]}]},
+{n:'領先不送',s:[
+{c:'錢最多的人死掉，全隊最痛。',bg:0,d:6.5,f:[[0,{b你:[120,210,1],T1:[120,265,'錢最多'],b輔:[50,120,1],b中:[40,190,1],r輔:[290,150,1],r中:[330,90,1],r凱:[345,170,1]}],[1.3,{b你:[265,130],T1:[265,215,'']},['say',150,170,'我很肥！'],.7],[2.3,{b你:[265,130,.4]},['bad',265,130,45]],[3,{b你:[265,130,0]},['bad',265,130,45]],[3.7,{},['say',220,235,'優勢還給對面']]]},
+{c:'你不先進，讓坦克先進。',bg:0,d:7,f:[[0,{b輔:[150,190,1],b凱:[120,250,1],b你:[196,40,1],r輔:[265,170,1],r中:[330,125,1],r魔:[360,70,1]}],[1,{b輔:[220,180],b凱:[190,235]}],[2,{b輔:[220,180,.5]},['bad',220,180,45]],[2.8,{b你:[335,85]},['say',200,95,'換我'],.5],[3.6,{r魔:[360,70,0]},['hit',360,70]],[4.4,{r中:[330,125,0]},['hit',330,125]]]},
+{c:'殺到人，先拆塔，不要再追。',bg:0,d:7,f:[[0,{b你:[200,150,.7],b中:[130,170,1],m1:[215,205],u1:[285,150,1],r魔:[230,120,.1]}],[.7,{r魔:[230,120,0]},['hit',230,120]],[1.6,{m1:[262,180],b你:[225,140],b中:[200,190]}],[2.6,{u1:[285,150,.6]},['hit',285,150]],[3.5,{u1:[285,150,.25]},['hit',285,150]],[4.4,{u1:[285,150,0]},['hit',285,150,50]],[4.7,{},['say',285,95,'塔倒了']]]},
+{c:'拿到好處就回城，把錢變裝備。',bg:0,d:5.5,f:[[0,{b你:[260,130,.4],b中:[210,170,.6]}],[1,{b你:[50,290],b中:[95,300]},0,1.2],[2.6,{b你:[50,290,1],b中:[95,300,1]},['hit',70,290,50]],[3,{},['say',100,240,'變更強再出來']]]}]}];
+
+// 情境題：a=1 衝 a=0 撤；g=目標；h=自己血；al=隊友跟得到；q=看不到的敵人
+const QS=[
+{p:'打野',t:'敵方射手一個人在清兵',a:1,g:'r魔',h:1,al:1,q:0,s:[['隊友在旁邊',1],['大招好了',1],['敵人都看得到',1]],y:'隊友、大招、視野都有。這種不衝才虧。'},
+{p:'打野',t:'敵方射手一個人，但有三個人不見了',a:0,g:'r魔',h:1,al:1,q:3,s:[['隊友在旁邊',1],['大招好了',1],['三個敵人不見',0]],y:'他很可能是餌。看不到兩個以上就撤。'},
+{p:'中路',t:'敵方法師殘血逃跑，你也殘血',a:0,g:'r中',h:.2,al:0,q:1,s:[['隊友很遠',0],['你剩兩成血',0]],y:'你進場時，他的隊友也會到。人頭放掉，活著才有下一波。'},
+{p:'打野',t:'隊友開團，敵方兩個控制剛放完',a:1,g:'r魔',h:.9,al:1,q:0,s:[['隊友已開團',1],['控制都空了',1],['大招好了',1]],y:'這是最好的進場時機，慢兩秒就沒了。'},
+{p:'輔助',t:'看到敵人落單，隊友都在回城',a:0,g:'r凱',h:1,al:0,q:0,s:[['隊友在回城',0],['大招好了',1]],y:'沒人跟得到，打不死他就換你走不掉。等人到齊再開。'},
+{p:'魔龍路',t:'你錢最多，敵人殘血躲在塔下，沒有兵',a:0,g:'r中',h:.8,al:0,q:0,tw:1,s:[['沒有小兵',0],['要被塔打',0]],y:'你的命比他值錢。不要用自己換一個殘血。'},
+{p:'魔龍路',t:'剛殺兩個人，兵線已經到敵方塔前',a:1,g:'u1',h:.7,al:1,q:0,s:[['敵方少兩人',1],['兵線到了',1],['隊友都在',1]],y:'這裡的衝是拆塔。殺人之後一定要換到東西。'},
+{p:'打野',t:'隊友還沒開，你大招還要 20 秒',a:0,g:'r魔',h:1,al:1,q:0,s:[['隊友在旁邊',1],['大招沒好',0]],y:'先退一點等 20 秒，技能好了再一起打。'},
+{p:'打野',t:'敵方打野剛死，魔龍在場',a:1,g:'D1',h:.8,al:1,q:0,s:[['對面沒重擊',1],['隊友在旁邊',1],['你有重擊',1]],y:'沒有人能跟你搶，馬上開龍。'},
+{p:'打野',t:'已經蹲了 10 秒，對方一直躲塔下',a:0,g:'r魔',h:1,al:1,q:0,tw:1,s:[['抓不到',0],['野怪都沒刷',0]],y:'再蹲就是虧錢。離開去刷野，等他走出來。'},
+{p:'魔龍路',t:'前排已經擋住，敵方坦克走進你的射程',a:1,g:'r凱',h:1,al:1,q:0,s:[['前排站穩',1],['沒人切你',1]],y:'先打最近的人就對了，不用等後排露面。'},
+{p:'魔龍路',t:'敵方法師殘血往後退，敵方打野還沒出現',a:0,g:'r中',h:.9,al:0,q:2,s:[['走到前排前面',0],['看不到敵方打野',0]],y:'你一追出去，他就等到你了。留在隊友後面輸出。'},
+{p:'凱撒路',t:'你推得很深，敵方三個人不見了',a:0,g:'u1',h:1,al:0,q:3,s:[['離自己塔很遠',0],['三個敵人不見',0]],y:'多半是來抓你的。先退，等看到人再推。'},
+{p:'凱撒路',t:'敵方五個人都在中路，你的兵已經進塔',a:1,g:'u1',h:1,al:0,q:0,s:[['五個都看得到',1],['兵線到了',1],['沒人守塔',1]],y:'來不及支援就換塔，這座塔是免費的。'},
+{p:'中路',t:'敵方射手被輔助控住，你大招好了',a:1,g:'r魔',h:1,al:1,q:0,s:[['隊友控到人',1],['大招好了',1]],y:'第一個控制結束前，馬上接你的技能。'},
+{p:'中路',t:'隊友很遠就開打，你塔前還有一大波兵',a:0,g:'r凱',h:1,al:0,q:0,s:[['趕不到',0],['兵還沒清',0]],y:'趕到時已經打完了。先清兵，至少塔和錢都在。'},
+{p:'輔助',t:'隊友都在旁邊，敵方射手走太前面',a:1,g:'r魔',h:1,al:1,q:0,s:[['隊友都在',1],['控制好了',1],['敵人都看得到',1]],y:'這時就由你開，隊友才接得上。'}];
+const start=q=>{const o={b你:[95,215,q.h],[q.g]:[q.g==='u1'?290:275,145,q.g[0]==='r'?(q.low||/殘血/.test(q.t)?.2:1):1]};
+o.b輔=q.al?[125,130,1]:[25,300,1];if(q.al)o.b中=[50,140,1];if(q.g==='u1')o.m1=[245,165];if(q.tw)o.u1=[330,130,1];if(q.bt)o.t1=[205,225];
+['r野','r輔','r凱'].slice(0,q.q).forEach((r,i)=>o[r]=[[196,40,'?'],[370,60,'?'],[370,240,'?']][i]);return[[0,o]]};
+const res=(q,go)=>{const[x,y]=start(q)[0][1][q.g];
+if(go&&q.a)return[[0,{b你:[x-50,y+20],...(q.al?{b輔:[x-55,y-30],b中:[x-110,y]}:{})},0,.6],[.9,{[q.g]:[x,y,.4]},['hit',x,y]],[1.6,{[q.g]:[x,y,0]},['hit',x,y,48]],[1.8,{...(q.g==='D1'&&!q.w?{D1:[x,-90]}:{})},['say',x,y-50,q.g==='u1'?'拆塔成功':q.w?q.w:q.g==='D1'?'拿到魔龍':'擊殺']]];
+if(go)return[[0,{b你:[x-45,y+15]},0,.6],[.9,{r野:[x-60,y-55,1],r輔:[x+45,y+60,1],r凱:[x-40,y+80,1]}],[1.6,{b你:[x-45,y+15,.3]},['bad',x-45,y+15,45]],[2.3,{b你:[x-45,y+15,0]},['bad',x-45,y+15,45]],[2.5,{},['say',x-60,y-90,'送掉了']]];
+if(q.a)return[[0,{b你:[45,270]},0,1],[.6,q.g[0]==='r'?{[q.g]:[385,50]}:{r野:[x+55,y-30,1],r輔:[x+50,y+45,1]},0,1.4],[1.8,{},['say',200,120,'機會沒了']]];
+return[[0,{b你:[45,280]},0,.9],[1,q.q?{r野:[190,110,1],r輔:[230,190,1]}:{}],[1.6,{},['say',110,235,md?'穩住了':'活著繼續刷']]]};
+
+
+const LS2=[
+{n:'擴大',s:[
+{c:'順風：殺到人，先拆塔。',bg:0,d:6,f:[[0,{b你:[200,170,.8],b中:[130,150,1],m1:[215,205],u1:[290,150,1],r魔:[240,120,.1]}],[.7,{r魔:[240,120,0]},['hit',240,120]],[1.6,{m1:[265,180],b你:[230,145],b中:[195,195]}],[2.5,{u1:[290,150,.5]},['hit',290,150]],[3.4,{u1:[290,150,0]},['hit',290,150,50]],[3.7,{},['say',290,95,'優勢變大']]]},
+{c:'兩人以上進敵方野區，把野怪吃掉。',bg:1,d:6.5,f:[[0,{b你:[90,60,1],b輔:[50,90,1],w1:[90,220,1],w2:[200,220,1],r野:[375,300,1]}],[1,{b你:[90,170],b輔:[140,130]}],[2.1,{w1:[90,220,0]},['say',90,160,'+錢']],[2.6,{b你:[200,170],b輔:[250,130]}],[3.8,{w2:[200,220,0]},['say',200,160,'+錢']],[4.4,{r野:[340,280]},['say',310,240,'對面沒野吃']]]},
+{c:'大怪出生前 30 秒，先到河道占位置。',bg:0,d:6.5,f:[[0,{b你:[60,240,1],b輔:[50,170,1],b凱:[100,290,1],T1:[150,215,'30 秒']}],[1,{b你:[80,165],b輔:[225,120],b凱:[230,190],T1:[150,215,'10 秒']},0,1.4],[2.8,{D1:[150,215],T1:[150,215,'']}],[3.4,{r中:[330,100,1],r輔:[320,180,1]}],[4.2,{},['say',275,60,'對面進不來']]]},
+{c:'拿到大怪就推進，別各自回去刷錢。',bg:0,d:6.5,f:[[0,{b你:[80,220,1],b輔:[130,160,1],b魔:[50,160,1],b中:[60,280,1],m1:[190,190],m2:[190,240],u1:[310,150,1]}],[1.1,{m1:[275,150],m2:[275,205],b輔:[230,120],b你:[215,190],b魔:[170,150],b中:[150,220]},0,1.3],[2.8,{u1:[310,150,.4]},['hit',310,150]],[3.6,{u1:[310,150,0]},['hit',310,150,52]],[4,{},['say',300,95,'進高地']]]}]},
+{n:'不送',s:[
+{c:'殘血敵人逃進塔，放他走。',bg:0,d:6,f:[[0,{b你:[190,170,1],u1:[330,120,1],r中:[260,150,.15]}],[1,{r中:[370,100]},0,1],[1.8,{b你:[225,160]},['say',190,120,'追？']],[2.8,{b你:[110,220]},0,.9],[3.6,{},['say',130,175,'不追，去拿別的']]]},
+{c:'錢最多的人不走單，也不第一個進。',bg:0,d:6.5,f:[[0,{b你:[70,240,1],b輔:[120,170,1],b凱:[150,240,1],T1:[70,295,'錢最多'],r輔:[300,130,1],r魔:[355,90,1]}],[1.2,{b輔:[235,140],b凱:[240,205],b你:[165,185],T1:[165,240,'']}],[2.4,{b輔:[235,140,.6]},['bad',235,140,40]],[3,{r輔:[300,130,.3]},['hit',300,130]],[3.8,{r輔:[300,130,0]},['hit',300,130]],[4.2,{},['say',165,140,'安全輸出']]]},
+{c:'錢夠買大件就先回城，再打下一波。',bg:0,d:5.5,f:[[0,{b你:[230,150,.5],T1:[230,205,'錢夠了']}],[1.1,{b你:[50,290],T1:[230,205,'']},0,1.1],[2.5,{b你:[50,290,1]},['hit',50,290,40]],[2.7,{},['say',95,245,'裝備 +1']],[3.4,{b你:[180,180]}]]},
+{c:'看不到敵人，就停在自己的視野裡。',bg:0,d:6,f:[[0,{b你:[150,190,1],b輔:[110,130,1],r野:[290,60,'?'],r中:[350,150,'?'],r輔:[320,240,'?']}],[1.5,{},['say',150,150,'先停']],[2.6,{b你:[120,215]}],[3.4,{r野:[250,110,1],r中:[290,160,1],r輔:[270,215,1]}],[4.2,{},['say',250,60,'本來想抓你']]]}]},
+{n:'膨脹',s:[
+{c:'順風最常這樣輸：三個人就想打五個。',bg:0,d:7,f:[[0,{b你:[130,180,1],b凱:[160,130,1],b中:[90,210,1],b魔:[25,300,1],b輔:[70,305,1],r輔:[270,120,1],r凱:[280,185,1],r中:[330,90,1],r魔:[355,150,1],r野:[330,220,1],T1:[110,110,'3 打 5']}],[1.2,{b你:[225,175],b凱:[225,120],b中:[175,195],T1:[110,110,'']},['say',110,120,'我們很肥，開！'],.7],[2.4,{b凱:[225,120,0]},['bad',225,120,45]],[3.1,{b你:[225,175,0]},['bad',225,175,45]],[3.8,{b中:[175,195,0]},['bad',175,195,45]],[4.4,{},['say',200,60,'輸團']]]},
+{c:'輸這一次，對面就能一波推進來。',bg:0,d:6,f:[[0,{t1:[210,150],t2:[130,205],t3:[55,265],n1:[320,95],r輔:[345,60,1],r凱:[370,110,1],b魔:[30,310,1],b輔:[85,310,1]}],[.9,{n1:[240,130],r輔:[260,90],r凱:[290,150]}],[1.8,{t1:[210,150,0]},['bad',210,150]],[2.2,{n1:[160,185],r輔:[185,145],r凱:[215,205]}],[3.1,{t2:[130,205,0]},['bad',130,205]],[3.5,{n1:[90,240],r輔:[115,200],r凱:[145,255]}],[4.4,{t3:[55,265,0]},['bad',55,265,55]],[4.7,{},['say',210,60,'前面領先都白打']]]},
+{c:'開打前數人頭。我們比較少，就先不打。',bg:0,d:7,f:[[0,{b你:[150,170,1],b凱:[175,120,1],b中:[105,205,1],b魔:[20,310,1],b輔:[65,315,1],r輔:[285,120,1],r中:[340,90,1],r凱:[300,190,1],r魔:[370,150,1],r野:[355,215,1],T1:[110,100,'3 對 5：等']}],[1.4,{b你:[90,225],b凱:[120,175],b中:[55,195]}],[2.8,{b魔:[50,250],b輔:[135,225]},0,1.2],[4.2,{T1:[110,100,'5 對 5：可以打']},['hit',95,215,65]],[5,{b你:[165,165],b凱:[215,130],b輔:[220,180],b中:[140,205],b魔:[95,215]}]]},
+{c:'少打多贏了很好。拿一座塔，就收手。',bg:0,d:7,f:[[0,{b你:[195,180,.3],b凱:[215,130,.25],b中:[150,200,.4],m1:[245,175],u1:[295,150,.5],T1:[110,100,'血都很少']}],[1.1,{u1:[295,150,.2]},['hit',295,150]],[1.9,{u1:[295,150,0],T1:[110,100,'']},['hit',295,150,50]],[2.5,{b你:[60,285],b凱:[95,250],b中:[40,235]},0,1.2],[3.6,{r輔:[320,90,1],r凱:[345,180,1],r中:[375,120,1]}],[4.3,{b你:[60,285,1],b凱:[95,250,1],b中:[40,235,1]},['say',110,195,'補滿再來']]]},
+{c:'已經輸團：活著的人守塔清兵，等人到齊。',bg:0,d:7,f:[[0,{t1:[135,205],b你:[60,265,.7],b輔:[80,195,.6],n1:[290,125],r輔:[330,80,1],r凱:[350,150,1]}],[1.2,{n1:[185,185],r輔:[250,100],r凱:[270,175]},0,1.2],[2.6,{n1:[185,185,0]},['hit',185,185]],[3.2,{},['say',120,120,'不出塔']],[4.1,{b凱:[25,310,1],b中:[75,315,1]}],[4.8,{b凱:[95,250],b中:[40,220]}],[5.4,{r輔:[345,60],r凱:[370,120]},['say',290,95,'推不動，退了']]]}]},
+{n:'補救',s:[
+{c:'隊友先死一個，其他人不要補進去。',bg:0,d:6.5,f:[[0,{b凱:[260,140,.4],b你:[150,180,1],b中:[110,130,1],b輔:[170,120,1],r輔:[300,110,1],r凱:[310,170,1],r中:[355,130,1]}],[1,{b凱:[260,140,0]},['bad',260,140,45]],[1.9,{b你:[70,260],b中:[45,200],b輔:[95,215]}],[3,{},['say',110,165,'只虧一個人']]]},
+{c:'退到塔後清兵，等他復活。',bg:0,d:6.5,f:[[0,{t1:[140,200],b你:[80,250,1],b中:[60,170,1],n1:[290,130],r輔:[350,90,1]}],[1.2,{n1:[185,190]},0,1.3],[2.8,{n1:[185,190,0]},['hit',185,190]],[3.6,{b凱:[30,300,1]}],[4.2,{b凱:[110,280]},['say',70,120,'人到齊了']]]},
+{c:'大怪搶不到，就換另一路的塔。',bg:0,d:6.5,f:[[0,{D1:[340,60],r中:[290,60,1],r輔:[345,120,1],r凱:[290,110,1],b你:[60,270,1],b魔:[35,220,1],m1:[130,260],u1:[270,260,1]}],[1.2,{b你:[200,240],b魔:[160,290],m1:[235,265]}],[2.4,{u1:[270,260,.5]},['hit',270,260]],[3.3,{u1:[270,260,0]},['hit',270,260,50]],[3.6,{},['say',265,205,'有換到']]]},
+{c:'不罵人。按一次「集合」，講下一步。',bg:0,d:5.5,f:[[0,{b你:[90,180,1],b凱:[250,80,1],b中:[60,60,1],b輔:[280,260,1],b魔:[40,290,1]}],[.8,{},['hit',90,180,60]],[1,{},['say',90,130,'集合']],[1.8,{b凱:[165,130],b中:[80,115],b輔:[170,215],b魔:[60,240]},0,1.3],[3.5,{},['say',120,60,'還是我們領先']]]}]},
+{n:'穩住',s:[
+{c:'逆風：先不死，兵到塔前再吃。',bg:0,d:6.5,f:[[0,{t1:[150,200],b你:[80,250,.8],n1:[300,120],r凱:[340,90,1]}],[1.2,{n1:[200,185],r凱:[275,120]},0,1.5],[2.9,{b你:[125,235]}],[3.6,{n1:[200,185,0]},['say',180,145,'+錢']],[4.4,{b你:[80,250]}]]},
+{c:'錢先讓給後期最強的隊友。',bg:1,d:6,f:[[0,{b魔:[90,45,1],b你:[200,170,1],n1:[190,42],w1:[325,220,1]}],[1.4,{n1:[190,42,0]},['say',190,95,'射手吃']],[2.4,{b你:[325,170]}],[3.6,{w1:[325,220,0]},['say',325,290,'你吃沒人要的']]]},
+{c:'沒看到人，就不走出自己半場。',bg:0,d:5.5,f:[[0,{b你:[130,200,1],r野:[196,40,'?'],r中:[370,70,'?'],r凱:[370,240,'?']}],[1.4,{b你:[60,260]}],[2.4,{r野:[180,140,1],r中:[230,160,1]}],[3.2,{},['say',110,215,'沒送']]]}]},
+{n:'翻盤',s:[
+{c:'機會一：敵人越塔，在塔下反打。',bg:0,d:6.5,f:[[0,{t1:[140,180],b你:[60,250,1],b輔:[80,140,1],b中:[45,195,1],r凱:[270,120,1],r魔:[320,80,1]}],[1.2,{r凱:[180,180]}],[2,{b輔:[135,125]},['say',190,125,'控住']],[2.6,{r凱:[180,180,.5]},['hit',180,180]],[3.3,{r凱:[180,180,0],r魔:[365,50]},['hit',180,180,50]],[4,{b你:[210,175],b中:[165,225]},['say',220,120,'反推']]]},
+{c:'機會二：敵人太放鬆，一個人走過來。',bg:0,d:6,f:[[0,{b你:[60,215,1],b輔:[100,260,1],b中:[45,270,1],r魔:[300,110,1]}],[1.2,{r魔:[200,180]}],[2.4,{b你:[175,150],b輔:[215,230],b中:[145,215]},0,.7],[3.1,{r魔:[200,180,.4]},['hit',200,180]],[3.8,{r魔:[200,180,0]},['hit',200,180]],[4,{},['say',230,120,'少一個射手']]]},
+{c:'機會三：敵人打大怪打到殘血，再開。',bg:0,d:7,f:[[0,{D1:[270,150],r凱:[235,110,1],r中:[320,110,1],r野:[310,195,1],b你:[60,230,1],b輔:[110,250,1],b中:[60,170,1]}],[1.2,{r凱:[235,110,.5],r中:[320,110,.6],r野:[310,195,.4]},['bad',270,150,60]],[2.3,{},['say',90,130,'等…']],[3,{b輔:[215,190],b你:[250,205],b中:[165,170]},0,.6],[3.7,{r野:[310,195,0],r凱:[235,110,.2]},['hit',285,170,60]],[4.5,{r凱:[235,110,0]},['hit',235,110]],[4.8,{},['say',270,75,'大怪也是我們的']]]},
+{c:'機會四：控住他們錢最多的人。',bg:0,d:6.5,f:[[0,{b輔:[130,150,1],b你:[196,40,1],b中:[70,200,1],r魔:[250,170,1],r輔:[350,110,1],T1:[250,225,'錢最多']}],[1.2,{b輔:[205,160]},['say',205,115,'控住'],.5],[1.9,{b你:[250,120],b中:[165,210]},0,.5],[2.6,{r魔:[250,170,.4]},['hit',250,170]],[3.3,{r魔:[250,170,0],T1:[250,225,'']},['hit',250,170,50]],[3.8,{},['say',250,235,'現在五打四']]]},
+{c:'贏了那一波，直接推進，不要回家。',bg:0,d:6,f:[[0,{b你:[110,210,.6],b輔:[150,150,.6],b中:[60,180,.7],m1:[190,200],u1:[310,150,1]}],[1.1,{m1:[270,165],b你:[235,185],b輔:[230,125],b中:[175,170]},0,1.2],[2.6,{u1:[310,150,.4]},['hit',310,150]],[3.4,{u1:[310,150,0]},['hit',310,150,52]],[3.8,{},['say',300,95,'追回來了']]]}]}];
+const QS2=[
+{p:'順風',o:['三個人先開','等人到齊'],t:'兩個隊友在回城，敵方五人在中路',a:0,g:'r中',h:1,al:1,q:3,s:[['我們少兩人',0],['經濟領先',1]],y:'領先一件裝備，抵不過多兩個人的技能。等 20 秒就好。'},
+{p:'順風',o:['繼續衝高地','拆完塔就撤'],t:'三打五剛贏，但大家血都很少',a:0,g:'r中',h:.25,al:1,q:2,s:[['全隊殘血',0],['敵人快復活',0]],y:'已經賺到了。再貪一下就是整隊送回去。'},
+{p:'順風',o:['一個人去擋','站塔後清兵'],t:'剛輸團，你先復活，敵方正在推進',a:0,g:'r中',h:1,al:0,q:3,s:[['只有你一個人',0],['隊友快復活',1]],y:'你再死一次，就真的會被一波。先清兵拖時間。'},
+{p:'順風',o:['拆塔','回去刷野'],t:'剛殺三個人，兵線已經到塔前',a:1,g:'u1',h:.7,al:1,q:0,s:[['敵方少三人',1],['兵線到了',1]],y:'人頭要換成塔，優勢才留得住。'},
+{p:'順風',o:['追進去','放他走'],t:'領先很多，敵人殘血逃進塔裡',a:0,g:'r中',h:.9,al:0,q:1,tw:1,s:[['沒有小兵',0],['你錢最多',0]],y:'你死一次，比他活著更傷。放他走，去拿別的。'},
+{p:'順風',o:['補進去打','退到塔後'],t:'隊友失誤先死兩個，敵方五個人都在',a:0,g:'r中',h:1,al:1,q:2,s:[['我們少兩人',0],['經濟還領先',1]],y:'領先還在，補進去才會真的輸。退回去清兵等復活。'},
+{p:'順風',o:['先到河道占位','各自去刷錢'],t:'大怪快出生，三路兵都推出去了',a:1,g:'D1',w:'占到位置',h:1,al:1,q:0,s:[['兵線都推了',1],['隊友都在',1]],y:'先到的人選位置，後到的人只能硬闖。'},
+{p:'順風',o:['再打一波','先回城買裝'],t:'錢夠買一件大裝，血剩一半',a:0,g:'r魔',h:.5,al:1,q:1,s:[['血剩一半',0],['錢還沒花',0]],y:'沒花掉的錢不算優勢。買完再打，更穩。'},
+{p:'逆風',o:['正面開團','守塔清兵'],t:'落後很多，敵方五人站在河道等你們',a:0,g:'r中',h:1,al:1,q:3,s:[['裝備差很多',0],['對面人都在',0]],y:'他們就是等你開。清兵拖時間，等他們分散或越塔。'},
+{p:'逆風',o:['進去硬搶','換另一路塔'],t:'敵方滿血打大怪，我們少一個人',a:0,g:'D1',h:1,al:1,q:3,s:[['我們少一人',0],['對面滿血',0]],y:'搶不到還會被清光。他們人都在那邊，另一路塔就沒人守。'},
+{p:'逆風',o:['塔下反打','各自逃跑'],t:'敵方射手太急，越塔追進來',a:1,g:'r魔',h:.8,al:1,q:0,bt:1,s:[['塔會幫你打',1],['隊友都在',1]],y:'逆風最常見的翻盤點。先控住他，全隊集火。'},
+{p:'逆風',o:['全隊抓他','不管他'],t:'敵方錢最多的人，自己走進我們半場',a:1,g:'r魔',h:1,al:1,q:0,s:[['他落單',1],['我們人多',1],['其他敵人看得到',1]],y:'殺掉他，那段時間裝備差距就沒那麼大。'},
+{p:'逆風',o:['現在開','等他們打完'],t:'敵人打大怪打到殘血，我們大招都好了',a:1,g:'r中',low:1,h:1,al:1,q:0,s:[['對面殘血',1],['大招都好了',1],['五個人都在',1]],y:'這時裝備差距最小，等他們打完就沒機會了。'},
+{p:'逆風',o:['直接推進','回城買裝'],t:'20 分後贏一波團，殺四個，兵線也在前面',a:1,g:'u1',h:.6,al:1,q:0,s:[['敵方只剩一人',1],['兵線到了',1],['復活很久',1]],y:'後期復活久，這一波可能就結束。回家買裝，機會就沒了。'},
+{p:'逆風',o:['出去清','等兵進來'],t:'兵線在敵方塔前，看不到四個敵人',a:0,g:'u1',h:1,al:0,q:3,s:[['離塔很遠',0],['四個敵人不見',0]],y:'一波兵不值得一條命。等兵推到自家塔前再吃。'}];
+const LS3=[
+{n:'開太早',s:[
+{c:'只有打野跟到，就是開太早。',bg:0,d:7,f:[[0,{b你:[185,165,1],b野:[165,215,1],b中:[60,235,1],b魔:[25,290,1],b凱:[45,150,1],r輔:[270,130,1],r凱:[275,190,1],r中:[330,100,1],r魔:[360,160,1]}],[1.1,{b你:[250,155],b野:[235,195]},['say',215,95,'開！'],.5],[2,{r輔:[270,130,.5],r凱:[275,190,.5],b中:[100,215],b魔:[60,265],b凱:[90,155]},['hit',270,160,55],1.8],[3.4,{b你:[250,155,.4],b野:[235,195,.3]},['say',80,120,'還在路上']],[4.4,{b野:[235,195,0]},['bad',235,195,45]],[5,{b你:[250,155,0]},['bad',250,155,45]]]},
+{c:'隊友到的時候，你們技能已經空了。',bg:0,d:6.5,f:[[0,{b你:[250,155,0],b野:[235,195,0],b中:[100,215,1],b魔:[60,265,1],b凱:[90,155,1],r輔:[270,130,.5],r凱:[275,190,.5],r中:[330,100,1],r魔:[360,160,1]}],[1,{b凱:[215,150]}],[2,{b凱:[215,150,0]},['bad',215,150,45]],[2.6,{b中:[190,195]}],[3.6,{b中:[190,195,0]},['bad',190,195,45]],[4.2,{},['say',200,60,'五打五變兩次少打多']]]}]},
+{n:'怎麼開',s:[
+{c:'先走到射手、中路旁邊，按集合。',bg:0,d:6,f:[[0,{b你:[190,130,1],b野:[165,185,1],b中:[60,235,1],b魔:[25,290,1],b凱:[45,150,1],r輔:[310,110,1],r中:[355,70,1]}],[1,{b你:[95,215],b野:[120,170]},0,1.2],[2.4,{},['hit',95,215,70]],[2.6,{},['say',110,130,'集合']],[3.2,{b中:[60,240],b魔:[45,275],b凱:[110,240]}]]},
+{c:'後排離你半個螢幕內，才開。',bg:0,d:6.5,f:[[0,{b你:[95,215,1],b野:[196,40,1],b凱:[115,260,1],b中:[50,215,1],b魔:[35,275,1],r輔:[280,130,1],r凱:[285,190,1],r中:[345,100,1],r魔:[365,165,1]}],[1,{b你:[190,170],b凱:[185,220],b中:[125,170],b魔:[105,220]},0,1.5],[2.8,{},['say',150,120,'人都在，可以開']],[3.6,{b你:[250,155]},0,.5],[4.2,{r輔:[280,130,.6],r凱:[285,190,.6]},['hit',280,160,55]]]},
+{c:'你先控，打野晚一秒再接。',bg:0,d:7.5,f:[[0,{b你:[190,170,1],b野:[196,40,1],b凱:[185,220,1],b中:[125,170,1],b魔:[105,220,1],r輔:[280,130,1],r凱:[285,190,1],r中:[345,100,1],r魔:[365,165,1]}],[.8,{b你:[245,155]},['say',245,100,'第一個控'],.5],[1.4,{r輔:[280,130,.6],r凱:[285,190,.6],b中:[180,150],b魔:[165,210]},['hit',280,160,50]],[2.4,{b野:[310,90]},['say',290,55,'接控'],.5],[3.2,{r輔:[280,130,0],r凱:[285,190,.2]},['hit',280,150,60]],[4.2,{r凱:[285,190,0],r中:[345,100,.3]},['hit',300,150,60]],[5.2,{r中:[345,100,0]},['say',200,280,'四個人都打得到']]]},
+{c:'換到一兩個就收，一起去拆塔拿龍。',bg:0,d:6.5,f:[[0,{b你:[245,155,.5],b野:[300,110,.5],b凱:[215,215,.6],b中:[180,150,.8],b魔:[165,210,.9],r魔:[365,60,.8],D1:[70,95]}],[1,{},['say',245,100,'技能空了，收']],[1.8,{b你:[140,130],b野:[125,75],b凱:[150,185],b中:[85,165],b魔:[40,180]},0,1.3],[3.4,{},['hit',70,95,50]],[4.2,{D1:[70,-90]},['say',110,220,'拿到魔龍']]]}]},
+{n:'人沒到',s:[
+{c:'機會再好，後排沒到就放掉。',bg:0,d:6,f:[[0,{b你:[170,175,1],b野:[150,225,1],b中:[25,290,1],r魔:[275,130,1],r輔:[320,170,1],r中:[350,90,1]}],[1.1,{},['say',170,125,'只有打野在']],[2.3,{b你:[85,215],b野:[70,265]}],[3.4,{r魔:[330,90]},0,1.2],[4.2,{},['say',130,160,'大招還留著']]]},
+{c:'你站在草叢邊，對面就不敢亂走。',bg:0,d:6,f:[[0,{b你:[196,80,1],r魔:[355,120,1],r輔:[320,175,1],b中:[25,290,1],b魔:[60,300,1]}],[1.1,{r輔:[270,150]}],[2.2,{b你:[215,105]},['say',215,155,'假裝要開'],.4],[2.8,{r輔:[335,190]}],[3.4,{b你:[150,130],b中:[90,200],b魔:[70,245]},0,1.3],[4.6,{},['say',130,95,'人到齊了']]]},
+{c:'只有打野在，就只抓落單的一個。',bg:0,d:6,f:[[0,{b你:[130,180,1],b野:[95,225,1],r中:[260,150,1]}],[1,{b你:[220,150]},0,.6],[1.7,{b野:[245,195],r中:[260,150,.5]},['hit',260,150],.5],[2.6,{r中:[260,150,0]},['hit',260,150]],[3.4,{b你:[110,220],b野:[70,250]}],[4.2,{},['say',130,170,'抓完就走']]]},
+{c:'隊友沒招還往前衝，不要跟進去。',bg:0,d:6.5,f:[[0,{b你:[150,180,.7],b魔:[110,220,.8],b中:[85,175,.7],b凱:[175,140,.5],r輔:[300,120,1],r凱:[310,180,1],r中:[355,90,1]}],[.9,{b凱:[270,140]}],[1.3,{},['say',140,130,'撤退！']],[2.1,{b凱:[270,140,0]},['bad',270,140,45]],[2.5,{b你:[80,250],b魔:[35,285],b中:[40,225]}],[3.8,{},['say',120,190,'只少一個，還守得住']]]}]}];
+const QS3=[
+{p:'輔助',o:['開','先等人'],t:'打野在旁邊，射手和中路還在清兵',a:0,g:'r凱',h:1,al:0,q:2,s:[['射手沒到',0],['中路沒到',0]],y:'兩個人的傷害收不掉，等後排進畫面再開。'},
+{p:'輔助',o:['開','先等人'],t:'隊友都在半個螢幕內，敵方兩人走太前',a:1,g:'r凱',h:1,al:1,q:0,s:[['後排到了',1],['大招都好了',1]],y:'人到、招到，這時就要果斷開。'},
+{p:'輔助',o:['繼續追','收手拿龍'],t:'換掉對面兩個，但我方技能都空了',a:0,g:'r中',h:.5,al:1,q:1,s:[['技能都空了',0],['已經賺兩個',1]],y:'沒招還追就會被反殺。收手換塔或換龍。'},
+{p:'輔助',o:['抓他','放他走'],t:'只有打野在，敵方法師離隊友很遠',a:1,g:'r中',h:1,al:1,q:0,s:[['對面只有一個',1],['其他人看得到',1]],y:'落單一個，兩人就夠。抓完馬上走。'},
+{p:'輔助',o:['進去救','不跟，先退'],t:'隊友殘血沒招，還自己往前衝',a:0,g:'r凱',h:.7,al:1,q:2,s:[['隊友救不到',0],['你們技能空了',0]],y:'死一個還能守，跟進去就是整隊送。'},
+{p:'打野',o:['跟著一起進','晚一秒再進'],t:'輔助剛控到人，敵方還有控制沒放',a:0,g:'r凱',h:1,al:1,q:1,s:[['輔助控住了',1],['敵方控制還在',0]],y:'控制接在後面，敵人被控更久，你也比較不會被打斷。'},
+{p:'輔助',o:['開後排','開最近的'],t:'敵方射手站很後面，前排離我們很近',a:0,g:'r魔',h:1,al:1,q:1,s:[['衝進去隊友跟不到',0],['前排就在眼前',1]],y:'開隊友打得到的人，不是開最想殺的人。'},
+{p:'輔助',o:['接著控','留著不放'],t:'你先開到人，隊友都在打，控制快結束了',a:1,g:'r凱',h:.8,al:1,q:0,s:[['隊友都在打',1],['還有第二個控制',1]],y:'控制一個接一個，不要一開始全部交完。'}];
+const SET=[[LS,QS,'練判斷：衝還是撤？'],[LS2,QS2,'練判斷：順風逆風'],[LS3,QS3,'練判斷：現在開不開？']];let md=0;
+let qs=QS;let tab=0,i=0,run=null,play=true,score=0,ansd=null;
+let done={};try{done=JSON.parse(localStorage.getItem('aov-jungle')||'{}')||{}}catch{}
+const mark=t=>{done[md*10+t]=1;try{localStorage.setItem('aov-jungle',JSON.stringify(done))}catch{};tabs()};
+const tabs=()=>{$('tabs').innerHTML=[...LS.map(l=>l.n),SET[md][2]].map((n,k)=>`<button type="button" aria-pressed="${k===tab}">${n}${done[md*10+k]&&k!==tab?' ✓':''}</button>`).join('')};
+const go=(f,d,end)=>{run={f:[...f],d,t:0,end}};
+const bars=n=>$('bars').innerHTML=Array.from({length:n},(_,k)=>`<i><b style="width:${k<i?100:0}%"></b></i>`).join('');
+const ctl=(a)=>{$('ctl').innerHTML=a.map(([t,c])=>`<button type="button" class="${c||''}">${t}</button>`).join('');[...$('ctl').children].forEach((b,k)=>b.onclick=a[k][2])};
+const pb=()=>ctl([['上一個','',()=>{if(i)i--;scene()}],[play?'暫停':'播放','',()=>{play=!play;pb()}],['下一個','',next]]);
+function scene(){clear();$('st').innerHTML='';const l=LS[tab],s=l.s[i];bars(l.s.length);$('bg').innerHTML=s.bg?JG:FIELD;$('cap').textContent=s.c;pb();go(s.f,s.d,next)}
+function next(){const l=LS[tab];if(i<l.s.length-1){i++;scene()}else if(foc){run=null;mark(tab);$('bars').children[i].firstChild.style.width='100%';$('cap').textContent='看完了。這是其中一種情況，換個條件答案就會變。';ctl([['再看一次','',()=>open(tab)],['練 5 題','go',()=>open(LS.length)]])}else{run=null;mark(tab);i=l.s.length;bars(l.s.length);i--;$('cap').textContent=tab<LS.length-1?`「${l.n}」看完了。`:'動畫都看完了，來練判斷。';ctl([['再看一次','',()=>open(tab)],[tab<LS.length-1?'下一段：'+LS[tab+1].n:'開始練習','go',()=>open(tab+1)]])}}
+const nm=q=>{const g=(k,t)=>{if(A[k])A[k].querySelector('text').textContent=t};if(q.p==='輔助')g('b輔','凱');if(q.p==='中路')g('b中','魔')};
+function quiz(){const q=qs[i];ansd=null;clear();bars(qs.length);$('bg').innerHTML=FIELD;start(q).forEach(f=>Object.entries(f[1]).forEach(([k,v])=>put(k,v)));run=null;nm(q);
+$('cap').textContent=q.t;$('st').innerHTML=`<span>${md?q.p:'你是'+q.p}</span>`+q.s.map(x=>`<span class="${x[1]?'y':'n'}">${x[0]}</span>`).join('');ctl([[q.o?q.o[0]:'衝','go',()=>ans(1)],[q.o?q.o[1]:'撤','back',()=>ans(0)]])}
+function ans(g){const q=qs[i],ok=g===q.a;if(ok)score++;play=true;$('cap').textContent=(ok?'對。':md?'不對。':g?'不該衝。':'該衝。')+q.y;$('bars').children[i].firstChild.style.cssText=`width:100%;background:${ok?'var(--river)':'var(--hot)'}`;go(res(q,g),4,()=>{run=null});
+ctl([['重播結果','',()=>{clear();Object.entries(start(q)[0][1]).forEach(([k,v])=>put(k,v));nm(q);go(res(q,g),4,()=>{run=null})}],[i<qs.length-1?'下一題':'看結果','go',()=>{if(i<qs.length-1){i++;const keep=[...$('bars').children].map(e=>e.firstChild.style.cssText);quiz();keep.forEach((c,k)=>k<i&&($('bars').children[k].firstChild.style.cssText=c))}else fin()}]])}
+function fin(){mark(LS.length);run=null;$('st').innerHTML='';$('cap').textContent=`${qs.length} 題對 ${score} 題。`+(score>=qs.length*.8?'下一場照這樣打。':'紅色的那幾題最該再練。');ctl(foc?[['再看動畫','',()=>open(foc[2])],['回首頁','go',()=>$('bk').click()]]:[['再練一次','go',()=>open(LS.length)]])}
+function open(t){tab=t;i=0;score=0;play=true;tabs();if(t<LS.length)scene();else{qs=SET[md][1].filter(q=>!foc||md!==1||q.p===(foc[2]===5?'逆風':'順風')).map(q=>[Math.random(),q]).sort((a,b)=>a[0]-b[0]).slice(0,foc?5:10).map(x=>x[1]);quiz()}}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)open([...$('tabs').children].indexOf(b))};
+let last=0;const tick=n=>{const dt=Math.min(.1,(n-last)/1000);last=n;const r=run;if(r&&play&&!$('player').closest('section').hidden){r.t+=dt;while(r.f.length&&r.f[0][0]<=r.t){const[,p,x,d]=r.f.shift();Object.entries(p).forEach(([k,v])=>put(k,v,d));if(x)fx(x)}
+if(tab<LS.length&&$('bars').children[i])$('bars').children[i].firstChild.style.width=Math.min(100,r.t/r.d*100)+'%';if(r.t>=r.d)r.end()}requestAnimationFrame(tick)};
+let foc=null;
+const ASK=[['開團沒人跟',2,0,'我開下去，接下來三秒誰會打？'],['一直被抓死',0,1,'現在看不到的人，可能在哪？'],['機會來了卻沒衝',0,0,'再等一下，情況會變好還是變差？'],['錢一直落後',0,2,'我待在這裡，賺得比吃兵刷野多嗎？'],['順風打到輸',1,2,'這波要是輸了，會賠掉什麼？'],['逆風翻不了盤',1,5,'對面現在哪裡最弱？']];
+const ME=['輔助','打野'],CON=[['me',ME.map(m=>'你是'+m)],['ad',['射手有招','射手沒招','射手沒到']],['mid',['中路到了','中路沒到']],['jg',['到了','沒到']],['en',['對面一個','對面兩個','對面四個']],['cc',['對面控制還在','對面控制交了']],['cr',['主堡安全','主堡快倒']]];
+let S={me:0,ad:2,mid:1,jg:0,en:1,cc:0,cr:0};
+const mate=()=>ME[1-S.me],ENN=['一個','兩個','四個'];
+const calc=s=>{const f=[];if(s.ad===0)f.push('射手');if(!s.mid)f.push('中路');if(!s.jg)f.push(ME[1-s.me]);
+const our=.5+[2,.7,0][s.ad]+(s.mid?0:1.5)+(s.jg?0:1.5),need=[1.5,3,5.5][s.en]-(s.cc&&s.en?1:0),win=our>=need,gamble=!win&&!!s.cr&&our>=need-2.5;return{f,win,gamble,go:win||gamble}};
+const lab=(k,v)=>k==='jg'?mate()+CON[3][1][v]:CON.find(c=>c[0]===k)[1][v];
+const EP=[['r中',270,140],['r輔',285,200],['r魔',345,100],['r野',350,170]],en4=()=>EP.slice(0,[1,2,4][S.en]);
+const stage=()=>{clear();run=null;$('bg').innerHTML=FIELD;const m=S.me?'b輔':'b野';
+put('b你',[125,170,1]);put('b魔',S.ad===2?[24,308,1]:[55,215,1]);put('b中',S.mid?[25,45,.9]:[65,140,1]);put(m,S.jg?[190,310,1]:[150,235,1]);
+if(S.ad===1)put('T2',[55,258,'沒招']);en4().forEach(e=>put(e[0],[e[1],e[2],1]));if(S.cc&&S.en)put('T3',[300,250,'控制交了']);if(S.cr){put('T4',[105,75,'主堡快倒了']);put('n1',[215,60])}};
+const chips=(ch)=>{$('st').innerHTML=CON.map(([k])=>`<button type="button" data-k="${k}" class="${(k==='ad'&&S.ad)||((k==='mid'||k==='jg'||k==='cr')&&S[k])?'bad':''} ${k===ch?'ch':''}">${lab(k,S[k])}</button>`).join('')};
+const askS=(t,ch)=>{stage();chips(ch);$('cap').textContent=t;const v=S.me?'進':'開';ctl([[v,'go',()=>ansS(1)],['先等','back',()=>ansS(0)]])};
+const why=(c)=>{const f=c.f.join('、'),e=ENN[S.en];let t;
+if(c.win)t=`該${S.me?'進':'開'}。${f||'你'}會跟著打，收得掉對面${e}。`+(S.cc&&S.en?'對面控制也交了，更好打。':'');
+else if(c.gamble)t='該賭。平常不該打，但現在不打，主堡就倒了。';
+else t='該等。'+(f?`只有${f}會打，收不掉對面${e}。`:'你控到人，也沒有人會打。')+(S.cr?'先在塔後清兵拖時間。':'');
+if(S.ad===1)t+='射手在旁邊但沒招，傷害少一大半。';return t};
+const ansS=g=>{const c=calc(S),ok=!!g===c.go;stage();$('cap').textContent=(ok?'判斷對。':'再想一下。')+why(c);play=true;const m=S.me?'b輔':'b野',al=[];if(S.ad<2)al.push(['b魔',165,215]);if(!S.mid)al.push(['b中',160,130]);if(!S.jg)al.push([m,235,205]);
+let f;if(g){f=[[.2,{b你:[225,160],...Object.fromEntries(al.map(a=>[a[0],[a[1],a[2]]]))},0,.6],[1,Object.fromEntries(en4().map(e=>[e[0],[e[1],e[2],c.win?.5:.8]])),['hit',275,165,55]]];
+if(c.win)f.push([1.9,Object.fromEntries(en4().map(e=>[e[0],[e[1],e[2],0]])),['hit',290,160,60]],[2.2,{},['say',270,75,'收掉了']]);
+else f.push([1.8,{b你:[225,160,0]},['bad',225,160,45]],...al.map((a,k)=>[2.3+k*.4,{[a[0]]:[a[1],a[2],0]},['bad',a[1],a[2],40]]),[3.6,{},['say',215,290,c.gamble?'賭輸了，但不打也會倒':'人不夠，被反殺']])}
+else if(c.gamble)f=[[.3,{n1:[90,110]},0,1],[1.4,{},['bad',60,110,60]],[1.7,{},['say',150,120,'主堡倒了']]];
+else if(c.win)f=[[.3,Object.fromEntries(en4().map((e,k)=>[e[0],[375,60+k*55]])),0,1.3],[1.7,{},['say',240,150,'機會走掉了']]];
+else f=[[.3,{b你:[85,185]},0,.7],[1,{b魔:S.ad===2?[60,265]:[55,230],b中:[70,125],[m]:[125,250]},0,1.4],[2.6,{},['say',130,75,'等到人，再看一次']]];
+go(f,4.5,()=>{run=null});ctl([['重看','',()=>ansS(g)],['變一件事','go',nextS]])};
+const nextS=()=>{const now=calc(S).go,all=[];CON.slice(1).forEach(([k,o])=>o.forEach((_,v)=>{if(v!==S[k]&&!(k==='cc'&&!S.en)&&!(k==='cr'&&v&&S.en<1))all.push([k,v,calc({...S,[k]:v}).go!==now])}));
+const fl=all.filter(x=>x[2]&&x[0]!==last1),p=fl.length&&Math.random()<.9?fl:all.filter(x=>x[0]!==last1),[k,v]=p[Math.floor(Math.random()*p.length)];S={...S,[k]:v};last1=k;askS(`只變一件事：${lab(k,v)}。現在呢？`,k)};
+let last1='';
+$('st').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k,n=CON.find(c=>c[0]===k)[1].length;S={...S,[k]:(S[k]+1)%n};last1=k;askS(k==='me'?`換成${ME[S.me]}來想。這波呢？`:`你改成：${lab(k,S[k])}。現在呢？`,k);const x=$('st').querySelector(`[data-k=${k}]`);if(x)x.focus({preventScroll:true})});
+$('ask').innerHTML=ASK.map(a=>`<button type="button">${a[0]}</button>`).join('');
+const home=()=>{foc=null;run=null;$('home').hidden=false;$('focus').hidden=true;$('player').hidden=false;$('tabs').hidden=true;$('bars').innerHTML='';$('sand').append($('player'));askS('機會來了，先想：開下去，接下來三秒誰會打？')};
+$('ask').onclick=e=>{const b=e.target.closest('button');if(!b)return;foc=ASK[[...$('ask').children].indexOf(b)];md=foc[1];LS=SET[md][0];$('home').hidden=true;$('focus').hidden=false;$('focus').append($('player'));$('player').hidden=false;$('tabs').hidden=true;$('rule').innerHTML=`<span>打的時候，問自己這句</span><b>${foc[3]}</b>`;open(foc[2]);scrollTo(0,0)};
+$('bk').onclick=()=>{home();scrollTo(0,0)};
+addEventListener('aov-view',e=>{if(e.detail==='start'){home();return}foc=null;$('player').hidden=false;$('tabs').hidden=false;const m=e.detail==='lead'?1:e.detail==='teamfight'?2:e.detail==='start'?0:-1;if(m<0){run=null;return}$(['start','slot','slot2'][m]).append($('player'));md=m;LS=SET[m][0];$('tabs').className=m?'m'+m:'';open(0)});
+const CQ=[['敵方有人落單或死了',3],['敵方錢最多的人走太前',3],['敵人越塔或走進我方塔範圍',3],['敵人打大怪打到殘血',3],['我方大招都好了',2],['我方核心剛做好大裝',1],['看不到敵方兩人以上',-4],['我方少一個人以上',-4],['敵方剛拿到大怪增益',-3]],cq=new Set([0,4]);
+const cd=()=>{$('cq').innerHTML=CQ.map((q,k)=>`<button type="button" aria-pressed="${cq.has(k)}">${q[0]}</button>`).join('');let s=0;cq.forEach(k=>s+=CQ[k][1]);const hit=[0,1,2,3].some(k=>cq.has(k));
+const a=hit&&s>=5?['可以開，五個人一起上','先控住最近的那個，全隊打同一個人。打贏直接推塔或拿大怪，不要回家。']:hit&&s>=3?['快到了，先靠近','機會出現了，但大招沒好就先卡位。大招一好馬上開。']:!hit&&s>=0?['再等，敵人還沒犯錯','繼續清兵、守塔。技能和裝備好了也不要硬開，等他們落單、越塔或打大怪。']:['不要開','現在打只會讓差距更大。退到塔後清兵，能換塔就換塔。'];$('ca').innerHTML=`<h3 class="hot">${a[0]}</h3><p>${a[1]}</p>`};
+$('cq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=[...$('cq').children].indexOf(b);cq.has(k)?cq.delete(k):cq.add(k);cd();$('cq').children[k].focus({preventScroll:true})};cd();
+$('lc').innerHTML=[['順風循環',['推兵線。','抓人或逼退敵人。','拆塔，吃敵方野怪。','回城花錢。','大怪出生前 30 秒到位。']],['少打多，只有這三種能打',['對面走散，一個一個過來。','對面大招和控制都交完了。','在我方塔下，有塔幫忙打。']],['輸團後，怎麼不被一波',['殘血的人先撤，能活一個是一個。','復活後不要一個一個出去。','中路和射手優先清兵，沒有兵他們拆塔很慢。','外塔守不住就放掉，全員守高地。']],['逆風循環',['守塔清兵，先不死。','錢給後期最強的人。','敵人去哪，就拿另一邊。','等四種機會出現一個。','贏一波就直接推進。']],['經濟落後很多時',['前 15 分：不打正面，只在自家塔附近反打。','15 分大怪：敵方滿血就換塔，殘血才開。','20 分後：復活很久，贏一波就可能翻盤，全員留大招。','五個人待在一起，等一個確定的機會，不要連開三次。']]].map(c=>`<article class="c"><h3>${c[0]}</h3><ol>${c[1].map(x=>`<li>${x}</li>`).join('')}</ol></article>`).join('');
+open(0);requestAnimationFrame(tick);
+}</script>
+<script>{
+const nav=[...document.querySelectorAll('nav a')],V=nav.map(a=>a.hash.slice(1)),sec=[...document.querySelectorAll('main>section')];let v='';
+sec.forEach(e=>{if(V.includes(e.id))v=e.id;e.dataset.v=v});
+const show=()=>{let h=location.hash.slice(1);if(!V.includes(h))h='start';const i=V.indexOf(h);sec.forEach(e=>e.hidden=e.dataset.v!==h);dispatchEvent(new CustomEvent('aov-view',{detail:h}));
+nav.forEach((a,k)=>{k===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});const n=nav[(i+1)%nav.length];
+nav[0].parentNode.hidden=h==='start';document.getElementById('nx').hidden=h==='start';
+document.getElementById('more').innerHTML=nav.slice(1).map(a=>`<a href="${a.hash}">${a.textContent}</a>`).join('');
+document.getElementById('nx').innerHTML=`<a href="${n.hash}">${i===nav.length-1?'回首頁':'下一章：'+n.textContent}</a>`;
+nav[i].parentNode.scrollLeft=nav[i].offsetLeft-60;scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+}</script></body></html>

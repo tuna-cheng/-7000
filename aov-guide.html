@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>傳說對決攻略系統</title>
-<meta name="claude:search" content="傳說對決（Arena of Valor）2026 攻略網頁。首頁是「這波開不開」應變練習，每次換一個條件看結果怎麼變，另有對應輸法的短動畫，另有順風逆風、翻盤時機與開團時機教學，可點時間看地圖該做什麼、看五條路打法、查英雄與克制、勾選敵方陣容得到出裝與打法建議，並有全英雄分路查詢與進場時機、團戰好壞站位對照圖，以及魔龍、凱撒、史詩巨獸處理。深綠色戰場風格，手機可用。">
+<meta name="claude:search" content="傳說對決（Arena of Valor）2026 攻略網頁。開頭是動畫教學與「衝還是撤」練習，最後一章是「這波開不開」應變練習，每次換一個條件看結果怎麼變，另有順風逆風、翻盤時機與開團時機教學，可點時間看地圖該做什麼、看五條路打法、查英雄與克制、勾選敵方陣容得到出裝與打法建議，並有全英雄分路查詢與進場時機、團戰好壞站位對照圖，以及魔龍、凱撒、史詩巨獸處理。深綠色戰場風格，手機可用。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
 <style>
 :root{--bg:#0f302b;--deep:#0a231f;--card:#184139;--line:#2f6257;--ink:#eff7f1;--soft:#b9d3c8;--river:#4fd0d3;--hot:#ff8064;--on:#2a0d06}
@@ -32,7 +32,7 @@ nav a{flex:none;padding:12px;color:var(--ink);text-decoration:none;font-size:15p
 #ph{margin-top:18px;min-height:230px}#ph h3{color:var(--hot);font-size:22px;margin-bottom:6px}
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}#ph{min-height:0}}
 </style>
-<nav aria-label="章節"><a href="#start">回首頁</a><a href="#lead">順風逆風</a><a href="#map-top">地圖</a><a href="#lanes">五路打法</a><a href="#objectives">大物件</a><a href="#teamfight">團戰</a><a href="#heroes">角色</a><a href="#counter">克制</a><a href="#items">出裝</a><a href="#extra">補充觀念</a><a href="#practice">練習</a><a href="#patch">版本</a></nav>
+<nav aria-label="章節"><a href="#start">動畫教學</a><a href="#lead">順風逆風</a><a href="#map-top">地圖</a><a href="#lanes">五路打法</a><a href="#objectives">大物件</a><a href="#teamfight">團戰</a><a href="#heroes">角色</a><a href="#counter">克制</a><a href="#items">出裝</a><a href="#extra">補充觀念</a><a href="#practice">練習</a><a href="#patch">版本</a><a href="#drill">開不開</a></nav>
 <main>
 <style>#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#tabs button{padding:6px 4px}#tabs button:last-child{grid-column:1/-1;border-color:var(--hot)}#tabs button:last-child[aria-pressed=true]{background:var(--hot);color:#2a0d06}
 #play{display:grid;gap:12px}
@@ -49,13 +49,7 @@ nav a{flex:none;padding:12px;color:var(--ink);text-decoration:none;font-size:15p
 #tabs button{border-radius:12px}#ctl button{border-radius:12px}#tabs{margin-bottom:12px!important}@media(min-width:820px){#play{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:24px}}@media (prefers-reduced-motion:reduce){.fx{display:none}.say{opacity:1}}
 #start{padding-top:14px}@media(max-width:819px){#play,#play>div{gap:9px!important}#play svg{width:min(100%,38vh);margin-inline:auto}#tabs{gap:6px;margin-bottom:9px!important}#cap{font-size:20px}#ctl .go,#ctl .back{min-height:54px}}
 [data-v][hidden],nav[hidden],#nx[hidden]{display:none}nav a[aria-current]{color:var(--river);font-weight:700;box-shadow:inset 0 -3px var(--river)}#nx a{display:block;background:var(--river);color:#06282a;font-weight:700;text-decoration:none;border-radius:12px;padding:14px 18px;text-align:center}</style>
-<style>#start{padding-top:22px}#ask{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}#ask button{border-radius:12px;min-height:52px;text-align:start;font-size:17px;font-weight:700;padding:10px 18px}
-#rule{background:var(--hot);color:#2a0d06;border-radius:12px;padding:12px 16px;margin-bottom:12px!important}#rule b{display:block;color:#2a0d06;font-size:20px;line-height:1.35}#rule span{font-size:14px}
-#st button{min-height:44px;padding:4px 12px;font-size:15px;border-radius:10px}#st .bad{border-color:var(--hot);color:var(--hot)}#st .ch{outline:3px solid var(--hot);outline-offset:1px}#home #cap{font-size:18px;font-weight:700;min-height:3em;order:-2}#home #bars{display:none}#home #ctl{order:-1}#home #st{order:-1}#more{display:flex;flex-wrap:wrap;gap:4px 18px}#more a{padding:9px 0}#start [hidden],#player [hidden]{display:none}</style>
-<section class="band" id="start"><div id="home"><h1 style="font-size:clamp(25px,5.5vw,42px)">這波，開不開？</h1><p class="sub" style="margin-block:2px 10px!important;font-size:15px">條件一變，答案就可能不一樣。</p><div id="sand"></div>
-<h2 style="font-size:24px;margin:36px auto 12px">想看為什麼輸，選一個最像的</h2><div id="ask"></div>
-<p class="note" style="margin-top:30px!important">要查資料再看這些</p><div id="more"></div></div>
-<div id="focus" hidden><p style="margin-bottom:10px"><button type="button" id="bk">回首頁</button></p><div id="rule"></div></div>
+<section class="band" id="start"><h1 style="font-size:clamp(23px,4vw,38px)">傳說對決攻略系統</h1><p class="sub" style="margin-block:2px 10px!important;font-size:15px">先看動畫，再練 10 題，其他想查再看。</p>
 <div id="player"><div id="tabs" role="group" aria-label="動畫教學"></div>
 <div id="play"><div><div id="bars" aria-hidden="true" style="margin-bottom:10px"></div><svg viewBox="0 0 400 330" role="img" aria-label="對戰動畫，內容由旁邊文字說明"><g id="bg"></g><g id="ac"></g><g id="fx"></g></svg></div>
 <div style="display:grid;gap:12px"><div id="st"></div><p id="cap" aria-live="polite"></p><div id="ctl"></div></div></div>
@@ -155,6 +149,14 @@ input[type=search]{font:inherit;width:100%;max-width:360px;min-height:46px;paddi
 <section class="band" id="patch"><h2>2026 版本重點</h2><p class="sub">會影響打法的改動，新的在前面。</p><div class="c" id="pa"></div>
 <h3 style="margin-top:28px">資料來源</h3><ul style="margin-top:6px"><li><a href="https://moba.garena.tw/news/show/5793">官方 11/26 更新公告</a></li><li><a href="https://moba.garena.tw/news/show/5716">官方 9/23 十週年版本公告</a>、<a href="https://moba.garena.tw/news/show/5719">平衡性調整</a></li><li><a href="https://moba.garena.tw/news/show/5423">官方 1/14 創新紀元版本公告</a></li><li><a href="https://kwcomm.tw/AI/aov/meta-tier-list-2026-lanes-guide.html">玩家攻略站：五路英雄榜</a>、<a href="https://kwcomm.tw/AI/aov/jungle-rotation-slayer-dragon-macro-guide.html">雙龍時間與打野</a>、<a href="https://kwcomm.tw/AI/aov/counter-items-anti-heal-cleanse-guide.html">反制出裝</a></li></ul>
 <p class="note">玩家整理的攻略，非 Garena 官方網頁。路線打法、團戰與英雄克制包含一般 MOBA 觀念整理。</p></section>
+<style>#drill{padding-top:14px}#ask{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}#ask button{border-radius:12px;min-height:52px;text-align:start;font-size:17px;font-weight:700;padding:10px 18px}
+#rule{background:var(--hot);color:#2a0d06;border-radius:12px;padding:12px 16px;margin-bottom:12px!important}#rule b{display:block;color:#2a0d06;font-size:20px;line-height:1.35}#rule span{font-size:14px}
+#st button{min-height:44px;padding:4px 12px;font-size:15px;border-radius:10px}#st .bad{border-color:var(--hot);color:var(--hot)}#st .ch{outline:3px solid var(--hot);outline-offset:1px}#home #cap{font-size:18px;font-weight:700;min-height:3em;order:-2}#home #bars{display:none}#home #ctl{order:-1}#home #st{order:-1}#more{display:flex;flex-wrap:wrap;gap:4px 18px}#more a{padding:9px 0}#drill [hidden],#player [hidden]{display:none}</style>
+<section class="band" id="drill"><div id="home"><h2 style="font-size:clamp(25px,5.5vw,42px)">這波，開不開？</h2><p class="sub" style="margin-block:2px 10px!important;font-size:15px">條件一變，答案就可能不一樣。</p><div id="sand"></div>
+<h2 style="font-size:24px;margin:36px auto 12px">想看為什麼輸，選一個最像的</h2><div id="ask"></div>
+</div>
+<div id="focus" hidden><p style="margin-bottom:10px"><button type="button" id="bk">換一個</button></p><div id="rule"></div></div>
+</section>
 <div class="band" id="nx" style="padding-top:0"></div></main>
 
 <script>{
@@ -626,7 +628,7 @@ function quiz(){const q=qs[i];ansd=null;clear();bars(qs.length);$('bg').innerHTM
 $('cap').textContent=q.t;$('st').innerHTML=`<span>${md?q.p:'你是'+q.p}</span>`+q.s.map(x=>`<span class="${x[1]?'y':'n'}">${x[0]}</span>`).join('');ctl([[q.o?q.o[0]:'衝','go',()=>ans(1)],[q.o?q.o[1]:'撤','back',()=>ans(0)]])}
 function ans(g){const q=qs[i],ok=g===q.a;if(ok)score++;play=true;$('cap').textContent=(ok?'對。':md?'不對。':g?'不該衝。':'該衝。')+q.y;$('bars').children[i].firstChild.style.cssText=`width:100%;background:${ok?'var(--river)':'var(--hot)'}`;go(res(q,g),4,()=>{run=null});
 ctl([['重播結果','',()=>{clear();Object.entries(start(q)[0][1]).forEach(([k,v])=>put(k,v));nm(q);go(res(q,g),4,()=>{run=null})}],[i<qs.length-1?'下一題':'看結果','go',()=>{if(i<qs.length-1){i++;const keep=[...$('bars').children].map(e=>e.firstChild.style.cssText);quiz();keep.forEach((c,k)=>k<i&&($('bars').children[k].firstChild.style.cssText=c))}else fin()}]])}
-function fin(){mark(LS.length);run=null;$('st').innerHTML='';$('cap').textContent=`${qs.length} 題對 ${score} 題。`+(score>=qs.length*.8?'下一場照這樣打。':'紅色的那幾題最該再練。');ctl(foc?[['再看動畫','',()=>open(foc[2])],['回首頁','go',()=>$('bk').click()]]:[['再練一次','go',()=>open(LS.length)]])}
+function fin(){mark(LS.length);run=null;$('st').innerHTML='';$('cap').textContent=`${qs.length} 題對 ${score} 題。`+(score>=qs.length*.8?'下一場照這樣打。':'紅色的那幾題最該再練。');ctl(foc?[['再看動畫','',()=>open(foc[2])],['換一個','go',()=>$('bk').click()]]:[['再練一次','go',()=>open(LS.length)]])}
 function open(t){tab=t;i=0;score=0;play=true;tabs();if(t<LS.length)scene();else{qs=SET[md][1].filter(q=>!foc||md!==1||q.p===(foc[2]===5?'逆風':'順風')).map(q=>[Math.random(),q]).sort((a,b)=>a[0]-b[0]).slice(0,foc?5:10).map(x=>x[1]);quiz()}}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)open([...$('tabs').children].indexOf(b))};
 let last=0;const tick=n=>{const dt=Math.min(.1,(n-last)/1000);last=n;const r=run;if(r&&play&&!$('player').closest('section').hidden){r.t+=dt;while(r.f.length&&r.f[0][0]<=r.t){const[,p,x,d]=r.f.shift();Object.entries(p).forEach(([k,v])=>put(k,v,d));if(x)fx(x)}
@@ -666,7 +668,7 @@ $('ask').innerHTML=ASK.map(a=>`<button type="button">${a[0]}</button>`).join('')
 const home=()=>{foc=null;run=null;$('home').hidden=false;$('focus').hidden=true;$('player').hidden=false;$('tabs').hidden=true;$('bars').innerHTML='';$('sand').append($('player'));askS('機會來了，先想：開下去，接下來三秒誰會打？')};
 $('ask').onclick=e=>{const b=e.target.closest('button');if(!b)return;foc=ASK[[...$('ask').children].indexOf(b)];md=foc[1];LS=SET[md][0];$('home').hidden=true;$('focus').hidden=false;$('focus').append($('player'));$('player').hidden=false;$('tabs').hidden=true;$('rule').innerHTML=`<span>打的時候，問自己這句</span><b>${foc[3]}</b>`;open(foc[2]);scrollTo(0,0)};
 $('bk').onclick=()=>{home();scrollTo(0,0)};
-addEventListener('aov-view',e=>{if(e.detail==='start'){home();return}foc=null;$('player').hidden=false;$('tabs').hidden=false;const m=e.detail==='lead'?1:e.detail==='teamfight'?2:e.detail==='start'?0:-1;if(m<0){run=null;return}$(['start','slot','slot2'][m]).append($('player'));md=m;LS=SET[m][0];$('tabs').className=m?'m'+m:'';open(0)});
+addEventListener('aov-view',e=>{if(e.detail==='drill'){home();return}foc=null;$('player').hidden=false;$('tabs').hidden=false;const m=e.detail==='lead'?1:e.detail==='teamfight'?2:e.detail==='start'?0:-1;if(m<0){run=null;return}$(['start','slot','slot2'][m]).append($('player'));md=m;LS=SET[m][0];$('tabs').className=m?'m'+m:'';open(0)});
 const CQ=[['敵方有人落單或死了',3],['敵方錢最多的人走太前',3],['敵人越塔或走進我方塔範圍',3],['敵人打大怪打到殘血',3],['我方大招都好了',2],['我方核心剛做好大裝',1],['看不到敵方兩人以上',-4],['我方少一個人以上',-4],['敵方剛拿到大怪增益',-3]],cq=new Set([0,4]);
 const cd=()=>{$('cq').innerHTML=CQ.map((q,k)=>`<button type="button" aria-pressed="${cq.has(k)}">${q[0]}</button>`).join('');let s=0;cq.forEach(k=>s+=CQ[k][1]);const hit=[0,1,2,3].some(k=>cq.has(k));
 const a=hit&&s>=5?['可以開，五個人一起上','先控住最近的那個，全隊打同一個人。打贏直接推塔或拿大怪，不要回家。']:hit&&s>=3?['快到了，先靠近','機會出現了，但大招沒好就先卡位。大招一好馬上開。']:!hit&&s>=0?['再等，敵人還沒犯錯','繼續清兵、守塔。技能和裝備好了也不要硬開，等他們落單、越塔或打大怪。']:['不要開','現在打只會讓差距更大。退到塔後清兵，能換塔就換塔。'];$('ca').innerHTML=`<h3 class="hot">${a[0]}</h3><p>${a[1]}</p>`};
@@ -679,9 +681,7 @@ const nav=[...document.querySelectorAll('nav a')],V=nav.map(a=>a.hash.slice(1)),
 sec.forEach(e=>{if(V.includes(e.id))v=e.id;e.dataset.v=v});
 const show=()=>{let h=location.hash.slice(1);if(!V.includes(h))h='start';const i=V.indexOf(h);sec.forEach(e=>e.hidden=e.dataset.v!==h);dispatchEvent(new CustomEvent('aov-view',{detail:h}));
 nav.forEach((a,k)=>{k===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});const n=nav[(i+1)%nav.length];
-nav[0].parentNode.hidden=h==='start';document.getElementById('nx').hidden=h==='start';
-document.getElementById('more').innerHTML=nav.slice(1).map(a=>`<a href="${a.hash}">${a.textContent}</a>`).join('');
-document.getElementById('nx').innerHTML=`<a href="${n.hash}">${i===nav.length-1?'回首頁':'下一章：'+n.textContent}</a>`;
+document.getElementById('nx').innerHTML=`<a href="${n.hash}">${i===nav.length-1?'回到動畫教學':'下一章：'+n.textContent}</a>`;
 nav[i].parentNode.scrollLeft=nav[i].offsetLeft-60;scrollTo(0,0)};
 addEventListener('hashchange',show);show();
 }</script></body></html>
