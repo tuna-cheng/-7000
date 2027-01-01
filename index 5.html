@@ -14684,7 +14684,7 @@ function drawWrong(){
   const a=wrongs(wf),bad=wrongs(-1).length,ok=wrongs(1).length;
   const pick=ok||wf==1?`<div class="seg"><button data-a="wf" data-b="-1" aria-pressed="${wf==-1}">要複習 ${bad}</button><button data-a="wf" data-b="1" aria-pressed="${wf==1}">已經會了 ${ok}</button></div>`:'';
   $('stage').innerHTML=`<div class="hd"><h2>${wf==-1?(a.length?`${a.length} 個${CX?'會考單字':TO()?'多益單字、片語':'學測單字'}要複習`:CX?'會考單字錯題':TO()?'多益錯題':'學測錯題'):'已經會了'}</h2></div>${pick}`+
-   (a.length?(wf==-1?`<p class="sm" style="margin:10px 0 0">選一種方式開始，答對就會移到「已經會了」</p><div class="prac four" style="margin-top:6px"><button class="go" data-a="prac" data-b="card">翻卡</button><button class="go" data-a="prac" data-b="pick">選擇題</button><button class="go" data-a="prac" data-b="${CX?'sent':'spell'}">${CX?'填句子':'拼字'}</button><button class="go" data-a="prac" data-b="fill">填空</button></div>`:'')+
+   (a.length?(wf==-1?`<p class="sm" style="margin:10px 0 0">選一種方式開始，答對就會移到「已經會了」</p><div class="prac four" style="margin-top:6px"><button class="go" data-a="prac" data-b="card">翻卡</button><button class="go" data-a="prac" data-b="pick">選擇題</button><button class="go" data-a="prac" data-b="${CX?'sent':'spell'}">${CX?'打單字':'拼字'}</button><button class="go" data-a="prac" data-b="fill">填空</button></div>`:'')+
     `<div class="hd" style="margin-top:20px"><b>單字</b>${sel('ws',ws,[['t','最近的在前'],['n','錯最多的在前'],['az','照字母']])}</div><div>`+
     a.slice(0,wn).map(x=>`<details class="it" data-o="${esc(x.w)}" ${opened==x.w?'open':''}><summary><span><span class="en">${esc(x.w)}</span>${esc(x.zh)}</span><span class="cnt">${miss(x.w)?`錯 ${miss(x.w)} 次`:''}</span></summary><div class="in">${x.ex?`<p class="en ex2">${mark(x)}</p><p class="sm">${esc(x.exz)}</p>`:''}${x.ph&&x.use?ul(x.use):''}${x.ph&&x.when?`<p class="sm">用法：${esc(x.when)}</p>`:''}${x.mine?`<p class="sm" style="white-space:pre-wrap">筆記：${esc(x.mine)}</p>`:''}<div class="acts">${wf==-1?`<button class="go" data-a="fixed" data-b="${esc(x.w)}">我會了</button>`:''}<button data-a="open" data-b="${esc(x.w)}">看完整用法</button>${inDay(x.w)?'<button disabled>已在筆記</button>':`<button data-a="today" data-b="${esc(x.w)}">加到今天筆記</button>`}<button class="txt" data-a="drop" data-b="${esc(x.w)}">從錯題移除</button></div></div></details>`).join('')+'</div>'+
     (a.length>wn?`<button style="margin-top:12px" data-a="wmore">再顯示 60 個（還有 ${a.length-wn} 個）</button>`:'')+pdfBox('下載錯題 PDF')
@@ -14810,26 +14810,16 @@ function drawG(head){
       (r.done?`<p class="sm">${esc(x.z)}</p><p>${ok?'<span class="ok">答對</span>':`<span class="no">正確：</span><b class="en">${esc(x.o[0].replace('…',' … '))}</b>`}</p><p>${esc(x.e)}</p>${ok?'':qnoteB(x)}`:'')+'</div>'}).join('')+
    `<div class="row">${r.done?`<button class="go full" data-a="gnext">${r.at+n>=r.deck.length?'看結果':'下 5 句'}</button>`:`<button data-a="gclear" ${used?'':'disabled'}>清空</button><button class="go" data-a="gcheck" ${left?'disabled':''}>${left?`還有 ${left} 句`:'對答案'}</button>`}</div>`;
 }
-// 填句子：一次 5 句，單字放下面，多一個用不到的
+// 打單字：一次 5 個，看中文和句子，把英文打進空格。提示第一個字母
 const low=x=>{const f=form(x);return /^[A-Z]/.test(x.w)?f:f[0].toLowerCase()+f.slice(1)};
-function newSent(){
-  S.deck=S.deck.filter(find);const ws=S.deck.slice(S.at,S.at+5),xs=ws.map(find),cut=z=>z.split(/[；、，()（）]/).filter(Boolean),z=new Set(xs.flatMap(x=>cut(x.zh))),p=new Set(xs.map(x=>x.pos.split('/')[0]));
-  const o=mix(all()).filter(y=>y.ex&&!ws.includes(y.w)&&!cut(y.zh).some(t=>z.has(t))),e=o.find(y=>p.has(y.pos.split('/')[0]))||o[0];
-  S.sq={ws,bank:mix([...ws,...(e?[e.w]:[])]),fill:{},on:0,done:false};
-}
+const tidy=t=>String(t||'').replace(/[’‘`]/g,"'").trim().toLowerCase().replace(/\s+/g,' ').replace(/\.$/,''),right=(x,v)=>[form(x),x.w,...x.w.split('/')].map(tidy).includes(tidy(v));
 function drawSent(){
-  if(!S.sq){newSent();put(K('s'),S)}
-  const q=S.sq,n=q.ws.length,used=Object.values(q.fill),left=n-used.length,good=q.ws.filter((w,i)=>q.fill[i]==w).length,last=S.at+n>=S.deck.length;
-  $('stage').innerHTML=`<div class="top"><span>第 ${S.at+1}～${S.at+n} 句　共 ${S.deck.length} 句</span></div><p class="sm" style="margin:0 0 4px">${q.done?`答對 ${good} / ${n} 句${good<n?'，答錯的已加入錯題':''}`:'點句子裡的空格，再點下面的單字填進去。有一個用不到。'}</p>`+
-   q.ws.map((w,i)=>{const x=find(w),[a,b]=x.ex?x.ex.split(/\[.+?\]/):['',''],f=q.fill[i],ok=f==w;
-     return `<div class="blk"><p class="pas en" style="margin:0">${i+1}. ${esc(a)}<button data-sb="${i}" ${q.done?'disabled':''} aria-label="第 ${i+1} 句的空格" class="${q.done?(ok?'right':'wrong'):q.on==i?'on':''}">${f?esc(low(find(f))):'＿＿＿＿'}</button>${esc(b)}</p><p class="sm">${esc(x.exz||x.zh)}</p>${q.done?`<p>${ok?'<span class="ok">答對</span>':`<span class="no">正確：</span>`} <b class="en">${esc(low(x))}</b> ${esc(x.zh)}</p>`:''}</div>`}).join('')+
-   `<div class="row">${q.done?'':`<div class="full prac" style="margin:0;gap:6px">${q.bank.map(w=>`<button class="en${used.includes(w)?' opt used':''}" style="justify-content:center;text-align:center;font-size:18px;padding:3px 4px;min-height:42px" data-sw="${esc(w)}">${esc(low(find(w)))}</button>`).join('')}</div>`}${q.done?`<button class="go full" data-a="snext">${last?'看結果':'下 5 句'}</button>`:`<button data-a="sclear" ${used.length?'':'disabled'}>清空</button><button class="go" data-a="scheck" ${left?'disabled':''}>${left?`還有 ${left} 格`:'對答案'}</button>`}</div>`;
-}
-function sclick(d){
-  const q=S.sq;if(!q||q.done)return;
-  if(d.sb!=null){if(q.on==d.sb&&q.fill[d.sb])delete q.fill[d.sb];q.on=+d.sb}
-  else{for(const i in q.fill)if(q.fill[i]==d.sw)delete q.fill[i];q.fill[q.on]=d.sw;const i=q.ws.findIndex((_,i)=>!q.fill[i]);if(i>=0)q.on=i}
-  draw();
+  if(!S.sq?.ws||S.sq.bank){S.deck=S.deck.filter(find);S.sq={ws:S.deck.slice(S.at,S.at+5),fill:{},done:false};put(K('s'),S)}
+  const q=S.sq,n=q.ws.length,good=q.ws.filter((w,i)=>right(find(w),q.fill[i])).length;
+  $('stage').innerHTML=`<div class="top" style="margin-bottom:4px"><span>第 ${S.at+1}～${S.at+n} 個　共 ${S.deck.length} 個</span></div><p class="sm" style="margin:0 0 4px">${q.done?`答對 ${good} / ${n} 個${good<n?'，答錯的已加入錯題':''}`:'看中文，把英文單字打進空格。已經提示第一個字母。'}</p><form id="tf">`+
+   q.ws.map((w,i)=>{const x=find(w),[a,b]=x.ex?x.ex.split(/\[.+?\]/):['',''],f=low(x),v=q.fill[i]||'',ok=right(x,v);
+     return `<div class="blk"><p style="margin:0"><b>${i+1}. ${esc(x.zh)}</b> <span class="pos">${esc(x.pos)}</span></p><p class="pas en" style="margin:0">${esc(a)}${q.done?`<b class="${ok?'ok':'no'}" style="border-bottom:2px solid">${esc(f)}</b>`:`<input class="en tw" data-tw="${i}" value="${esc(v)}" placeholder="${esc(f[0]+'＿'.repeat(Math.min(5,f.length-1)))}" style="width:${Math.min(13,Math.max(5,f.length+2))}em;max-width:100%;min-height:38px;padding:2px 10px;font-size:18px" aria-label="第 ${i+1} 個，${esc(x.zh)}，${f[0]} 開頭" enterkeyhint="${i<n-1?'next':'done'}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">`}${esc(b)}</p><p class="sm">${esc(x.exz)}</p>${q.done?`<p>${ok?'<span class="ok">答對</span>':`<span class="no">你打的是：${esc(v.trim()||'（空白）')}</span>`} ${say(x.w)}</p>`:''}</div>`}).join('')+
+   `</form><div class="row">${q.done?`<button class="go full" data-a="snext">${S.at+n>=S.deck.length?'看結果':'下 5 個'}</button>`:'<button class="go full" data-a="scheck">對答案</button>'}</div>`;
 }
 // 錯題頁：題目的錯題放在單字上面
 function wrongQ(hasW){
@@ -14979,8 +14969,8 @@ function check(v){
 const act={
   gclear(){QS.g.fill={};QS.g.on=0;saveQ();draw()},gnext(){const r=QS.g;r.at+=r.go.length;saveQ();draw();$('sect').scrollIntoView({block:'start'})},
   gcheck(){const r=QS.g;r.done=true;r.go.forEach((_,i)=>{const id=r.deck[r.at+i],ok=r.fill[i]===0;r.res[id]=ok?1:-1;qmark(id,ok)});saveQ();draw();$('sect').scrollIntoView({block:'start'})},
-  sclear(){S.sq.fill={};S.sq.on=0;draw()},snext(){S.at+=S.sq.ws.length;fresh();draw();$('tabs').scrollIntoView({block:'start'})},
-  scheck(){const q=S.sq;q.done=true;q.ws.forEach((w,i)=>{const ok=q.fill[i]==w;S.res[w]=ok?1:-1;P[w]={s:ok?1:-1,t:Date.now(),n:miss(w)+(ok?0:1)};push(w)});put('p',P);S.last=null;draw();$('tabs').scrollIntoView({block:'start'})},
+  snext(){S.at+=S.sq.ws.length;fresh();draw();$('tabs').scrollIntoView({block:'start'})},
+  scheck(){const q=S.sq;q.done=true;document.activeElement?.blur?.();q.ws.forEach((w,i)=>{const ok=right(find(w),q.fill[i]);S.res[w]=ok?1:-1;P[w]={s:ok?1:-1,t:Date.now(),n:miss(w)+(ok?0:1)};push(w)});put('p',P);S.last=null;draw();$('tabs').scrollIntoView({block:'start'})},
   qnew(){qnew(sec,QS[sec].cat);draw()},qnext(){const r=QS[sec];r.at++;r.pick=r.ord=null;saveQ();draw();$('sect').scrollIntoView({block:'start'})},
   qagain(){const r=QS[sec];QS[sec]={cat:r.cat,deck:mix(r.deck.filter(i=>r.res[i]!=1)),at:0,res:{},pick:null,ord:null};saveQ();draw()},
   qnote(e){const x=qget(e.dataset.b);if(!qnoted(x))saveDay(ymd(),[...dayOf(ymd()),{id:'t'+Date.now().toString(36),txt:qtext(x)}]);draw()},
@@ -15029,7 +15019,6 @@ $('stage').addEventListener('click',ev=>{
   const e=ev.target.closest('button,.m');if(e?.disabled)return;if(!e)return;
   if(e.matches('.m'))e.classList.toggle('on');
   else if(e.dataset.k!=null){const q=T.q[T.i];if(e.dataset.k==q.w)T.ok[q.lv]++;T.i++;draw()}
-  else if(e.dataset.sb!=null||e.dataset.sw)sclick(e.dataset);
   else if(e.dataset.q!=null||e.dataset.gb!=null||e.dataset.go!=null||e.dataset.g||e.dataset.h)qclick(e.dataset);
   else if(e.dataset.l){L=e.dataset.l;draw();$('find').scrollIntoView({block:'start'})}
   else if(e.dataset.say)speak(e.dataset.say,e);
@@ -15039,13 +15028,15 @@ $('stage').addEventListener('click',ev=>{
 });
 $('q').oninput=e=>search(e.target.value);$('qx').onclick=()=>{$('q').value='';search('');$('q').focus()};
 $('find').onsubmit=e=>{e.preventDefault();$('q').blur()};
-$('stage').addEventListener('submit',e=>{e.preventDefault();check($('ans').value)});
+$('stage').addEventListener('submit',e=>{e.preventDefault();if(e.target.id=='sf')check($('ans').value)});
 $('stage').addEventListener('input',e=>{
+  if(e.target.dataset.tw){S.sq.fill[e.target.dataset.tw]=e.target.value.slice(0,60);return put(K('s'),S)}
   if(e.target.dataset.d){const k=e.target.dataset.d,v=e.target.value.slice(0,8000);return saveDay(nd,dayOf(nd).map(i=>i.id==k?{...i,txt:v}:i))}
   if(!e.target.matches('.nt'))return;const w=e.target.dataset.w;
   setNote(w,e.target.value);
 });
 $('stage').addEventListener('change',e=>{const k=e.target.dataset.s;if(e.target.id=='up'){if(e.target.files.length)upload([...e.target.files]);return}if(e.target.id=='nday'){if(e.target.value){nd=e.target.value;arm='';draw()}return}if(!k)return;if(k=='qc'){qnew(sec,e.target.value);return draw()}if(k=='qp'){popen(e.target.value);return draw()}if(k=='ws')ws=e.target.value;else if(k=='ns')ns=e.target.value;else nw=e.target.checked;draw()});
+$('stage').addEventListener('keydown',e=>{const i=e.target.dataset?.tw;if(i==null||e.key!='Enter'||e.isComposing)return;e.preventDefault();const t=$('stage').querySelector(`[data-tw="${+i+1}"]`);t?t.focus():e.target.blur()});
 $('tabs').addEventListener('click',e=>{const m=e.target.dataset.m;if(!m||m==S.mode)return;S.mode=m;if(m!='list'){S.at=0;S.res={};S.last=null}fresh();draw();if(m=='sent')$('tabs').scrollIntoView({block:'start'})});
 $('gen').onclick=gen;
 for(const i of ['scope','src','num'])$(i).onchange=()=>{saveSet();gen()};
@@ -15093,7 +15084,7 @@ async function flush(){
 function loadSet(){const t=read(K('set'),{});lvs=t.lvs?.length?t.lvs:[3,4];$('src').value=t.src||'all';$('num').value=t.num||'10';$('scope').innerHTML=''}
 function dress(){ // 換考試時要跟著換的字
   document.querySelector('header h1').textContent=CX?'國中會考英文':TO()?'多益單字產生器':'學測 7000 單產生器';
-  {const b=$('tabs').querySelector('[data-m=spell],[data-m=sent]');b.dataset.m=CX?'sent':'spell';b.textContent=CX?'填句子':'拼字'}
+  {const b=$('tabs').querySelector('[data-m=spell],[data-m=sent]');b.dataset.m=CX?'sent':'spell';b.textContent=CX?'打單字':'拼字'}
   $('lvl').hidden=$('lvq').hidden=TO()||CX;$('kind').hidden=!TO();$('cfg').querySelector('#set').style.marginTop=TO()||CX?0:'';
   }
 // toeic.json：{topics:[[名稱,[單字]]], words:[單字,詞性,中文,級距,例句,翻譯,例句二,翻譯二,[長得像但詞性不同的字]]}
@@ -15148,14 +15139,14 @@ async function boot(){
   }catch{$('save').insertAdjacentHTML('beforebegin','<p class="no">完整單字表沒載入成功，現在只有 144 字。重新整理再試一次。</p>')}
   if(CX)try{await loadC();put('x',X)}catch{swap();X='gsat';S=loadS();loadSet();dress()}
   if(TO())try{await loadT();put('x',X)}catch{X='gsat';S=loadS();loadSet();dress()}
-  else if(inBook(false,needT))loadT().then(()=>{if(V!='study'||Q)if(document.activeElement?.tagName!='TEXTAREA')draw()}).catch(()=>{});
+  else if(inBook(false,needT))loadT().then(()=>{if(V!='study'||Q)if(!/TEXTAREA|INPUT/.test(document.activeElement?.tagName))draw()}).catch(()=>{});
   reset();scopes();mine();if(S.deck.length)draw();else gen();
 }
 const ready=boot();
 (async()=>{
   const use=n=>Promise.resolve(self.claude?.use?.(n)).catch(()=>null);
   use('tts').then(t=>tts=t||null);use('downloads').then(t=>dl=t||null);
-  use('sample').then(async t=>{if(!t)return;ask=t;await ready;if((Q||S.flip||S.pick||S.spell)&&document.activeElement?.tagName!='TEXTAREA')draw()});
+  use('sample').then(async t=>{if(!t)return;ask=t;await ready;if((Q||S.flip||S.pick||S.spell)&&!/TEXTAREA|INPUT/.test(document.activeElement?.tagName))draw()});
   const [db,user]=await Promise.all([use('db'),use('user')]);
   if(!db||!user)return;
   try{
@@ -15163,7 +15154,7 @@ const ready=boot();
     const c=db.collection('data/users/'+id),q=await c.get();
     for(const d of q.docs){const v=d.data();if(v?.k&&v.m)take(v.k,v.m)}
     if(!TW&&inBook(false,needT))await loadT().catch(()=>{});
-    keep();scopes();mine();if(!$('ans')?.value&&document.activeElement?.tagName!='TEXTAREA')draw();
+    keep();scopes();mine();if(!$('ans')?.value&&!/TEXTAREA|INPUT/.test(document.activeElement?.tagName))draw();
     both(()=>{const c=CX?'c-':'';for(const w in P)dirty.add(c+key(w));if(Object.keys(O).length)dirty.add(c+'own');if(Object.keys(N).length)dirty.add(c+'notes')});
     col=c;flush();
   }catch{}
