@@ -14352,7 +14352,7 @@ const swap=()=>{const a={P,O,N};({P,O,N}=alt);alt=a;CX=!CX};
 const inBook=(c,f)=>{if(c==CX)return f();swap();try{return f()}finally{swap()}};
 if(X=='cap')swap();
 let CW=null,CG=[],CU=0,CQ=null;
-const loadS=()=>Object.assign({mode:'card',deck:[],at:0,res:{},opts:null,pick:null,spell:null,flip:false,hide:false},read(K('s'),{}));
+const loadS=()=>Object.assign({mode:'card',deck:[],at:0,res:{},opts:null,pick:null,spell:null,flip:false,hide:false},read(K('s'),{}),CX&&read(K('s'),{}).mode=='spell'?{mode:'sent',at:0,res:{}}:{});
 let S=loadS();
 const LV=()=>TO()||CX?[]:[1,2,3,4,5,6],lname=i=>`第 ${i} 級`; // 多益不分級，只有內部排順序用到級距
 let TW=null,TG=[],tun=0;
@@ -14393,7 +14393,7 @@ function pool(){
 function start(words){S={...S,deck:words,at:0,res:{},last:null};fresh();draw()}
 function gen(){start(mix(pool()).slice(0,+$('num').value).map(x=>x.w))}
 function fresh(){
-  S.flip=false;S.pick=S.spell=S.opts=null;
+  S.flip=false;S.pick=S.spell=S.opts=S.sq=null;
   const x=find(S.deck[S.at]);
   S.fq=null;if(x&&S.mode=='fill')S.fq=fillQ(x);
   if(x&&(S.mode=='pick'||S.mode=='fill'&&!S.fq))S.opts=choices(x);
@@ -14684,7 +14684,7 @@ function drawWrong(){
   const a=wrongs(wf),bad=wrongs(-1).length,ok=wrongs(1).length;
   const pick=ok||wf==1?`<div class="seg"><button data-a="wf" data-b="-1" aria-pressed="${wf==-1}">要複習 ${bad}</button><button data-a="wf" data-b="1" aria-pressed="${wf==1}">已經會了 ${ok}</button></div>`:'';
   $('stage').innerHTML=`<div class="hd"><h2>${wf==-1?(a.length?`${a.length} 個${CX?'會考單字':TO()?'多益單字、片語':'學測單字'}要複習`:CX?'會考單字錯題':TO()?'多益錯題':'學測錯題'):'已經會了'}</h2></div>${pick}`+
-   (a.length?(wf==-1?`<p class="sm" style="margin:10px 0 0">選一種方式開始，答對就會移到「已經會了」</p><div class="prac four" style="margin-top:6px"><button class="go" data-a="prac" data-b="card">翻卡</button><button class="go" data-a="prac" data-b="pick">選擇題</button><button class="go" data-a="prac" data-b="spell">拼字</button><button class="go" data-a="prac" data-b="fill">填空</button></div>`:'')+
+   (a.length?(wf==-1?`<p class="sm" style="margin:10px 0 0">選一種方式開始，答對就會移到「已經會了」</p><div class="prac four" style="margin-top:6px"><button class="go" data-a="prac" data-b="card">翻卡</button><button class="go" data-a="prac" data-b="pick">選擇題</button><button class="go" data-a="prac" data-b="${CX?'sent':'spell'}">${CX?'填句子':'拼字'}</button><button class="go" data-a="prac" data-b="fill">填空</button></div>`:'')+
     `<div class="hd" style="margin-top:20px"><b>單字</b>${sel('ws',ws,[['t','最近的在前'],['n','錯最多的在前'],['az','照字母']])}</div><div>`+
     a.slice(0,wn).map(x=>`<details class="it" data-o="${esc(x.w)}" ${opened==x.w?'open':''}><summary><span><span class="en">${esc(x.w)}</span>${esc(x.zh)}</span><span class="cnt">${miss(x.w)?`錯 ${miss(x.w)} 次`:''}</span></summary><div class="in">${x.ex?`<p class="en ex2">${mark(x)}</p><p class="sm">${esc(x.exz)}</p>`:''}${x.ph&&x.use?ul(x.use):''}${x.ph&&x.when?`<p class="sm">用法：${esc(x.when)}</p>`:''}${x.mine?`<p class="sm" style="white-space:pre-wrap">筆記：${esc(x.mine)}</p>`:''}<div class="acts">${wf==-1?`<button class="go" data-a="fixed" data-b="${esc(x.w)}">我會了</button>`:''}<button data-a="open" data-b="${esc(x.w)}">看完整用法</button>${inDay(x.w)?'<button disabled>已在筆記</button>':`<button data-a="today" data-b="${esc(x.w)}">加到今天筆記</button>`}<button class="txt" data-a="drop" data-b="${esc(x.w)}">從錯題移除</button></div></div></details>`).join('')+'</div>'+
     (a.length>wn?`<button style="margin-top:12px" data-a="wmore">再顯示 60 個（還有 ${a.length-wn} 個）</button>`:'')+pdfBox('下載錯題 PDF')
@@ -14772,6 +14772,7 @@ function drawQ(){
     st.innerHTML=head+`<div class="mid"><p class="w">${n-bad.length} / ${n}</p><p class="zh">${bad.length?'答錯的已經收進錯題':'全部答對'}</p></div><div class="row">${bad.length?'<button class="go full" data-a="qagain">再練答錯的</button>':''}<button class="${bad.length?'':'go '}full" data-a="qnew">再來 10 題</button></div>`;return}
   if(!x){r.deck.splice(r.at,1);return drawQ()}
   if(!r.ord){r.ord=mix([0,1,2,3]);saveQ()}
+  if(k=='g')return drawG(head);
   const d=r.pick,ok=d===0;
   st.innerHTML=head+`<div class="top"><span>${r.at+1} / ${n}　${esc(x.c||QN[k])}</span></div><div class="mid" style="justify-content:flex-start"><p class="ex en" style="font-size:23px">${gap(x,d!=null?x.o[0]:'')}</p>${d!=null?`<p class="sm">${esc(x.z)}</p>`:''}`+
    r.ord.map((o,i)=>`<button class="opt ${d!=null?(o==0?'right':o==d?'wrong':'')+(o==d?' hit':''):''}" ${d!=null?'disabled':''} data-q="${o}"><i>${'ABCD'[i]}</i><span class="en">${esc(x.o[o].replace('…',' … '))}</span></button>`).join('')+
@@ -14790,9 +14791,45 @@ function drawP(){
 }
 function qclick(d){
   if(d.q!=null){const r=QS[sec];if(r.pick!=null)return;r.pick=+d.q;const id=r.deck[r.at];r.res[id]=r.pick===0?1:-1;qmark(id,r.pick===0)}
+  else if(d.gb!=null)QS.g.on=+d.gb;
+  else if(d.go!=null){const r=QS.g,n=r.go.length;r.fill[r.on]=+d.go;const i=[...Array(n).keys()].find(i=>r.fill[i]==null);r.on=i??-1}
   else if(d.g){const r=QS.p;if(r.on==d.g&&r.fill[d.g]!=null)delete r.fill[d.g];r.on=+d.g}
   else{const r=QS.p,o=+d.h;for(const i in r.fill)if(r.fill[i]===o)delete r.fill[i];if(!r.on)return;r.fill[r.on]=o;r.on=[1,2,3,4].find(i=>r.fill[i]==null)||r.on}
   saveQ();draw();
+}
+// 文法題：一次 5 句，點空格，選項出現在那句下面
+function drawG(head){
+  const r=QS.g,ids=r.deck.slice(r.at,r.at+5),n=ids.length,L='ABCD';
+  if(r.pg!==r.at||!r.go){r.pg=r.at;r.fill={};r.on=0;r.done=false;r.go=ids.map(()=>mix([0,1,2,3]));saveQ()}
+  const used=Object.keys(r.fill).length,left=n-used,good=ids.filter((_,i)=>r.fill[i]===0).length;
+  $('stage').innerHTML=head+`<div class="top" style="margin-bottom:4px"><span>第 ${r.at+1}～${r.at+n} 句　共 ${r.deck.length} 句</span></div><p class="sm" style="margin:0 0 4px">${r.done?`答對 ${good} / ${n} 句${good<n?'，答錯的已加入錯題':''}`:'點空格，再點選項填進去。填好的也可以點回去改。'}</p>`+
+   ids.map((id,i)=>{const x=qget(id),f=r.fill[i],ok=f===0,pt=x.q.split('___'),t=f!=null?x.o[f].split('…'):[],on=!r.done&&r.on===i;
+     const b=j=>`<button data-gb="${i}" ${r.done?'disabled':''} aria-label="第 ${i+1} 句的空格" class="${r.done?(ok?'right':'wrong'):on?'on':''}">${f!=null?esc(t[j]??t[0]):'＿＿＿＿'}</button>`;
+     return `<div class="blk"><p class="pas en" style="margin:0">${r.at+i+1}. ${pt.map((p,j)=>esc(p)+(j<pt.length-1?b(j):'')).join('')}</p>`+
+      (on?`<div class="prac" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 4px">${r.go[i].map((o,j)=>`<button class="opt" style="padding:6px 8px;gap:8px${f===o?';border-width:3px;border-color:var(--red)':''}" data-go="${o}"><i style="width:28px">${L[j]}</i><span class="en">${esc(x.o[o].replace('…',' … '))}</span></button>`).join('')}</div>`:'')+
+      (r.done?`<p class="sm">${esc(x.z)}</p><p>${ok?'<span class="ok">答對</span>':`<span class="no">正確：</span><b class="en">${esc(x.o[0].replace('…',' … '))}</b>`}</p><p>${esc(x.e)}</p>${ok?'':qnoteB(x)}`:'')+'</div>'}).join('')+
+   `<div class="row">${r.done?`<button class="go full" data-a="gnext">${r.at+n>=r.deck.length?'看結果':'下 5 句'}</button>`:`<button data-a="gclear" ${used?'':'disabled'}>清空</button><button class="go" data-a="gcheck" ${left?'disabled':''}>${left?`還有 ${left} 句`:'對答案'}</button>`}</div>`;
+}
+// 填句子：一次 5 句，單字放下面，多一個用不到的
+const low=x=>{const f=form(x);return /^[A-Z]/.test(x.w)?f:f[0].toLowerCase()+f.slice(1)};
+function newSent(){
+  S.deck=S.deck.filter(find);const ws=S.deck.slice(S.at,S.at+5),xs=ws.map(find),cut=z=>z.split(/[；、，()（）]/).filter(Boolean),z=new Set(xs.flatMap(x=>cut(x.zh))),p=new Set(xs.map(x=>x.pos.split('/')[0]));
+  const o=mix(all()).filter(y=>y.ex&&!ws.includes(y.w)&&!cut(y.zh).some(t=>z.has(t))),e=o.find(y=>p.has(y.pos.split('/')[0]))||o[0];
+  S.sq={ws,bank:mix([...ws,...(e?[e.w]:[])]),fill:{},on:0,done:false};
+}
+function drawSent(){
+  if(!S.sq){newSent();put(K('s'),S)}
+  const q=S.sq,n=q.ws.length,used=Object.values(q.fill),left=n-used.length,good=q.ws.filter((w,i)=>q.fill[i]==w).length,last=S.at+n>=S.deck.length;
+  $('stage').innerHTML=`<div class="top"><span>第 ${S.at+1}～${S.at+n} 句　共 ${S.deck.length} 句</span></div><p class="sm" style="margin:0 0 4px">${q.done?`答對 ${good} / ${n} 句${good<n?'，答錯的已加入錯題':''}`:'點句子裡的空格，再點下面的單字填進去。有一個用不到。'}</p>`+
+   q.ws.map((w,i)=>{const x=find(w),[a,b]=x.ex?x.ex.split(/\[.+?\]/):['',''],f=q.fill[i],ok=f==w;
+     return `<div class="blk"><p class="pas en" style="margin:0">${i+1}. ${esc(a)}<button data-sb="${i}" ${q.done?'disabled':''} aria-label="第 ${i+1} 句的空格" class="${q.done?(ok?'right':'wrong'):q.on==i?'on':''}">${f?esc(low(find(f))):'＿＿＿＿'}</button>${esc(b)}</p><p class="sm">${esc(x.exz||x.zh)}</p>${q.done?`<p>${ok?'<span class="ok">答對</span>':`<span class="no">正確：</span>`} <b class="en">${esc(low(x))}</b> ${esc(x.zh)}</p>`:''}</div>`}).join('')+
+   `<div class="row">${q.done?'':`<div class="full prac" style="margin:0;gap:6px">${q.bank.map(w=>`<button class="en${used.includes(w)?' opt used':''}" style="justify-content:center;text-align:center;font-size:18px;padding:3px 4px;min-height:42px" data-sw="${esc(w)}">${esc(low(find(w)))}</button>`).join('')}</div>`}${q.done?`<button class="go full" data-a="snext">${last?'看結果':'下 5 句'}</button>`:`<button data-a="sclear" ${used.length?'':'disabled'}>清空</button><button class="go" data-a="scheck" ${left?'disabled':''}>${left?`還有 ${left} 格`:'對答案'}</button>`}</div>`;
+}
+function sclick(d){
+  const q=S.sq;if(!q||q.done)return;
+  if(d.sb!=null){if(q.on==d.sb&&q.fill[d.sb])delete q.fill[d.sb];q.on=+d.sb}
+  else{for(const i in q.fill)if(q.fill[i]==d.sw)delete q.fill[i];q.fill[q.on]=d.sw;const i=q.ws.findIndex((_,i)=>!q.fill[i]);if(i>=0)q.on=i}
+  draw();
 }
 // 錯題頁：題目的錯題放在單字上面
 function wrongQ(hasW){
@@ -14913,6 +14950,7 @@ function draw(){
     const bad=S.deck.filter(w=>S.res[w]!=1&&find(w));
     st.innerHTML=`<div class="mid"><p class="w">${n-bad.length} / ${n}</p><p class="zh">${bad.length?'這幾個還沒記住':'這組全部記住了'}</p><p class="en ex">${bad.map(esc).join('、')}</p></div><div class="row">${bad.length?'<button class="go full" data-a="bad">再練答錯的</button>':''}<button data-a="again">整組重來</button><button data-a="gen">換一組新的</button><button class="full" data-a="towrong">看所有錯題</button></div>`;
   }else if(!x){S.deck.splice(S.at,1);return draw()}
+  else if(S.mode=='sent')drawSent();
   else if(S.mode=='card'){
     st.innerHTML=top(say(x.w))+`<div class="mid"><p class="w en">${esc(x.w)}</p>${S.flip?info(x):x.ex?`<p class="ex en">${mark(x)}</p><p class="sm">先從例句猜意思</p>`:'<p class="sm">先想一下意思</p>'}</div><div class="row">`+
      (S.flip?'<button data-a="no">還不熟</button><button class="go" data-a="yes">記住了</button>':'<button class="go full" data-a="flip">看答案</button>')+
@@ -14939,6 +14977,10 @@ function check(v){
   S.spell={v:v.trim(),ok};grade(ok);draw();
 }
 const act={
+  gclear(){QS.g.fill={};QS.g.on=0;saveQ();draw()},gnext(){const r=QS.g;r.at+=r.go.length;saveQ();draw();$('sect').scrollIntoView({block:'start'})},
+  gcheck(){const r=QS.g;r.done=true;r.go.forEach((_,i)=>{const id=r.deck[r.at+i],ok=r.fill[i]===0;r.res[id]=ok?1:-1;qmark(id,ok)});saveQ();draw();$('sect').scrollIntoView({block:'start'})},
+  sclear(){S.sq.fill={};S.sq.on=0;draw()},snext(){S.at+=S.sq.ws.length;fresh();draw();$('tabs').scrollIntoView({block:'start'})},
+  scheck(){const q=S.sq;q.done=true;q.ws.forEach((w,i)=>{const ok=q.fill[i]==w;S.res[w]=ok?1:-1;P[w]={s:ok?1:-1,t:Date.now(),n:miss(w)+(ok?0:1)};push(w)});put('p',P);S.last=null;draw();$('tabs').scrollIntoView({block:'start'})},
   qnew(){qnew(sec,QS[sec].cat);draw()},qnext(){const r=QS[sec];r.at++;r.pick=r.ord=null;saveQ();draw();$('sect').scrollIntoView({block:'start'})},
   qagain(){const r=QS[sec];QS[sec]={cat:r.cat,deck:mix(r.deck.filter(i=>r.res[i]!=1)),at:0,res:{},pick:null,ord:null};saveQ();draw()},
   qnote(e){const x=qget(e.dataset.b);if(!qnoted(x))saveDay(ymd(),[...dayOf(ymd()),{id:'t'+Date.now().toString(36),txt:qtext(x)}]);draw()},
@@ -14987,7 +15029,8 @@ $('stage').addEventListener('click',ev=>{
   const e=ev.target.closest('button,.m');if(e?.disabled)return;if(!e)return;
   if(e.matches('.m'))e.classList.toggle('on');
   else if(e.dataset.k!=null){const q=T.q[T.i];if(e.dataset.k==q.w)T.ok[q.lv]++;T.i++;draw()}
-  else if(e.dataset.q!=null||e.dataset.g||e.dataset.h)qclick(e.dataset);
+  else if(e.dataset.sb!=null||e.dataset.sw)sclick(e.dataset);
+  else if(e.dataset.q!=null||e.dataset.gb!=null||e.dataset.go!=null||e.dataset.g||e.dataset.h)qclick(e.dataset);
   else if(e.dataset.l){L=e.dataset.l;draw();$('find').scrollIntoView({block:'start'})}
   else if(e.dataset.say)speak(e.dataset.say,e);
   else if(e.dataset.f){if(S.pick)return;S.pick=e.dataset.f;grade(S.pick==S.fq.a);draw()}
@@ -15003,7 +15046,7 @@ $('stage').addEventListener('input',e=>{
   setNote(w,e.target.value);
 });
 $('stage').addEventListener('change',e=>{const k=e.target.dataset.s;if(e.target.id=='up'){if(e.target.files.length)upload([...e.target.files]);return}if(e.target.id=='nday'){if(e.target.value){nd=e.target.value;arm='';draw()}return}if(!k)return;if(k=='qc'){qnew(sec,e.target.value);return draw()}if(k=='qp'){popen(e.target.value);return draw()}if(k=='ws')ws=e.target.value;else if(k=='ns')ns=e.target.value;else nw=e.target.checked;draw()});
-$('tabs').addEventListener('click',e=>{const m=e.target.dataset.m;if(!m||m==S.mode)return;S.mode=m;if(m!='list'){S.at=0;S.res={};S.last=null}fresh();draw()});
+$('tabs').addEventListener('click',e=>{const m=e.target.dataset.m;if(!m||m==S.mode)return;S.mode=m;if(m!='list'){S.at=0;S.res={};S.last=null}fresh();draw();if(m=='sent')$('tabs').scrollIntoView({block:'start'})});
 $('gen').onclick=gen;
 for(const i of ['scope','src','num'])$(i).onchange=()=>{saveSet();gen()};
 
@@ -15050,6 +15093,7 @@ async function flush(){
 function loadSet(){const t=read(K('set'),{});lvs=t.lvs?.length?t.lvs:[3,4];$('src').value=t.src||'all';$('num').value=t.num||'10';$('scope').innerHTML=''}
 function dress(){ // 換考試時要跟著換的字
   document.querySelector('header h1').textContent=CX?'國中會考英文':TO()?'多益單字產生器':'學測 7000 單產生器';
+  {const b=$('tabs').querySelector('[data-m=spell],[data-m=sent]');b.dataset.m=CX?'sent':'spell';b.textContent=CX?'填句子':'拼字'}
   $('lvl').hidden=$('lvq').hidden=TO()||CX;$('kind').hidden=!TO();$('cfg').querySelector('#set').style.marginTop=TO()||CX?0:'';
   }
 // toeic.json：{topics:[[名稱,[單字]]], words:[單字,詞性,中文,級距,例句,翻譯,例句二,翻譯二,[長得像但詞性不同的字]]}
