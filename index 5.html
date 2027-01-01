@@ -14435,9 +14435,11 @@ function fillQ(x){
 }
 // n：累計答錯幾次。舊資料沒有 n，標成不熟的就算 1 次
 const miss=w=>P[w]?.n??(P[w]?.s==-1?1:0);
+const marked=(k,ok)=>{const p=P[k],n=miss(k);return ok&&p?.s==-1?{...p,n,t:Date.now(),r:(p.r||0)+1}:{s:ok?1:-1,t:Date.now(),n:n+(ok?0:1),...(!ok&&p?.r?{r:p.r}:{})}};
+const times=k=>[miss(k)?`錯 ${miss(k)} 次`:'',P[k]?.r?`答對 ${P[k].r} 次`:''].filter(Boolean).join('<br>');
 function grade(ok){
   const w=S.deck[S.at];S.last={w,p:P[w]||null};S.res[w]=ok?1:-1;
-  P[w]={s:ok?1:-1,t:Date.now(),n:miss(w)+(ok?0:1)};put('p',P);push(w);
+  P[w]=marked(w,ok);put('p',P);push(w);
 }
 function next(){S.at++;fresh();draw()}
 
@@ -14684,11 +14686,11 @@ function drawWrong(){
   const a=wrongs(wf),bad=wrongs(-1).length,ok=wrongs(1).length;
   const pick=ok||wf==1?`<div class="seg"><button data-a="wf" data-b="-1" aria-pressed="${wf==-1}">要複習 ${bad}</button><button data-a="wf" data-b="1" aria-pressed="${wf==1}">已經會了 ${ok}</button></div>`:'';
   $('stage').innerHTML=`<div class="hd"><h2>${wf==-1?(a.length?`${a.length} 個${CX?'會考單字':TO()?'多益單字、片語':'學測單字'}要複習`:CX?'會考單字錯題':TO()?'多益錯題':'學測錯題'):'已經會了'}</h2></div>${pick}`+
-   (a.length?(wf==-1?`<p class="sm" style="margin:10px 0 0">選一種方式開始，答對就會移到「已經會了」</p><div class="prac four" style="margin-top:6px"><button class="go" data-a="prac" data-b="card">翻卡</button><button class="go" data-a="prac" data-b="pick">選擇題</button><button class="go" data-a="prac" data-b="${CX?'sent':'spell'}">${CX?'打單字':'拼字'}</button><button class="go" data-a="prac" data-b="fill">填空</button></div>`:'')+
+   (a.length?(wf==-1?`<p class="sm" style="margin:10px 0 0">再測一次：選一種方式。答對也會留在這裡，真的會了再按「我會了」</p><div class="prac four" style="margin-top:6px"><button class="go" data-a="prac" data-b="card">翻卡</button><button class="go" data-a="prac" data-b="pick">選擇題</button><button class="go" data-a="prac" data-b="${CX?'sent':'spell'}">${CX?'打單字':'拼字'}</button><button class="go" data-a="prac" data-b="fill">填空</button></div>`:'')+
     `<div class="hd" style="margin-top:20px"><b>單字</b>${sel('ws',ws,[['t','最近的在前'],['n','錯最多的在前'],['az','照字母']])}</div><div>`+
-    a.slice(0,wn).map(x=>`<details class="it" data-o="${esc(x.w)}" ${opened==x.w?'open':''}><summary><span><span class="en">${esc(x.w)}</span>${esc(x.zh)}</span><span class="cnt">${miss(x.w)?`錯 ${miss(x.w)} 次`:''}</span></summary><div class="in">${x.ex?`<p class="en ex2">${mark(x)}</p><p class="sm">${esc(x.exz)}</p>`:''}${x.ph&&x.use?ul(x.use):''}${x.ph&&x.when?`<p class="sm">用法：${esc(x.when)}</p>`:''}${x.mine?`<p class="sm" style="white-space:pre-wrap">筆記：${esc(x.mine)}</p>`:''}<div class="acts">${wf==-1?`<button class="go" data-a="fixed" data-b="${esc(x.w)}">我會了</button>`:''}<button data-a="open" data-b="${esc(x.w)}">看完整用法</button>${inDay(x.w)?'<button disabled>已在筆記</button>':`<button data-a="today" data-b="${esc(x.w)}">加到今天筆記</button>`}<button class="txt" data-a="drop" data-b="${esc(x.w)}">從錯題移除</button></div></div></details>`).join('')+'</div>'+
+    a.slice(0,wn).map(x=>`<details class="it" data-o="${esc(x.w)}" ${opened==x.w?'open':''}><summary><span><span class="en">${esc(x.w)}</span>${esc(x.zh)}</span><span class="cnt" style="text-align:right">${times(x.w)}</span></summary><div class="in">${x.ex?`<p class="en ex2">${mark(x)}</p><p class="sm">${esc(x.exz)}</p>`:''}${x.ph&&x.use?ul(x.use):''}${x.ph&&x.when?`<p class="sm">用法：${esc(x.when)}</p>`:''}${x.mine?`<p class="sm" style="white-space:pre-wrap">筆記：${esc(x.mine)}</p>`:''}<div class="acts">${wf==-1?`<button class="go" data-a="fixed" data-b="${esc(x.w)}">我會了</button>`:''}<button data-a="open" data-b="${esc(x.w)}">看完整用法</button>${inDay(x.w)?'<button disabled>已在筆記</button>':`<button data-a="today" data-b="${esc(x.w)}">加到今天筆記</button>`}<button class="txt" data-a="drop" data-b="${esc(x.w)}">從錯題移除</button></div></div></details>`).join('')+'</div>'+
     (a.length>wn?`<button style="margin-top:12px" data-a="wmore">再顯示 60 個（還有 ${a.length-wn} 個）</button>`:'')+pdfBox('下載錯題 PDF')
-   :wf==-1?`<p class="zh" style="margin:14px 0 0">目前沒有錯題</p><ol class="how"><li>${CX?'做單字題、文法題、篇章結構，或背單字':'到「背單字」做選擇題或拼字'}</li><li>答錯的字會自動出現在這裡</li><li>回來這裡再練一次，答對就完成</li></ol><button class="go" data-a="study">去背單字</button>`:'<p class="sm">錯題答對一次，就會移到這裡。</p>');
+   :wf==-1?`<p class="zh" style="margin:14px 0 0">目前沒有錯題</p><ol class="how"><li>${CX?'做單字題、文法題、篇章結構，或背單字':'到「背單字」做選擇題或拼字'}</li><li>答錯的字會自動出現在這裡</li><li>回來這裡可以一直重測，會了再按「我會了」</li></ol><button class="go" data-a="study">去背單字</button>`:'<p class="sm">在錯題按「我會了」，就會移到這裡。</p>');
   if(CX&&wf==-1)wrongQ(a.length);
 }
 let opened='',backY=0;
@@ -14752,13 +14754,13 @@ $('views').onclick=e=>{const w=e.target.closest('button')?.dataset.w;if(w){setVi
 let sec=read('sec','w'),QS=read('qs',{}); // QS[v|g]={cat,deck,at,res,pick,ord}，QS.p={id,fill,on,ord,done}
 const qz=()=>CX&&V=='study'&&sec!='w'&&!Q,QN={v:'單字題',g:'文法題',p:'篇章結構'},saveQ=()=>put('qs',QS);
 const qget=id=>CQ?.[id[1]].find(x=>x.id==id),badQ=k=>CQ?(k?CQ[k]:[...CQ.v,...CQ.g,...CQ.p]).filter(x=>P[x.id]?.s==-1):[];
-const qmark=(id,ok)=>{P[id]={s:ok?1:-1,t:Date.now(),n:(P[id]?.n||0)+(ok?0:1)};put('p',P);push(id)};
+const qmark=(id,ok)=>{P[id]=marked(id,ok);put('p',P);push(id)};
 const gap=(x,t)=>{const a=x.q.split('___'),f=t.split('…');return a.map((p,i)=>esc(p)+(i<a.length-1?`<span class="gap">${t?esc(f[i]??f[0]):'&nbsp;'}</span>`:'')).join('')};
 const gapT=x=>{const f=x.o[0].split('…');let i=0;return x.q.replace(/___/g,()=>f[i++]??f[0])};
 function qpool(k,c){return CQ[k].filter(x=>c=='all'||(c=='new'?!P[x.id]?.s:c=='bad'?P[x.id]?.s==-1:x.c==c))}
-function qnew(k,c){QS[k]={cat:c,deck:mix(qpool(k,c)).slice(0,10).map(x=>x.id),at:0,res:{},pick:null,ord:null};saveQ()}
-function popen(id){QS.p={id,fill:{},on:1,ord:mix([0,1,2,3,4]),done:false};saveQ()}
-function pnext(){const a=CQ.p,i=a.findIndex(x=>x.id==QS.p?.id);popen(a[(i+1)%a.length].id)}
+function qnew(k,c){QS[k]={cat:c,deck:mix(qpool(k,c)).slice(0,c=='bad'?999:10).map(x=>x.id),at:0,res:{},pick:null,ord:null};saveQ()}
+function popen(id,list){QS.p={id,list,fill:{},on:1,ord:mix([0,1,2,3,4]),done:false};saveQ()}
+function pnext(){const l=QS.p?.list;if(l?.length)return popen(l[(l.indexOf(QS.p.id)+1)%l.length],l);const a=CQ.p,i=a.findIndex(x=>x.id==QS.p?.id);popen(a[(i+1)%a.length].id)}
 function setSec(k){sec=k;put('sec',k);hideAll(false);draw()}
 function drawQ(){
   const k=sec,st=$('stage');
@@ -14769,10 +14771,9 @@ function drawQ(){
   const head=`<div class="qh"><select data-s="qc" aria-label="題目範圍">${op('all',`全部${QN[k]}（${CQ[k].length}）`)}${cs.map(c=>op(c,`${c}（${qpool(k,c).length}）`)).join('')}${op('new',`還沒做過（${qpool(k,'new').length}）`)}${op('bad',`答錯的（${qpool(k,'bad').length}）`)}</select><button class="go" data-a="qnew">換一組</button></div>`;
   if(!n){st.innerHTML=head+`<div class="mid"><p class="zh">${r.cat=='bad'?'目前沒有答錯的題目':'這個範圍都做過了'}</p><p class="sm">從上面換一個範圍。</p></div>`;return}
   if(r.at>=n){const bad=r.deck.filter(i=>r.res[i]!=1);
-    st.innerHTML=head+`<div class="mid"><p class="w">${n-bad.length} / ${n}</p><p class="zh">${bad.length?'答錯的已經收進錯題':'全部答對'}</p></div><div class="row">${bad.length?'<button class="go full" data-a="qagain">再練答錯的</button>':''}<button class="${bad.length?'':'go '}full" data-a="qnew">再來 10 題</button></div>`;return}
+    st.innerHTML=head+`<div class="mid"><p class="w">${n-bad.length} / ${n}</p><p class="zh">${bad.length?'答錯的已經收進錯題':'全部答對'}${r.cat=='bad'?'，錯題都還留著':''}</p></div><div class="row">${bad.length?'<button class="go full" data-a="qagain">再練答錯的</button>':''}<button class="${bad.length?'':'go '}full" data-a="qnew">${r.cat=='bad'?'錯題全部再測一次':'再來 10 題'}</button>${r.cat=='bad'?'<button class="full" data-a="towrong">回錯題</button>':''}</div>`;return}
   if(!x){r.deck.splice(r.at,1);return drawQ()}
   if(!r.ord){r.ord=mix([0,1,2,3]);saveQ()}
-  if(k=='g')return drawG(head);
   const d=r.pick,ok=d===0;
   st.innerHTML=head+`<div class="top"><span>${r.at+1} / ${n}　${esc(x.c||QN[k])}</span></div><div class="mid" style="justify-content:flex-start"><p class="ex en" style="font-size:23px">${gap(x,d!=null?x.o[0]:'')}</p>${d!=null?`<p class="sm">${esc(x.z)}</p>`:''}`+
    r.ord.map((o,i)=>`<button class="opt ${d!=null?(o==0?'right':o==d?'wrong':'')+(o==d?' hit':''):''}" ${d!=null?'disabled':''} data-q="${o}"><i>${'ABCD'[i]}</i><span class="en">${esc(x.o[o].replace('…',' … '))}</span></button>`).join('')+
@@ -14784,31 +14785,16 @@ const qnoteB=x=>qnoted(x)?'<button class="mini" disabled>✓ 已在筆記</butto
 function drawP(){
   const r=QS.p,x=qget(r.id),used=Object.values(r.fill),full=used.length==4,good=[1,2,3,4].filter(i=>r.fill[i]===i-1).length;
   const body=esc(x.b).replace(/\{(\d)\}/g,(_,i)=>{const f=r.fill[i],ok=f===i-1;return `<button data-g="${i}" ${r.done?'disabled':''} aria-label="第 ${i} 格" class="${r.done?(ok?'right':'wrong'):r.on==i?'on':''}">(${i}) ${f!=null?esc(x.l[f][0]):'＿＿＿＿＿'}</button>`});
-  $('stage').innerHTML=`<div class="qh"><select data-s="qp" aria-label="選文章">${CQ.p.map((y,i)=>`<option value="${y.id}" ${y.id==x.id?'selected':''}>${P[y.id]?.s==1?'✓ ':P[y.id]?.s==-1?'✗ ':''}${i+1}. ${esc(y.tz)}</option>`).join('')}</select><button data-a="pnext">下一篇</button></div>
+  $('stage').innerHTML=`<div class="qh"><select data-s="qp" aria-label="選文章">${CQ.p.map((y,i)=>`<option value="${y.id}" ${y.id==x.id?'selected':''}>${P[y.id]?.s==1?'✓ ':P[y.id]?.s==-1?'✗ ':''}${i+1}. ${esc(y.tz)}</option>`).join('')}</select><button data-a="pnext">${r.list?'下一篇錯題':'下一篇'}</button></div>
    <h2 class="en">${esc(x.t)}</h2><p class="sm" style="margin:4px 0">${r.done?`答對 ${good} / 4 格${good<4?'，已加入錯題':''}`:'點文章裡的空格，再點下面的句子填進去。有一句用不到。'}</p><p class="pas en">${body}</p>`+
    (r.done?x.l.slice(0,4).map((l,i)=>`<div class="blk"><p class="${r.fill[i+1]===i?'ok':'no'}">第 ${i+1} 格${r.fill[i+1]===i?'答對':'答錯'}</p>${r.fill[i+1]===i?'':`<p class="en ex2">正確：${esc(l[0])}</p>`}<p class="sm">${esc(l[1])}</p></div>`).join('')+`<p>${qnoteB(x)}</p><div class="row"><button data-a="pagain">再做一次</button><button class="go" data-a="pnext">下一篇</button></div>`:
    `<div class="mid" style="justify-content:flex-start;margin-top:8px">${r.ord.map((o,i)=>`<button class="opt ${used.includes(o)?'used':''}" data-h="${o}"><i>${'ABCDE'[i]}</i><span class="en">${esc(x.l[o][0])}</span></button>`).join('')}</div><div class="row"><button data-a="pagain" ${used.length?'':'disabled'}>清空</button><button class="go" data-a="pcheck" ${full?'':'disabled'}>${full?'對答案':`還有 ${4-used.length} 格`}</button></div>`);
 }
 function qclick(d){
   if(d.q!=null){const r=QS[sec];if(r.pick!=null)return;r.pick=+d.q;const id=r.deck[r.at];r.res[id]=r.pick===0?1:-1;qmark(id,r.pick===0)}
-  else if(d.gb!=null)QS.g.on=+d.gb;
-  else if(d.go!=null){const r=QS.g,n=r.go.length;r.fill[r.on]=+d.go;const i=[...Array(n).keys()].find(i=>r.fill[i]==null);r.on=i??-1}
   else if(d.g){const r=QS.p;if(r.on==d.g&&r.fill[d.g]!=null)delete r.fill[d.g];r.on=+d.g}
   else{const r=QS.p,o=+d.h;for(const i in r.fill)if(r.fill[i]===o)delete r.fill[i];if(!r.on)return;r.fill[r.on]=o;r.on=[1,2,3,4].find(i=>r.fill[i]==null)||r.on}
   saveQ();draw();
-}
-// 文法題：一次 5 句，點空格，選項出現在那句下面
-function drawG(head){
-  const r=QS.g,ids=r.deck.slice(r.at,r.at+5),n=ids.length,L='ABCD';
-  if(r.pg!==r.at||!r.go){r.pg=r.at;r.fill={};r.on=0;r.done=false;r.go=ids.map(()=>mix([0,1,2,3]));saveQ()}
-  const used=Object.keys(r.fill).length,left=n-used,good=ids.filter((_,i)=>r.fill[i]===0).length;
-  $('stage').innerHTML=head+`<div class="top" style="margin-bottom:4px"><span>第 ${r.at+1}～${r.at+n} 句　共 ${r.deck.length} 句</span></div><p class="sm" style="margin:0 0 4px">${r.done?`答對 ${good} / ${n} 句${good<n?'，答錯的已加入錯題':''}`:'點空格，再點選項填進去。填好的也可以點回去改。'}</p>`+
-   ids.map((id,i)=>{const x=qget(id),f=r.fill[i],ok=f===0,pt=x.q.split('___'),t=f!=null?x.o[f].split('…'):[],on=!r.done&&r.on===i;
-     const b=j=>`<button data-gb="${i}" ${r.done?'disabled':''} aria-label="第 ${i+1} 句的空格" class="${r.done?(ok?'right':'wrong'):on?'on':''}">${f!=null?esc(t[j]??t[0]):'＿＿＿＿'}</button>`;
-     return `<div class="blk"><p class="pas en" style="margin:0">${r.at+i+1}. ${pt.map((p,j)=>esc(p)+(j<pt.length-1?b(j):'')).join('')}</p>`+
-      (on?`<div class="prac" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 4px">${r.go[i].map((o,j)=>`<button class="opt" style="padding:6px 8px;gap:8px${f===o?';border-width:3px;border-color:var(--red)':''}" data-go="${o}"><i style="width:28px">${L[j]}</i><span class="en">${esc(x.o[o].replace('…',' … '))}</span></button>`).join('')}</div>`:'')+
-      (r.done?`<p class="sm">${esc(x.z)}</p><p>${ok?'<span class="ok">答對</span>':`<span class="no">正確：</span><b class="en">${esc(x.o[0].replace('…',' … '))}</b>`}</p><p>${esc(x.e)}</p>${ok?'':qnoteB(x)}`:'')+'</div>'}).join('')+
-   `<div class="row">${r.done?`<button class="go full" data-a="gnext">${r.at+n>=r.deck.length?'看結果':'下 5 句'}</button>`:`<button data-a="gclear" ${used?'':'disabled'}>清空</button><button class="go" data-a="gcheck" ${left?'disabled':''}>${left?`還有 ${left} 句`:'對答案'}</button>`}</div>`;
 }
 // 打單字：一次 5 個，看中文和句子，把英文打進空格。提示第一個字母
 const low=x=>{const f=form(x);return /^[A-Z]/.test(x.w)?f:f[0].toLowerCase()+f.slice(1)};
@@ -14824,8 +14810,8 @@ function drawSent(){
 // 錯題頁：題目的錯題放在單字上面
 function wrongQ(hasW){
   const a=badQ().sort((x,y)=>P[y.id].t-P[x.id].t);if(!a.length)return;
-  const h=`<div class="hd"><h2>${a.length} 題要複習</h2></div><div class="prac">${['v','g','p'].map(k=>[k,badQ(k).length]).map(([k,n])=>`<button class="${n?'go':''}" data-a="qprac" data-b="${k}" ${n?'':'disabled'}>${QN[k]} ${n}</button>`).join('')}</div><div style="margin-bottom:22px">`+
-   (c=>c.slice(0,5).join('')+(c.length>5?`<details><summary style="color:var(--red)">再看其他 ${c.length-5} 題</summary>${c.slice(5).join('')}</details>`:''))(a.map(x=>`<details class="it" data-o="${x.id}" ${opened==x.id?'open':''}><summary><span><span class="mk">${QN[x.k]}${x.c?'・'+esc(x.c):''}</span><br>${x.k=='p'?esc(x.tz):`<span class="en" style="font-size:18px;font-weight:500">${esc(x.q.replace(/___/g,'＿＿'))}</span>`}</span><span class="cnt">錯 ${P[x.id].n||1} 次</span></summary><div class="in"><p style="white-space:pre-wrap">${esc(qtext(x).split('\n').slice(1).join('\n'))}</p><div class="acts">${qnoted(x)?'<button disabled>已在筆記</button>':`<button data-a="qnote" data-b="${x.id}">加到今天筆記</button>`}<button class="txt" data-a="drop" data-b="${x.id}">從錯題移除</button></div></div></details>`))+'</div>';
+  const h=`<div class="hd"><h2>${a.length} 題要複習</h2></div><p class="sm" style="margin:10px 0 0">再測一次：選一種題目。答對也會留在這裡，真的會了再按「我會了」</p><div class="prac" style="margin-top:6px">${['v','g','p'].map(k=>[k,badQ(k).length]).map(([k,n])=>`<button class="${n?'go':''}" data-a="qprac" data-b="${k}" ${n?'':'disabled'}>${QN[k]} ${n}</button>`).join('')}</div><div style="margin-bottom:22px">`+
+   (c=>c.slice(0,5).join('')+(c.length>5?`<details><summary style="color:var(--red)">再看其他 ${c.length-5} 題</summary>${c.slice(5).join('')}</details>`:''))(a.map(x=>`<details class="it" data-o="${x.id}" ${opened==x.id?'open':''}><summary><span><span class="mk">${QN[x.k]}${x.c?'・'+esc(x.c):''}</span><br>${x.k=='p'?esc(x.tz):`<span class="en" style="font-size:18px;font-weight:500">${esc(x.q.replace(/___/g,'＿＿'))}</span>`}</span><span class="cnt" style="text-align:right">${times(x.id)}</span></summary><div class="in"><p style="white-space:pre-wrap">${esc(qtext(x).split('\n').slice(1).join('\n'))}</p><div class="acts"><button class="go" data-a="fixed" data-b="${x.id}">我會了</button>${qnoted(x)?'<button disabled>已在筆記</button>':`<button data-a="qnote" data-b="${x.id}">加到今天筆記</button>`}<button class="txt" data-a="drop" data-b="${x.id}">從錯題移除</button></div></div></details>`))+'</div>';
   if(hasW)$('stage').insertAdjacentHTML('afterbegin',h);else $('stage').innerHTML=h+'<p class="sm">單字目前沒有錯題。</p>'+pdfBox('下載錯題 PDF');
 }
 
@@ -14967,15 +14953,13 @@ function check(v){
   S.spell={v:v.trim(),ok};grade(ok);draw();
 }
 const act={
-  gclear(){QS.g.fill={};QS.g.on=0;saveQ();draw()},gnext(){const r=QS.g;r.at+=r.go.length;saveQ();draw();$('sect').scrollIntoView({block:'start'})},
-  gcheck(){const r=QS.g;r.done=true;r.go.forEach((_,i)=>{const id=r.deck[r.at+i],ok=r.fill[i]===0;r.res[id]=ok?1:-1;qmark(id,ok)});saveQ();draw();$('sect').scrollIntoView({block:'start'})},
   snext(){S.at+=S.sq.ws.length;fresh();draw();$('tabs').scrollIntoView({block:'start'})},
-  scheck(){const q=S.sq;q.done=true;document.activeElement?.blur?.();q.ws.forEach((w,i)=>{const ok=right(find(w),q.fill[i]);S.res[w]=ok?1:-1;P[w]={s:ok?1:-1,t:Date.now(),n:miss(w)+(ok?0:1)};push(w)});put('p',P);S.last=null;draw();$('tabs').scrollIntoView({block:'start'})},
+  scheck(){const q=S.sq;q.done=true;document.activeElement?.blur?.();q.ws.forEach((w,i)=>{const ok=right(find(w),q.fill[i]);S.res[w]=ok?1:-1;P[w]=marked(w,ok);push(w)});put('p',P);S.last=null;draw();$('tabs').scrollIntoView({block:'start'})},
   qnew(){qnew(sec,QS[sec].cat);draw()},qnext(){const r=QS[sec];r.at++;r.pick=r.ord=null;saveQ();draw();$('sect').scrollIntoView({block:'start'})},
   qagain(){const r=QS[sec];QS[sec]={cat:r.cat,deck:mix(r.deck.filter(i=>r.res[i]!=1)),at:0,res:{},pick:null,ord:null};saveQ();draw()},
   qnote(e){const x=qget(e.dataset.b);if(!qnoted(x))saveDay(ymd(),[...dayOf(ymd()),{id:'t'+Date.now().toString(36),txt:qtext(x)}]);draw()},
-  qprac(e){const k=e.dataset.b;if(k=='p')popen(badQ('p')[0].id);else qnew(k,'bad');sec=k;put('sec',k);setView('study');scrollTo(0,0)},
-  pnext(){pnext();draw();$('sect').scrollIntoView({block:'start'})},pagain(){popen(QS.p.id);draw();$('sect').scrollIntoView({block:'start'})},
+  qprac(e){const k=e.dataset.b;if(k=='p'){const l=badQ('p').map(x=>x.id);popen(l[0],l)}else qnew(k,'bad');sec=k;put('sec',k);setView('study');scrollTo(0,0)},
+  pnext(){pnext();draw();$('sect').scrollIntoView({block:'start'})},pagain(){popen(QS.p.id,QS.p.list);draw();$('sect').scrollIntoView({block:'start'})},
   pcheck(){const r=QS.p;r.done=true;qmark(r.id,[1,2,3,4].every(i=>r.fill[i]===i-1));saveQ();draw();$('sect').scrollIntoView({block:'start'})},
   flip(){S.flip=true;draw()},yes(){grade(true);next()},no(){grade(false);next()},next,
   undo(){const l=S.last;if(!l)return;P[l.w]=l.p?{...l.p,t:Date.now()}:{s:0,t:Date.now()};delete S.res[l.w];S.last=null;S.at=Math.max(0,S.at-1);S.flip=false;put('p',P);push(l.w);draw()},
@@ -15019,7 +15003,7 @@ $('stage').addEventListener('click',ev=>{
   const e=ev.target.closest('button,.m');if(e?.disabled)return;if(!e)return;
   if(e.matches('.m'))e.classList.toggle('on');
   else if(e.dataset.k!=null){const q=T.q[T.i];if(e.dataset.k==q.w)T.ok[q.lv]++;T.i++;draw()}
-  else if(e.dataset.q!=null||e.dataset.gb!=null||e.dataset.go!=null||e.dataset.g||e.dataset.h)qclick(e.dataset);
+  else if(e.dataset.q!=null||e.dataset.g||e.dataset.h)qclick(e.dataset);
   else if(e.dataset.l){L=e.dataset.l;draw();$('find').scrollIntoView({block:'start'})}
   else if(e.dataset.say)speak(e.dataset.say,e);
   else if(e.dataset.f){if(S.pick)return;S.pick=e.dataset.f;grade(S.pick==S.fq.a);draw()}
