@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>學測 7000 單產生器</title>
-<meta name="claude:search" content="學測 7000 單產生器，收錄大考中心新版六千詞條，分第 1 到 6 級：選級數或目標、測程度，或選單元、字根、主題和數量，隨機抽出一組單字，用翻卡、選擇題、拼字填空或清單來背。每個字有用法區，可看搭配、什麼時候用，也能寫自己的筆記，有錯題專區和分天筆記（可加單字、文字、照片），可匯出 PDF；另有多益專區，6,725 個單字和 248 個片語，可照常考情境背；會記住不熟的字，可用英文或中文搜尋單字意思，也能貼上自己的單字。畫面像粉紅色的電腦答案卡。GSAT vocabulary flashcards and quiz, similar to Quizlet or Anki.">
+<meta name="claude:search" content="學測 7000 單產生器，收錄大考中心新版六千詞條，分第 1 到 6 級：選級數或目標、測程度，或選單元、字根、主題和數量，隨機抽出一組單字，用翻卡、選擇題、拼字填空或清單來背。每個字有用法區，可看搭配、什麼時候用，也能寫自己的筆記，有錯題專區和分天筆記（可加單字、文字、照片），可匯出 PDF；另有國中會考專區，基本 1200 字加單字題、文法題、篇章結構；另有多益專區，6,725 個單字和 248 個片語，可照常考情境背；會記住不熟的字，可用英文或中文搜尋單字意思，也能貼上自己的單字。畫面像粉紅色的電腦答案卡。GSAT vocabulary flashcards and quiz, similar to Quizlet or Anki.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&display=swap');
 :root{color-scheme:light dark;--bg:light-dark(#fde3e6,#2a1118);--card:light-dark(#fffafa,#3a1a23);--ink:light-dark(#2b1a1f,#fdeef0);--sub:light-dark(#74505a,#d9aab4);--line:light-dark(#e58a9b,#8b4656);--red:light-dark(#c4214a,#ff7f99);--on:light-dark(#fff,#2a1118);--lead:light-dark(#3b3a40,#e9e4e6);--ok:light-dark(#1d6b54,#7fd9b8)}
@@ -32,7 +32,8 @@ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1.5p
 nav button{border:0;border-radius:0;padding:6px 2px}nav [aria-pressed=true]{background:var(--lead);color:var(--bg);font-weight:700}
 </style>
 <header><h1>學測 7000 單產生器</h1><p id="stat"></p></header>
-<nav id="exam" aria-label="選考試"><button data-x="gsat">學測</button><button data-x="toeic">多益</button></nav>
+<nav id="exam" aria-label="選考試"><button data-x="gsat">學測</button><button data-x="toeic">多益</button><button data-x="cap">國中會考</button></nav>
+<nav id="sect" aria-label="會考練習" hidden><button data-q="w">背單字</button><button data-q="v">單字題</button><button data-q="g">文法題</button><button data-q="p">篇章結構</button></nav>
 <style>
 main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}header h1{font-size:24px}header{align-items:baseline}
 #views{position:fixed;z-index:5;left:0;right:0;bottom:0;grid-template-columns:repeat(3,minmax(0,1fr));border:0;border-top:1.5px solid var(--line);border-radius:0;padding:4px max(8px,calc(50vw - 372px)) calc(4px + env(safe-area-inset-bottom))}
@@ -44,7 +45,8 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}header h1{font-siz
 #stage>.row:last-child{position:sticky;bottom:calc(63px + env(safe-area-inset-bottom));background:var(--card);padding:10px 0;margin-bottom:-10px;border-top:1px solid var(--line)}
 #who{border-radius:20px;margin:auto;width:min(calc(100% - 40px),400px);height:fit-content;padding:24px 20px 18px;gap:12px}#who h2{margin:0 0 4px;font-size:24px;line-height:1.3}#who button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:16px 18px;border-width:2px;border-radius:14px}#who button b{font-size:26px;line-height:1.3;color:var(--red)}#who button span{font-size:15px;color:var(--sub);pointer-events:none}#who b{pointer-events:none}#who p{margin:4px 0 0}#who::backdrop{background:var(--bg)}
 #kind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}#kind button{padding:4px 2px;font-size:15px}#kind [aria-pressed=true]{background:var(--lead);border-color:var(--lead);color:var(--bg);font-weight:700}
-#exam{grid-template-columns:1fr 1fr;margin:12px 0 0}#exam button{font-weight:700}#exam [aria-pressed=true]{background:var(--red);color:var(--on)}
+#sect{margin:10px 0 0}#sect button{font-size:15px;padding:6px 1px}.qh{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:14px}.qh select{width:100%;font-size:16px}.pas{font-size:18px;line-height:1.95;margin:6px 0 4px}.pas button{min-height:32px;padding:0 10px;margin:2px 1px;border-radius:8px;font-size:17px;line-height:1.5;text-align:left;border-style:dashed;color:var(--red);display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone}.pas .on{border:2.5px solid var(--red);background:var(--bg)}.pas .right{border:2px solid var(--ok);color:var(--ok);opacity:1}.pas .wrong{border:2px solid var(--red);opacity:1}.opt.used{opacity:.45}.opt{line-height:1.45}
+#exam{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 0}#exam button{font-weight:700}#exam [aria-pressed=true]{background:var(--red);color:var(--on)}
 #tabs.five{grid-template-columns:repeat(5,minmax(0,1fr))}.prac.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 .gap{display:inline-block;min-width:92px;border-bottom:2.5px solid var(--red);text-align:center;color:var(--red);font-weight:700;line-height:1.2}
 .mini{min-height:36px;padding:2px 12px;border-radius:18px;font-size:14px!important;color:var(--red);background:none}.mini:disabled{color:var(--sub);opacity:.8;border-color:transparent;padding-left:0}
@@ -137,10 +139,10 @@ textarea{width:100%;min-height:110px;border:1.5px solid var(--line);border-radiu
 <textarea id="own" placeholder="resilient 有韌性的&#10;take part in 參加"></textarea>
 <button id="add" class="go">加入</button> <span id="addmsg" role="status"></span><div id="mine"></div></details>
 <p class="sm" id="save">進度存在這台裝置的瀏覽器，清除瀏覽資料就會不見</p>
-<details id="srcd"><summary>資料來源與授權</summary><p class="sm">多益單字、中文與例句：<a href="https://github.com/syusuke520/phrase-ledger-toeic-words" target="_blank" rel="noopener">印帳 多益單字資料集（紫芙數位）</a>，選字依據 <a href="https://www.newgeneralservicelist.com" target="_blank" rel="noopener">NGSL、TSL、BSL、NAWL</a>，皆為 CC BY-SA 4.0；這裡加上了主題分類、填空標記，並改成題目，同樣以 CC BY-SA 4.0 釋出。TOEIC 是 ETS 的註冊商標，本網站與 ETS 無關，填空題是自製練習，不是官方考題。多益片語的中文、用法和例句由 Claude 撰寫，有疑問請以字典為準。</p><p class="sm">單字與級數：財團法人大學入學考試中心基金會《高中英文參考詞彙表（111 學年度起適用）》，著作權屬該基金會，僅供非營利學習。「補充字」是 91 年版列出、新版沒有單獨列的字。中文意思不是官方提供：來自 GitHub 上 mahavivo/english-wordlists 的整理檔和 Claude 補寫，有疑問請以字典為準。</p>
+<details id="srcd"><summary>資料來源與授權</summary><p class="sm">國中會考單字：教育部《十二年國民基本教育課程綱要 語文領域－英語文》附錄五表一「基本 1,200 字」，共 1,211 個詞條。中文、搭配、單字題、文法題和篇章結構由 Claude 撰寫，不是官方考題，有疑問請以課本和字典為準；少部分例句沿用下面兩份學測、多益資料。</p><p class="sm">多益單字、中文與例句：<a href="https://github.com/syusuke520/phrase-ledger-toeic-words" target="_blank" rel="noopener">印帳 多益單字資料集（紫芙數位）</a>，選字依據 <a href="https://www.newgeneralservicelist.com" target="_blank" rel="noopener">NGSL、TSL、BSL、NAWL</a>，皆為 CC BY-SA 4.0；這裡加上了主題分類、填空標記，並改成題目，同樣以 CC BY-SA 4.0 釋出。TOEIC 是 ETS 的註冊商標，本網站與 ETS 無關，填空題是自製練習，不是官方考題。多益片語的中文、用法和例句由 Claude 撰寫，有疑問請以字典為準。</p><p class="sm">單字與級數：財團法人大學入學考試中心基金會《高中英文參考詞彙表（111 學年度起適用）》，著作權屬該基金會，僅供非營利學習。「補充字」是 91 年版列出、新版沒有單獨列的字。中文意思不是官方提供：來自 GitHub 上 mahavivo/english-wordlists 的整理檔和 Claude 補寫，有疑問請以字典為準。</p>
 <p class="sm">例句整理自 <a href="https://github.com/kenny17go/highschool-english-7000" target="_blank" rel="noopener">highschool-english-7000</a>（MIT，AI 撰寫）和 <a href="https://github.com/syusuke520/phrase-ledger-toeic-words" target="_blank" rel="noopener">片語帳</a>（CC BY-SA 4.0，已挑選並標出單字，這部分同樣以 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 釋出）。用法由 Claude 撰寫，部分片語和近義字說明取自 <a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener">ECDICT</a>（MIT）並轉成繁體。多生成的搭配查自 <a href="https://www.datamuse.com/api/" target="_blank" rel="noopener">Datamuse</a>，例句來自 <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>（CC BY 2.0），沒有繁體翻譯的由 MyMemory 機器翻譯。</p></details>
 <p class="sm" id="hits" hidden></p>
-<dialog id="who" aria-label="選考試"><h2 tabindex="-1" autofocus style="outline:0">你要準備哪個考試？</h2><button data-x="gsat"><b>學測</b><span>7,012 字，分 6 級</span></button><button data-x="toeic"><b>多益</b><span>6,725 單字＋248 片語</span></button><p class="sm">之後在最上面隨時可以切換。錯題和筆記都會留著。</p></dialog>
+<dialog id="who" aria-label="選考試"><h2 tabindex="-1" autofocus style="outline:0">你要準備哪個考試？</h2><button data-x="gsat"><b>學測</b><span>7,012 字，分 6 級</span></button><button data-x="toeic"><b>多益</b><span>6,725 單字＋248 片語</span></button><button data-x="cap"><b>國中會考</b><span>1,200 單字＋單字題、文法題、篇章結構</span></button><p class="sm">之後在最上面隨時可以切換。錯題和筆記都會留著，會考的另外放一份。</p></dialog>
 <dialog id="pick" aria-label="加單字"><div class="hd"><h2>加單字到筆記</h2><button id="px">關閉</button></div>
 <nav id="ptab"><button data-p="day">這天錯的</button><button data-p="bad">全部錯題</button><button data-p="deck">這組單字</button><button data-p="find">自己找</button></nav>
 <input id="pq" type="search" placeholder="輸入英文或中文" aria-label="找單字" autocomplete="off" autocapitalize="none" spellcheck="false" hidden><div id="plist"></div>
@@ -14335,19 +14337,27 @@ for(const l of $('data').textContent.trim().split('\n')){
   const [w,pos,zh,hint,ex,exz]=l.split('|');W.push({w,pos,zh,hint,ex,exz,g:G.length-1});
 }
 {const m=new Map(W.map(x=>[x.w,x]));for(const l of $('usage').textContent.trim().split('\n')){const [w,use,when]=l.split('|');Object.assign(m.get(w),{use,when})}}
-const read=(k,d)=>{try{return JSON.parse(localStorage.getItem('gsat7000-'+k))??d}catch{return d}};
-const put=(k,v)=>{try{localStorage.setItem('gsat7000-'+k,JSON.stringify(v))}catch{}};
+// CX：現在是不是國中會考。會考的進度(p)、自己的單字(o)、筆記(n)、草稿另外存，不和學測、多益混在一起
+let CX=false;const own4=k=>CX&&/^([pon]|draft)$/.test(k)?'c-'+k:k;
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem('gsat7000-'+own4(k)))??d}catch{return d}};
+const put=(k,v)=>{try{localStorage.setItem('gsat7000-'+own4(k),JSON.stringify(v))}catch{}};
 // P: 單字 -> {s:1 記住 / -1 不熟, t:時間}   O: 自己的單字 -> {zh,t,del}
-let P=read('p',{}),O=read('o',{});
+let P={},O={},N={};
 // X：現在是學測還是多益。進度、錯題次數、筆記共用；這組單字和範圍設定各存一份
-let X=/[?&]exam=toeic/.test(location.search)?'toeic':read('x','gsat');
-const K=k=>X=='toeic'?k+'-t':k,TO=()=>X=='toeic';
+let X=(/[?&]exam=(toeic|cap|gsat)\b/.exec(location.search)||[])[1]||read('x','gsat');
+const K=k=>X=='toeic'?k+'-t':X=='cap'?k+'-c':k,TO=()=>X=='toeic';
+const grab=()=>({P:read('p',{}),O:read('o',{}),N:read('n',{})});
+CX=true;let alt=grab();CX=false;({P,O,N}=grab()); // alt：沒在用的那一份
+const swap=()=>{const a={P,O,N};({P,O,N}=alt);alt=a;CX=!CX};
+const inBook=(c,f)=>{if(c==CX)return f();swap();try{return f()}finally{swap()}};
+if(X=='cap')swap();
+let CW=null,CG=[],CU=0,CQ=null;
 const loadS=()=>Object.assign({mode:'card',deck:[],at:0,res:{},opts:null,pick:null,spell:null,flip:false,hide:false},read(K('s'),{}));
 let S=loadS();
-const LV=()=>TO()?[]:[1,2,3,4,5,6],lname=i=>`第 ${i} 級`; // 多益不分級，只有內部排順序用到級距
+const LV=()=>TO()||CX?[]:[1,2,3,4,5,6],lname=i=>`第 ${i} 級`; // 多益不分級，只有內部排順序用到級距
 let TW=null,TG=[],tun=0;
 let tts=null,dl=null;
-let N=read('n',{}),ask=null,asking='';
+let ask=null,asking='';
 let all_=null,map_=null,ev_=null;
 const own=()=>Object.entries(O).filter(([,v])=>!v.del).map(([w,v])=>({w,pos:v.pos||'',zh:v.zh,hint:'',ex:'',exz:'',g:-1}));
 // 清單有五千多字，算一次就留著；W、TW、O、N 改了要呼叫 reset
@@ -14356,10 +14366,10 @@ const withN=x=>{const n=N[x.w];if(!n)return x;const has=x.use||x.e;
   return {...x,mine:n.mine||'',more:[...(has&&n.use?[{use:n.use,when:n.when,ex:n.ex,exz:n.exz}]:[]),...(n.more||[])],...(!has&&n.use?{hint:[x.hint,n.hint].filter(Boolean).join('；'),use:n.use,when:n.when,ex:n.ex,exz:n.exz}:{})}};
 // all：現在這個考試的單字；every：兩個考試合起來，找單字和筆記用
 const all=()=>{
-  if(!all_){const o=own(),h=new Set(o.map(x=>x.w));all_=[...(TO()&&TW||W).filter(x=>!h.has(x.w)),...o].map(withN)}
+  if(!all_){const o=own(),h=new Set(o.map(x=>x.w));all_=[...(CX?CW||[]:TO()&&TW||W).filter(x=>!h.has(x.w)),...o].map(withN)}
   return all_};
 const every=()=>{
-  if(!ev_){const a=all(),h=new Set(a.map(x=>x.w));ev_=[...a,...(TO()?W:TW||[]).filter(x=>!h.has(x.w)).map(withN)];map_=new Map(ev_.map(x=>[x.w,x]))}
+  if(!ev_){const a=all(),h=new Set(a.map(x=>x.w));ev_=[...a,...(CX?[]:TO()?W:TW||[]).filter(x=>!h.has(x.w)).map(withN)];map_=new Map(ev_.map(x=>[x.w,x]))}
   return ev_};
 const find=w=>(every(),map_.get(w));
 const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -14371,13 +14381,14 @@ let units=0,ulv=[],lvs=[3,4];
 function scopes(){
   const v=$('scope').value||read(K('set'),{}).scope||'all',opt=(a,b)=>`<option value="${a}">${esc(b)}</option>`;
   if(TO())$('scope').innerHTML=opt('all','單字＋片語')+opt('wd','只背單字')+opt('ph','只背片語')+opt('own',`我的單字（${own().length}）`)+'<optgroup label="多益常考情境">'+TG.map(([n,a],i)=>opt('t'+i,`${n}（${a.length}）`)).join('')+'</optgroup><optgroup label="照順序背（每單元 100 字，由易到難）">'+Array.from({length:tun},(_,i)=>opt('u'+i,`第 ${i+1} 單元`)).join('')+'</optgroup>';
+  else if(CX)$('scope').innerHTML=opt('all','全部 1200 字')+opt('own',`我的單字（${own().length}）`)+'<optgroup label="主題">'+CG.map(([n,a],i)=>opt('t'+i,`${n}（${a.length}）`)).join('')+'</optgroup><optgroup label="照字母順序背（每單元 100 字）">'+Array.from({length:CU},(_,i)=>{const u=CW.filter(x=>x.u==i);return opt('u'+i,`第 ${i+1} 單元（${u[0].w} ～ ${u.at(-1).w}）`)}).join('')+'</optgroup>';
   else $('scope').innerHTML=opt('all','依級數')+opt('own',`我的單字（${own().length}）`)+opt('old','補充字（新版沒列）')+
    '<optgroup label="字根">'+G.map((g,i)=>/^[a-z]/.test(g)?opt(i,g):'').join('')+'</optgroup><optgroup label="主題">'+G.map((g,i)=>/^[a-z]/.test(g)?'':opt(i,g)).join('')+'</optgroup><optgroup label="照順序背（每單元 100 字，由易到難）">'+Array.from({length:units},(_,i)=>opt('u'+i,`第 ${i+1} 單元（${ulv[i]} 級）`)).join('')+'</optgroup>';
   $('scope').value=v;if(!$('scope').value)$('scope').value='all';
 }
 function pool(){
   const c=$('scope').value,s=$('src').value;
-  return (c=='all'?(s=='bad'?all():all().filter(x=>TO()||lvs.includes(x.lv))):c=='old'?all().filter(x=>x.lv===0):c=='own'?own().map(x=>find(x.w)):c=='ph'?all().filter(x=>x.ph):c=='wd'?all().filter(x=>x.e&&!x.ph):c[0]=='t'?(TG[c.slice(1)]?.[1]||[]).map(find).filter(Boolean):c[0]=='u'?all().filter(x=>x.u==c.slice(1)):all().filter(x=>x.g==c)).filter(x=>s=='all'||(s=='new'?!P[x.w]?.s:P[x.w]?.s==-1));
+  return (c=='all'?(s=='bad'?all():all().filter(x=>TO()||CX||lvs.includes(x.lv))):c=='old'?all().filter(x=>x.lv===0):c=='own'?own().map(x=>find(x.w)):c=='ph'?all().filter(x=>x.ph):c=='wd'?all().filter(x=>x.e&&!x.ph):c[0]=='t'?((CX?CG:TG)[c.slice(1)]?.[1]||[]).map(find).filter(Boolean):c[0]=='u'?all().filter(x=>x.u==c.slice(1)):all().filter(x=>x.g==c)).filter(x=>s=='all'||(s=='new'?!P[x.w]?.s:P[x.w]?.s==-1));
 }
 function start(words){S={...S,deck:words,at:0,res:{},last:null};fresh();draw()}
 function gen(){start(mix(pool()).slice(0,+$('num').value).map(x=>x.w))}
@@ -14431,7 +14442,7 @@ function grade(ok){
 function next(){S.at++;fresh();draw()}
 
 // ---- 畫面 ----
-const tag=x=>x.e?(TO()?'':x.ph?'多益片語':'多益'):x.lv?`${TO()?'學測 ':''}第 ${x.lv} 級`:x.lv===0?'補充字':'';
+const tag=x=>CX?'':x.e?(TO()?'':x.ph?'多益片語':'多益'):x.lv?`${TO()?'學測 ':''}第 ${x.lv} 級`:x.lv===0?'補充字':'';
 const say=w=>`<button class="say" data-say="${esc(w)}" aria-label="唸 ${esc(w)}">發音</button>`;
 // 用法分成一塊一塊，每塊都能自己決定要不要放進筆記
 const plain=t=>String(t||'').replace(/[\[\]]/g,'');
@@ -14473,9 +14484,9 @@ $('goal').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.datas
 // ---- 程度測驗：每級 4 題，不影響背單字進度 ----
 let T=null;
 let cfgOpen=read('cfg',!read('set',null));
-const hideAll=h=>{for(const i of ['bar','tabs','dots'])$(i).hidden=h;$('cfg').hidden=h||!cfgOpen};
+const hideAll=h=>{h=h||qz();for(const i of ['bar','tabs','dots'])$(i).hidden=h;$('cfg').hidden=h||!cfgOpen};
 const drawBar=()=>{const t=i=>$(i).selectedOptions[0]?.textContent||'',c=$('scope').value;
-  $('cfgb').firstChild.textContent=[$('src').value=='bad'&&c=='all'?'':c=='all'?(TO()?'多益單字＋片語':`第 ${lvs.join('、')} 級`):t('scope'),$('src').value=='all'?'':t('src'),$('num').value+' 字'].filter(Boolean).join('・');
+  $('cfgb').firstChild.textContent=[$('src').value=='bad'&&c=='all'?'':c=='all'?(CX?'國中 1200 單字':TO()?'多益單字＋片語':`第 ${lvs.join('、')} 級`):t('scope'),$('src').value=='all'?'':t('src'),$('num').value+' 字'].filter(Boolean).join('・');
   $('cfgb').lastChild.textContent=cfgOpen?'收起':'改範圍';$('cfgb').setAttribute('aria-expanded',cfgOpen)};
 $('cfgb').onclick=()=>{cfgOpen=!cfgOpen;put('cfg',cfgOpen);$('cfg').hidden=!cfgOpen;drawBar()};
 function startTest(){
@@ -14527,7 +14538,7 @@ function drawFind(){
 async function query(){
   if(asking||!ask)return;const q=Q;asking=q;qmsg='';draw();
   try{
-    const r=await ask.json(`${TO()?'你是台灣的多益老師，例句用職場或生活情境。':'你是台灣高中英文老師。'}學生查這個英文單字或片語：「${q}」。只回傳 JSON：{"w":"...","pos":"...","zh":"...","hint":"...","use":"...","when":"...","ex":"...","exz":"..."}。w：原形、拼字正確的單字或片語；如果不是真的英文字，所有欄位給空字串。pos：詞性縮寫，如 n. 或 v./n.，片語寫 phr.。zh：1 到 3 個最常見的意思，繁體中文，用全形分號「；」隔開。hint：40 字內，有可靠的字首字根才拆解並用箭頭接到字義，沒有就空字串。use：2 到 3 個常見搭配或句型附簡短中文，用「；」隔開。when：30 字內白話說明什麼情況用。ex：8 到 14 個字的高中程度英文例句，把句中的該單字用 [ ] 括起來。exz：例句的台灣繁體中文翻譯。`);
+    const r=await ask.json(`${TO()?'你是台灣的多益老師，例句用職場或生活情境。':CX?'你是台灣國中英文老師，例句只用國中基本 1200 字的程度。':'你是台灣高中英文老師。'}學生查這個英文單字或片語：「${q}」。只回傳 JSON：{"w":"...","pos":"...","zh":"...","hint":"...","use":"...","when":"...","ex":"...","exz":"..."}。w：原形、拼字正確的單字或片語；如果不是真的英文字，所有欄位給空字串。pos：詞性縮寫，如 n. 或 v./n.，片語寫 phr.。zh：1 到 3 個最常見的意思，繁體中文，用全形分號「；」隔開。hint：40 字內，有可靠的字首字根才拆解並用箭頭接到字義，沒有就空字串。use：2 到 3 個常見搭配或句型附簡短中文，用「；」隔開。when：30 字內白話說明什麼情況用。ex：8 到 14 個字的${CX?'國中':'高中'}程度英文例句，把句中的該單字用 [ ] 括起來。exz：例句的台灣繁體中文翻譯。`);
     if(!r?.w||!r.zh)qmsg='查不到這個字，檢查一下拼字';
     else{
       const t=Date.now(),has=every().find(x=>x.w.toLowerCase()==String(r.w).trim().toLowerCase()),w=has?has.w:String(r.w).trim();
@@ -14550,7 +14561,7 @@ async function more(){
   if(!ask)return done(await moreNet(x));
   try{
     const had=[x.use,...(x.more||[]).map(m=>m.use)].filter(Boolean).join('；');
-    const r=await ask.json(`${TO()?'你是台灣的多益老師，例句用職場或生活情境。':'你是台灣高中英文老師。'}單字：${x.w}（${x.pos}，${x.zh}）。學生已經有這些用法：${had}。請再給不重複的新用法，只回傳 JSON：{"use":"...","when":"...","ex":"...","exz":"..."}。use：2 到 3 個其他常見搭配、片語、句型、其他詞性或字義，附簡短中文，用全形分號「；」隔開；只寫真正常用、確定正確的，沒有新的就給空字串。when：40 字內白話說明這些用在什麼情況。ex：一句 8 到 14 個字的高中程度英文例句，示範其中一個新用法，把句中的該單字用 [ ] 括起來。exz：例句的台灣繁體中文翻譯。`);
+    const r=await ask.json(`${TO()?'你是台灣的多益老師，例句用職場或生活情境。':CX?'你是台灣國中英文老師，例句只用國中基本 1200 字的程度。':'你是台灣高中英文老師。'}單字：${x.w}（${x.pos}，${x.zh}）。學生已經有這些用法：${had}。請再給不重複的新用法，只回傳 JSON：{"use":"...","when":"...","ex":"...","exz":"..."}。use：2 到 3 個其他常見搭配、片語、句型、其他詞性或字義，附簡短中文，用全形分號「；」隔開；只寫真正常用、確定正確的，沒有新的就給空字串。when：40 字內白話說明這些用在什麼情況。ex：一句 8 到 14 個字的${CX?'國中':'高中'}程度英文例句，示範其中一個新用法，把句中的該單字用 [ ] 括起來。exz：例句的台灣繁體中文翻譯。`);
     if(r?.use===''){err='這個字常用的用法都列出來了'}
     else{
       if(!r?.use||!r.when||!r.ex||!r.exz)throw 0;
@@ -14631,7 +14642,7 @@ async function moreNet(x){
 async function explain(){
   const x=cur();if(!x||asking)return;asking=x.w;draw();let err='';
   try{
-    const r=await ask.json(`${TO()?'你是台灣的多益老師，例句用職場或生活情境。':'你是台灣高中英文老師。'}單字：${x.w}（${x.pos}，${x.zh}）。只回傳 JSON：{"hint":"...","use":"...","when":"...","ex":"...","exz":"..."}。hint：繁體中文 40 字內；有可靠的字首字根就拆解並用箭頭接到字義，沒有就不要硬拆，給空字串。use：2 到 3 個最常見的搭配或句型，附簡短中文，用全形分號「；」隔開。when：30 字內白話說明什麼情況用、和哪個相近字不同。ex：一句 8 到 14 個字的高中程度英文例句，用這個意思，把句中的該單字用 [ ] 括起來。exz：例句的台灣繁體中文翻譯。`);
+    const r=await ask.json(`${TO()?'你是台灣的多益老師，例句用職場或生活情境。':CX?'你是台灣國中英文老師，例句只用國中基本 1200 字的程度。':'你是台灣高中英文老師。'}單字：${x.w}（${x.pos}，${x.zh}）。只回傳 JSON：{"hint":"...","use":"...","when":"...","ex":"...","exz":"..."}。hint：繁體中文 40 字內；有可靠的字首字根就拆解並用箭頭接到字義，沒有就不要硬拆，給空字串。use：2 到 3 個最常見的搭配或句型，附簡短中文，用全形分號「；」隔開。when：30 字內白話說明什麼情況用、和哪個相近字不同。ex：一句 8 到 14 個字的${CX?'國中':'高中'}程度英文例句，用這個意思，把句中的該單字用 [ ] 括起來。exz：例句的台灣繁體中文翻譯。`);
     if(!r?.use||!r.when||!r.ex||!r.exz)throw 0;
     N[x.w]={...N[x.w],hint:String(r.hint||''),use:String(r.use),when:String(r.when),ex:String(r.ex),exz:String(r.exz),t:Date.now()};put('n',N);reset();push('','notes');
   }catch(e){if(e?.code=='not_granted')ask=null;err=e?.code=='rate_limited'?'用量到上限了，晚點再試':'這次沒有成功，可以再按一次'}
@@ -14672,12 +14683,13 @@ const head=x=>`<div class="h"><span class="en">${esc(x.w)}</span><span class="po
 function drawWrong(){
   const a=wrongs(wf),bad=wrongs(-1).length,ok=wrongs(1).length;
   const pick=ok||wf==1?`<div class="seg"><button data-a="wf" data-b="-1" aria-pressed="${wf==-1}">要複習 ${bad}</button><button data-a="wf" data-b="1" aria-pressed="${wf==1}">已經會了 ${ok}</button></div>`:'';
-  $('stage').innerHTML=`<div class="hd"><h2>${wf==-1?(a.length?`${a.length} 個${TO()?'多益單字、片語':'學測單字'}要複習`:TO()?'多益錯題':'學測錯題'):'已經會了'}</h2></div>${pick}`+
+  $('stage').innerHTML=`<div class="hd"><h2>${wf==-1?(a.length?`${a.length} 個${CX?'會考單字':TO()?'多益單字、片語':'學測單字'}要複習`:CX?'會考單字錯題':TO()?'多益錯題':'學測錯題'):'已經會了'}</h2></div>${pick}`+
    (a.length?(wf==-1?`<p class="sm" style="margin:10px 0 0">選一種方式開始，答對就會移到「已經會了」</p><div class="prac four" style="margin-top:6px"><button class="go" data-a="prac" data-b="card">翻卡</button><button class="go" data-a="prac" data-b="pick">選擇題</button><button class="go" data-a="prac" data-b="spell">拼字</button><button class="go" data-a="prac" data-b="fill">填空</button></div>`:'')+
     `<div class="hd" style="margin-top:20px"><b>單字</b>${sel('ws',ws,[['t','最近的在前'],['n','錯最多的在前'],['az','照字母']])}</div><div>`+
     a.slice(0,wn).map(x=>`<details class="it" data-o="${esc(x.w)}" ${opened==x.w?'open':''}><summary><span><span class="en">${esc(x.w)}</span>${esc(x.zh)}</span><span class="cnt">${miss(x.w)?`錯 ${miss(x.w)} 次`:''}</span></summary><div class="in">${x.ex?`<p class="en ex2">${mark(x)}</p><p class="sm">${esc(x.exz)}</p>`:''}${x.ph&&x.use?ul(x.use):''}${x.ph&&x.when?`<p class="sm">用法：${esc(x.when)}</p>`:''}${x.mine?`<p class="sm" style="white-space:pre-wrap">筆記：${esc(x.mine)}</p>`:''}<div class="acts">${wf==-1?`<button class="go" data-a="fixed" data-b="${esc(x.w)}">我會了</button>`:''}<button data-a="open" data-b="${esc(x.w)}">看完整用法</button>${inDay(x.w)?'<button disabled>已在筆記</button>':`<button data-a="today" data-b="${esc(x.w)}">加到今天筆記</button>`}<button class="txt" data-a="drop" data-b="${esc(x.w)}">從錯題移除</button></div></div></details>`).join('')+'</div>'+
     (a.length>wn?`<button style="margin-top:12px" data-a="wmore">再顯示 60 個（還有 ${a.length-wn} 個）</button>`:'')+pdfBox('下載錯題 PDF')
-   :wf==-1?`<p class="zh" style="margin:14px 0 0">目前沒有錯題</p><ol class="how"><li>到「背單字」做選擇題或拼字</li><li>答錯的字會自動出現在這裡</li><li>回來這裡再練一次，答對就完成</li></ol><button class="go" data-a="study">去背單字</button>`:'<p class="sm">錯題答對一次，就會移到這裡。</p>');
+   :wf==-1?`<p class="zh" style="margin:14px 0 0">目前沒有錯題</p><ol class="how"><li>${CX?'做單字題、文法題、篇章結構，或背單字':'到「背單字」做選擇題或拼字'}</li><li>答錯的字會自動出現在這裡</li><li>回來這裡再練一次，答對就完成</li></ol><button class="go" data-a="study">去背單字</button>`:'<p class="sm">錯題答對一次，就會移到這裡。</p>');
+  if(CX&&wf==-1)wrongQ(a.length);
 }
 let opened='',backY=0;
 $('stage').addEventListener('toggle',e=>{const w=e.target.dataset?.o;if(w&&e.target.isConnected){if(e.target.open)opened=w;else if(opened==w)opened=''}},true);
@@ -14735,6 +14747,60 @@ $('pall').onchange=e=>{for(const i of $('plist').querySelectorAll('input')){i.ch
 $('padd').onclick=()=>{addWords(nd,[...ps]);$('pick').close();draw()};
 function setView(v){V=v;arm='';nmsg='';opened='';if(v=='wrong')wf=-1;if(v=='notes')nd=nday=ymd();if(Q){$('q').value='';Q='';L=null;$('qx').hidden=true}if(T){T=null;$('find').hidden=false}hideAll(V!='study');draw()}
 $('views').onclick=e=>{const w=e.target.closest('button')?.dataset.w;if(w){setView(w);scrollTo(0,0)}};
+
+// ---- 國中會考：單字題 v、文法題 g、篇章結構 p。對錯記在 P['_v1'] 這種名字底下 ----
+let sec=read('sec','w'),QS=read('qs',{}); // QS[v|g]={cat,deck,at,res,pick,ord}，QS.p={id,fill,on,ord,done}
+const qz=()=>CX&&V=='study'&&sec!='w'&&!Q,QN={v:'單字題',g:'文法題',p:'篇章結構'},saveQ=()=>put('qs',QS);
+const qget=id=>CQ?.[id[1]].find(x=>x.id==id),badQ=k=>CQ?(k?CQ[k]:[...CQ.v,...CQ.g,...CQ.p]).filter(x=>P[x.id]?.s==-1):[];
+const qmark=(id,ok)=>{P[id]={s:ok?1:-1,t:Date.now(),n:(P[id]?.n||0)+(ok?0:1)};put('p',P);push(id)};
+const gap=(x,t)=>{const a=x.q.split('___'),f=t.split('…');return a.map((p,i)=>esc(p)+(i<a.length-1?`<span class="gap">${t?esc(f[i]??f[0]):'&nbsp;'}</span>`:'')).join('')};
+const gapT=x=>{const f=x.o[0].split('…');let i=0;return x.q.replace(/___/g,()=>f[i++]??f[0])};
+function qpool(k,c){return CQ[k].filter(x=>c=='all'||(c=='new'?!P[x.id]?.s:c=='bad'?P[x.id]?.s==-1:x.c==c))}
+function qnew(k,c){QS[k]={cat:c,deck:mix(qpool(k,c)).slice(0,10).map(x=>x.id),at:0,res:{},pick:null,ord:null};saveQ()}
+function popen(id){QS.p={id,fill:{},on:1,ord:mix([0,1,2,3,4]),done:false};saveQ()}
+function pnext(){const a=CQ.p,i=a.findIndex(x=>x.id==QS.p?.id);popen(a[(i+1)%a.length].id)}
+function setSec(k){sec=k;put('sec',k);hideAll(false);draw()}
+function drawQ(){
+  const k=sec,st=$('stage');
+  hideAll(true);
+  if(k=='p'){if(!qget(QS.p?.id||'_p0'))popen(CQ.p[0].id);return drawP()}
+  if(!QS[k]?.deck)qnew(k,'all');
+  const r=QS[k],n=r.deck.length,x=qget(r.deck[r.at]||'_'+k+'0'),cs=[...new Set(CQ[k].map(y=>y.c).filter(Boolean))],op=(v,t)=>`<option value="${esc(v)}" ${r.cat==v?'selected':''}>${esc(t)}</option>`;
+  const head=`<div class="qh"><select data-s="qc" aria-label="題目範圍">${op('all',`全部${QN[k]}（${CQ[k].length}）`)}${cs.map(c=>op(c,`${c}（${qpool(k,c).length}）`)).join('')}${op('new',`還沒做過（${qpool(k,'new').length}）`)}${op('bad',`答錯的（${qpool(k,'bad').length}）`)}</select><button class="go" data-a="qnew">換一組</button></div>`;
+  if(!n){st.innerHTML=head+`<div class="mid"><p class="zh">${r.cat=='bad'?'目前沒有答錯的題目':'這個範圍都做過了'}</p><p class="sm">從上面換一個範圍。</p></div>`;return}
+  if(r.at>=n){const bad=r.deck.filter(i=>r.res[i]!=1);
+    st.innerHTML=head+`<div class="mid"><p class="w">${n-bad.length} / ${n}</p><p class="zh">${bad.length?'答錯的已經收進錯題':'全部答對'}</p></div><div class="row">${bad.length?'<button class="go full" data-a="qagain">再練答錯的</button>':''}<button class="${bad.length?'':'go '}full" data-a="qnew">再來 10 題</button></div>`;return}
+  if(!x){r.deck.splice(r.at,1);return drawQ()}
+  if(!r.ord){r.ord=mix([0,1,2,3]);saveQ()}
+  const d=r.pick,ok=d===0;
+  st.innerHTML=head+`<div class="top"><span>${r.at+1} / ${n}　${esc(x.c||QN[k])}</span></div><div class="mid" style="justify-content:flex-start"><p class="ex en" style="font-size:23px">${gap(x,d!=null?x.o[0]:'')}</p>${d!=null?`<p class="sm">${esc(x.z)}</p>`:''}`+
+   r.ord.map((o,i)=>`<button class="opt ${d!=null?(o==0?'right':o==d?'wrong':'')+(o==d?' hit':''):''}" ${d!=null?'disabled':''} data-q="${o}"><i>${'ABCD'[i]}</i><span class="en">${esc(x.o[o].replace('…',' … '))}</span></button>`).join('')+
+   (d!=null?`<p class="${ok?'ok':'no'}">${ok?'答對了':'答錯了，已加入錯題'}</p><div class="use"><h2>為什麼</h2><p style="margin:0 0 8px">${esc(x.e)}</p>${qnoteB(x)}</div>`:'')+`</div>${d!=null?`<div class="row"><button class="go full" data-a="qnext">${r.at+1<n?'下一題':'看結果'}</button></div>`:''}`;
+}
+const qtext=x=>x.k=='p'?`【篇章結構】${x.t} ${x.tz}\n`+x.l.slice(0,4).map((l,i)=>`(${i+1}) ${l[0]}\n${l[1]}`).join('\n'):`【${QN[x.k]}${x.c?'・'+x.c:''}】${gapT(x)}\n${x.z}\n答案：${x.o[0].replace('…',' … ')}\n${x.e}`;
+const qnoted=x=>{const t=qtext(x);return Object.keys(N).some(k=>k.startsWith('_d:')&&N[k].items?.some(i=>i.txt==t))};
+const qnoteB=x=>qnoted(x)?'<button class="mini" disabled>✓ 已在筆記</button>':`<button class="mini" data-a="qnote" data-b="${x.id}">＋ 放進今天的筆記</button>`;
+function drawP(){
+  const r=QS.p,x=qget(r.id),used=Object.values(r.fill),full=used.length==4,good=[1,2,3,4].filter(i=>r.fill[i]===i-1).length;
+  const body=esc(x.b).replace(/\{(\d)\}/g,(_,i)=>{const f=r.fill[i],ok=f===i-1;return `<button data-g="${i}" ${r.done?'disabled':''} aria-label="第 ${i} 格" class="${r.done?(ok?'right':'wrong'):r.on==i?'on':''}">(${i}) ${f!=null?esc(x.l[f][0]):'＿＿＿＿＿'}</button>`});
+  $('stage').innerHTML=`<div class="qh"><select data-s="qp" aria-label="選文章">${CQ.p.map((y,i)=>`<option value="${y.id}" ${y.id==x.id?'selected':''}>${P[y.id]?.s==1?'✓ ':P[y.id]?.s==-1?'✗ ':''}${i+1}. ${esc(y.tz)}</option>`).join('')}</select><button data-a="pnext">下一篇</button></div>
+   <h2 class="en">${esc(x.t)}</h2><p class="sm" style="margin:4px 0">${r.done?`答對 ${good} / 4 格${good<4?'，已加入錯題':''}`:'點文章裡的空格，再點下面的句子填進去。有一句用不到。'}</p><p class="pas en">${body}</p>`+
+   (r.done?x.l.slice(0,4).map((l,i)=>`<div class="blk"><p class="${r.fill[i+1]===i?'ok':'no'}">第 ${i+1} 格${r.fill[i+1]===i?'答對':'答錯'}</p>${r.fill[i+1]===i?'':`<p class="en ex2">正確：${esc(l[0])}</p>`}<p class="sm">${esc(l[1])}</p></div>`).join('')+`<p>${qnoteB(x)}</p><div class="row"><button data-a="pagain">再做一次</button><button class="go" data-a="pnext">下一篇</button></div>`:
+   `<div class="mid" style="justify-content:flex-start;margin-top:8px">${r.ord.map((o,i)=>`<button class="opt ${used.includes(o)?'used':''}" data-h="${o}"><i>${'ABCDE'[i]}</i><span class="en">${esc(x.l[o][0])}</span></button>`).join('')}</div><div class="row"><button data-a="pagain" ${used.length?'':'disabled'}>清空</button><button class="go" data-a="pcheck" ${full?'':'disabled'}>${full?'對答案':`還有 ${4-used.length} 格`}</button></div>`);
+}
+function qclick(d){
+  if(d.q!=null){const r=QS[sec];if(r.pick!=null)return;r.pick=+d.q;const id=r.deck[r.at];r.res[id]=r.pick===0?1:-1;qmark(id,r.pick===0)}
+  else if(d.g){const r=QS.p;if(r.on==d.g&&r.fill[d.g]!=null)delete r.fill[d.g];r.on=+d.g}
+  else{const r=QS.p,o=+d.h;for(const i in r.fill)if(r.fill[i]===o)delete r.fill[i];if(!r.on)return;r.fill[r.on]=o;r.on=[1,2,3,4].find(i=>r.fill[i]==null)||r.on}
+  saveQ();draw();
+}
+// 錯題頁：題目的錯題放在單字上面
+function wrongQ(hasW){
+  const a=badQ().sort((x,y)=>P[y.id].t-P[x.id].t);if(!a.length)return;
+  const h=`<div class="hd"><h2>${a.length} 題要複習</h2></div><div class="prac">${['v','g','p'].map(k=>[k,badQ(k).length]).map(([k,n])=>`<button class="${n?'go':''}" data-a="qprac" data-b="${k}" ${n?'':'disabled'}>${QN[k]} ${n}</button>`).join('')}</div><div style="margin-bottom:22px">`+
+   (c=>c.slice(0,5).join('')+(c.length>5?`<details><summary style="color:var(--red)">再看其他 ${c.length-5} 題</summary>${c.slice(5).join('')}</details>`:''))(a.map(x=>`<details class="it" data-o="${x.id}" ${opened==x.id?'open':''}><summary><span><span class="mk">${QN[x.k]}${x.c?'・'+esc(x.c):''}</span><br>${x.k=='p'?esc(x.tz):`<span class="en" style="font-size:18px;font-weight:500">${esc(x.q.replace(/___/g,'＿＿'))}</span>`}</span><span class="cnt">錯 ${P[x.id].n||1} 次</span></summary><div class="in"><p style="white-space:pre-wrap">${esc(qtext(x).split('\n').slice(1).join('\n'))}</p><div class="acts">${qnoted(x)?'<button disabled>已在筆記</button>':`<button data-a="qnote" data-b="${x.id}">加到今天筆記</button>`}<button class="txt" data-a="drop" data-b="${x.id}">從錯題移除</button></div></div></details>`))+'</div>';
+  if(hasW)$('stage').insertAdjacentHTML('afterbegin',h);else $('stage').innerHTML=h+'<p class="sm">單字目前沒有錯題。</p>'+pdfBox('下載錯題 PDF');
+}
 
 // ---- 匯出 PDF：先把每頁畫成圖再包成 PDF，中文字才不會變亂碼 ----
 const PW=1240,PH=1754,PM=96,SANS='"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif',SERIF='"STIX Two Text","Times New Roman",serif';
@@ -14805,11 +14871,12 @@ async function dayBlocks(d,o){
   return b;
 }
 async function pdf(e){
-  if(e.disabled)return;const m=$('pmsg'),wrong=V=='wrong',a=wrong?wrongs(wf):[],free=wrong||nd?'':(N[FREE]?.mine||'').trim(),ds=wrong?[]:nd?[nd]:days();
-  if(!a.length&&!free&&!ds.length){m.textContent='還沒有內容可以下載，先寫一點筆記';return}
-  const day=!wrong&&nd?nd:ymd(),title=wrong?(TO()?'多益單字錯題':'學測單字錯題'):nd?'單字筆記':'單字筆記總整理',o={use:$('pu').checked,ex:$('pe').checked,n:wrong};
-  const blocks=[[{t:[[title,'700 48px '+SANS,'#1c1c1c']],lh:66},{t:[[wrong?`${day}　共 ${a.length} 個單字`:nd?'':`${day}　共 ${ds.length} 天`,'22px '+SANS,'#555']],lh:34}]];
+  if(e.disabled)return;const m=$('pmsg'),wrong=V=='wrong',a=wrong?wrongs(wf):[],qs=wrong&&CX&&wf==-1?badQ():[],free=wrong||nd?'':(N[FREE]?.mine||'').trim(),ds=wrong?[]:nd?[nd]:days();
+  if(!a.length&&!qs.length&&!free&&!ds.length){m.textContent='還沒有內容可以下載，先寫一點筆記';return}
+  const day=!wrong&&nd?nd:ymd(),title=wrong?(CX?'國中會考錯題':TO()?'多益單字錯題':'學測單字錯題'):nd?'單字筆記':'單字筆記總整理',o={use:$('pu').checked,ex:$('pe').checked,n:wrong};
+  const blocks=[[{t:[[title,'700 48px '+SANS,'#1c1c1c']],lh:66},{t:[[wrong?`${day}　共 ${a.length} 個單字${qs.length?`、${qs.length} 題`:''}`:nd?'':`${day}　共 ${ds.length} 天`,'22px '+SANS,'#555']],lh:34}]];
   if(free)blocks.push([{t:[['考前重點','700 28px '+SANS,'#b81c42']],lh:42,gap:24}],...free.split('\n').map(l=>[{t:[[l||' ','25px '+SANS,'#1c1c1c']],lh:38}]));
+  for(const x of qs)blocks.push(qtext(x).split('\n').map((l,i)=>({t:[[l,(i?'24px ':'700 25px ')+SANS,i?'#1c1c1c':'#b81c42']],lh:i?36:40,gap:i?2:24,x:i?20:0})));
   for(const x of a)blocks.push(wordBlock(x,o));
   for(const d of ds)blocks.push(...await dayBlocks(d,o));
   e.disabled=true;m.textContent='製作中…';
@@ -14828,12 +14895,13 @@ async function pdf(e){
 
 function draw(){
   put(K('s'),S);
-  const A=all(),k=A.filter(x=>P[x.w]?.s==1).length,b=A.filter(x=>P[x.w]?.s==-1).length;
-  $('stat').textContent=`已記住 ${k} / ${A.length} 字`;for(const e of $('exam').children)e.setAttribute('aria-pressed',e.dataset.x==X);$('exam').hidden=!!T||V=='notes';for(const e of $('kind').children)e.setAttribute('aria-pressed',e.dataset.c==$('scope').value);drawBar();$('find').hidden=!!T||V!='study';$('ownd').hidden=$('srcd').hidden=V!='study';$('cfg').hidden=!!(Q||T||V!='study')||!cfgOpen;
+  const A=all(),k=A.filter(x=>P[x.w]?.s==1).length,b=A.filter(x=>P[x.w]?.s==-1).length+(CX?badQ().length:0);
+  $('stat').textContent=`已記住 ${k} / ${A.length} 字`;for(const e of $('exam').children)e.setAttribute('aria-pressed',e.dataset.x==X);$('exam').hidden=!!T||V=='notes';$('sect').hidden=!CX||V!='study'||!!Q;for(const e of $('sect').children)e.setAttribute('aria-pressed',e.dataset.q==sec);for(const e of $('kind').children)e.setAttribute('aria-pressed',e.dataset.c==$('scope').value);drawBar();$('find').hidden=!!T||V!='study'||qz();$('srcd').hidden=V!='study';$('ownd').hidden=V!='study'||qz();$('cfg').hidden=!!(Q||T||V!='study'||qz())||!cfgOpen;
   for(const e of $('tabs').children)e.setAttribute('aria-pressed',e.dataset.m==S.mode);
   $('dots').innerHTML=S.mode=='list'?'':S.deck.map((w,i)=>`<i class="${S.res[w]==1?'y':S.res[w]==-1?'n':''}${i==S.at?' at':''}"></i>`).join('');
   for(const e of $('views').children)e.setAttribute('aria-pressed',e.dataset.w==V);$('views').querySelector('em').textContent=b?(b>99?'99+':b):'';
   drawLv();if(Q)return drawFind();if(T)return drawTest();if(V=='wrong')return drawWrong();if(V=='notes')return drawNotes();
+  if(qz())return drawQ();
   const n=S.deck.length,x=find(S.deck[S.at]),st=$('stage');
   const top=r=>`<div class="top"><span>${S.at+1} / ${n}　${x?tag(x):''}</span>${r}</div>`;
   if(!n){
@@ -14871,6 +14939,12 @@ function check(v){
   S.spell={v:v.trim(),ok};grade(ok);draw();
 }
 const act={
+  qnew(){qnew(sec,QS[sec].cat);draw()},qnext(){const r=QS[sec];r.at++;r.pick=r.ord=null;saveQ();draw();$('sect').scrollIntoView({block:'start'})},
+  qagain(){const r=QS[sec];QS[sec]={cat:r.cat,deck:mix(r.deck.filter(i=>r.res[i]!=1)),at:0,res:{},pick:null,ord:null};saveQ();draw()},
+  qnote(e){const x=qget(e.dataset.b);if(!qnoted(x))saveDay(ymd(),[...dayOf(ymd()),{id:'t'+Date.now().toString(36),txt:qtext(x)}]);draw()},
+  qprac(e){const k=e.dataset.b;if(k=='p')popen(badQ('p')[0].id);else qnew(k,'bad');sec=k;put('sec',k);setView('study');scrollTo(0,0)},
+  pnext(){pnext();draw();$('sect').scrollIntoView({block:'start'})},pagain(){popen(QS.p.id);draw();$('sect').scrollIntoView({block:'start'})},
+  pcheck(){const r=QS.p;r.done=true;qmark(r.id,[1,2,3,4].every(i=>r.fill[i]===i-1));saveQ();draw();$('sect').scrollIntoView({block:'start'})},
   flip(){S.flip=true;draw()},yes(){grade(true);next()},no(){grade(false);next()},next,
   undo(){const l=S.last;if(!l)return;P[l.w]=l.p?{...l.p,t:Date.now()}:{s:0,t:Date.now()};delete S.res[l.w];S.last=null;S.at=Math.max(0,S.at-1);S.flip=false;put('p',P);push(l.w);draw()},
   bad(){start(S.deck.filter(w=>S.res[w]!=1))},again(){start(mix(S.deck))},gen,
@@ -14895,7 +14969,7 @@ const act={
     saveDay(nd,dayOf(nd).filter(j=>j!=i));if(i.w&&ask2){N[k]={...N[k],mine:'',t:Date.now()};put('n',N);reset()}
     if(i.img)idb('readwrite',o=>o.delete(k)).catch(()=>{});draw()},
   wf(e){wf=+e.dataset.b;wn=60;draw()},wmore(){wn+=60;draw()},nmore(){nn+=60;draw()},
-  prac(e){const a=wrongs(wf).map(x=>x.w);S.mode=e.dataset.b;setView('study');start(mix(a));scrollTo(0,0)},
+  prac(e){const a=wrongs(wf).map(x=>x.w);sec='w';put('sec',sec);S.mode=e.dataset.b;setView('study');start(mix(a));scrollTo(0,0)},
   fixed(e){const w=e.dataset.b;P[w]={s:1,t:Date.now(),n:Math.max(1,miss(w))};put('p',P);push(w);draw()},
   drop(e){const w=e.dataset.b;P[w]={s:0,t:Date.now(),n:0};put('p',P);push(w);draw()},
   clear(e){const w=e.dataset.b;if(arm!=w){arm=w;return draw()}arm='';setNote(w,'');draw()},
@@ -14913,6 +14987,7 @@ $('stage').addEventListener('click',ev=>{
   const e=ev.target.closest('button,.m');if(e?.disabled)return;if(!e)return;
   if(e.matches('.m'))e.classList.toggle('on');
   else if(e.dataset.k!=null){const q=T.q[T.i];if(e.dataset.k==q.w)T.ok[q.lv]++;T.i++;draw()}
+  else if(e.dataset.q!=null||e.dataset.g||e.dataset.h)qclick(e.dataset);
   else if(e.dataset.l){L=e.dataset.l;draw();$('find').scrollIntoView({block:'start'})}
   else if(e.dataset.say)speak(e.dataset.say,e);
   else if(e.dataset.f){if(S.pick)return;S.pick=e.dataset.f;grade(S.pick==S.fq.a);draw()}
@@ -14927,7 +15002,7 @@ $('stage').addEventListener('input',e=>{
   if(!e.target.matches('.nt'))return;const w=e.target.dataset.w;
   setNote(w,e.target.value);
 });
-$('stage').addEventListener('change',e=>{const k=e.target.dataset.s;if(e.target.id=='up'){if(e.target.files.length)upload([...e.target.files]);return}if(e.target.id=='nday'){if(e.target.value){nd=e.target.value;arm='';draw()}return}if(!k)return;if(k=='ws')ws=e.target.value;else if(k=='ns')ns=e.target.value;else nw=e.target.checked;draw()});
+$('stage').addEventListener('change',e=>{const k=e.target.dataset.s;if(e.target.id=='up'){if(e.target.files.length)upload([...e.target.files]);return}if(e.target.id=='nday'){if(e.target.value){nd=e.target.value;arm='';draw()}return}if(!k)return;if(k=='qc'){qnew(sec,e.target.value);return draw()}if(k=='qp'){popen(e.target.value);return draw()}if(k=='ws')ws=e.target.value;else if(k=='ns')ns=e.target.value;else nw=e.target.checked;draw()});
 $('tabs').addEventListener('click',e=>{const m=e.target.dataset.m;if(!m||m==S.mode)return;S.mode=m;if(m!='list'){S.at=0;S.res={};S.last=null}fresh();draw()});
 $('gen').onclick=gen;
 for(const i of ['scope','src','num'])$(i).onchange=()=>{saveSet();gen()};
@@ -14952,10 +15027,13 @@ $('mine').onclick=e=>{const w=e.target.dataset.d;if(!w)return;O[w]={zh:'',del:1,
 let col=null,busy=false,timer=0;const dirty=new Set();
 const key=w=>'p-'+(/^[a-z]/i.test(w)?w[0].toLowerCase():'x');
 const newer=(a,b)=>{const r={...a};for(const k in b)if(!r[k]||b[k].t>r[k].t)r[k]=b[k];return r};
-const part=k=>k=='own'?O:k=='notes'?N:Object.fromEntries(Object.entries(P).filter(([w])=>key(w)==k));
-const take=(k,m)=>{if(k=='own')O=newer(O,m);else if(k=='notes')N=newer(N,m);else P=newer(P,m)};
-const keep=()=>{put('p',P);put('o',O);put('n',N);reset()};
-function push(w,k){dirty.add(k||key(w));clearTimeout(timer);timer=setTimeout(flush,1200)}
+const bk=(k,f)=>inBook(k.startsWith('c-'),()=>f(k.replace(/^c-/,'')));
+const part=k=>bk(k,part0),take=(k,m)=>bk(k,k=>take0(k,m));
+const part0=k=>k=='own'?O:k=='notes'?N:Object.fromEntries(Object.entries(P).filter(([w])=>key(w)==k));
+const take0=(k,m)=>{if(k=='own')O=newer(O,m);else if(k=='notes')N=newer(N,m);else P=newer(P,m)};
+const both=f=>{inBook(false,f);inBook(true,f)};
+const keep=()=>{both(()=>{put('p',P);put('o',O);put('n',N)});reset()};
+function push(w,k){dirty.add((CX?'c-':'')+(k||key(w)));clearTimeout(timer);timer=setTimeout(flush,1200)}
 async function flush(){
   if(!col||busy||!dirty.size)return;busy=true;let k;
   try{
@@ -14971,8 +15049,8 @@ async function flush(){
 }
 function loadSet(){const t=read(K('set'),{});lvs=t.lvs?.length?t.lvs:[3,4];$('src').value=t.src||'all';$('num').value=t.num||'10';$('scope').innerHTML=''}
 function dress(){ // 換考試時要跟著換的字
-  document.querySelector('header h1').textContent=TO()?'多益單字產生器':'學測 7000 單產生器';
-  $('lvl').hidden=$('lvq').hidden=TO();$('kind').hidden=!TO();$('cfg').querySelector('#set').style.marginTop=TO()?0:'';
+  document.querySelector('header h1').textContent=CX?'國中會考英文':TO()?'多益單字產生器':'學測 7000 單產生器';
+  $('lvl').hidden=$('lvq').hidden=TO()||CX;$('kind').hidden=!TO();$('cfg').querySelector('#set').style.marginTop=TO()||CX?0:'';
   }
 // toeic.json：{topics:[[名稱,[單字]]], words:[單字,詞性,中文,級距,例句,翻譯,例句二,翻譯二,[長得像但詞性不同的字]]}
 let tj=null;
@@ -14984,12 +15062,24 @@ const loadT=()=>tj??=(async()=>{
   reset();
 })().catch(e=>{tj=null;throw e});
 const needT=()=>{const h=new Set(W.map(x=>x.w)),o=w=>!h.has(w)&&!O[w]&&w!=FREE&&!w.startsWith('_d:');return Object.keys(N).some(o)||Object.keys(P).some(o)||Object.keys(N).some(k=>k.startsWith('_d:')&&N[k].items?.some(i=>i.w&&o(i.w)))};
+// cap.json：{topics, words:[單字,詞性,中文,搭配,注意,例句,翻譯,補充], voc／gram:[分類,題目,[選項，第一個是答案],翻譯,說明], pas:[英文標題,中文標題,文章,[[句子,說明]…最後一句是多的]]}
+let cj=null;
+const loadC=()=>cj??=(async()=>{
+  const r=await fetch('cap.json',{cache:'no-cache'});if(!r.ok)throw 0;const j=await r.json();CG=j.topics;CU=Math.ceil(j.words.length/100);
+  CW=j.words.map(([w,pos,zh,use,when,ex,exz,hint],i)=>({e:1,w,pos,zh,lv:1,u:i/100|0,g:-1,hint,use,when,ex,exz,fam:[]}));
+  const q=(k,a)=>a.map(([c,q,o,z,e],i)=>({id:'_'+k+(i+1),k,c,q,o,z,e}));
+  CQ={v:q('v',j.voc),g:q('g',j.gram),p:j.pas.map(([t,tz,b,l],i)=>({id:'_p'+(i+1),k:'p',t,tz,b,l}))};
+  reset();
+})().catch(e=>{cj=null;throw e});
 let swb=false;
 async function setExam(x){
   if(swb||x==X)return;swb=true;const v=V;
   if(x=='toeic'&&!TW){$('stage').innerHTML='<div class="mid"><p class="zh">多益單字載入中…</p></div>';
     try{await loadT()}catch{swb=false;draw();$('stage').insertAdjacentHTML('afterbegin','<p class="no">多益單字沒載入成功，檢查網路後再按一次「多益」。</p>');return}}
-  X=x;put('x',X);S=loadS();loadSet();reset();dress();scopes();$('q').value='';Q='';L=null;$('qx').hidden=true;V=v;opened='';wn=60;hideAll(V!='study');
+  if(x=='cap'&&!CW){$('stage').innerHTML='<div class="mid"><p class="zh">國中會考資料載入中…</p></div>';
+    try{await loadC()}catch{swb=false;draw();$('stage').insertAdjacentHTML('afterbegin','<p class="no">會考資料沒載入成功，檢查網路後再按一次「國中會考」。</p>');return}}
+  if((x=='cap')!=CX){swap();$('own').value=read('draft','')}
+  X=x;put('x',X);S=loadS();loadSet();reset();dress();scopes();mine();$('q').value='';Q='';L=null;$('qx').hidden=true;V=v;opened='';wn=60;hideAll(V!='study');
   swb=false;if(S.deck.length)draw();else if(V=='study')gen();else{S.deck=mix(pool()).slice(0,+$('num').value).map(y=>y.w);fresh();draw()}
 }
 // 第一次打開先問要準備哪個考試
@@ -14997,6 +15087,7 @@ $('who').oncancel=e=>e.preventDefault();
 $('who').onclick=async e=>{const x=e.target.dataset.x;if(!x)return;$('who').close();await ready;if(x==X)put('x',x);else await setExam(x)};
 if(read('x','')==''&&!/[?&]exam=/.test(location.search))$('who').showModal();
 $('kind').onclick=e=>{const c=e.target.dataset.c;if(!c)return;$('scope').value=c;saveSet();gen()};
+$('sect').onclick=e=>{const k=e.target.dataset.q;if(k&&CQ)setSec(k)};
 $('exam').onclick=e=>{const x=e.target.dataset.x;if(x)setExam(x)};
 loadSet();dress();
 async function boot(){
@@ -15011,8 +15102,9 @@ async function boot(){
     const U=JSON.parse($('uses').textContent);
     for(const x of W){const a=U[x.w];if(a&&!x.use)Object.assign(x,{use:a[0]||'',when:a[1]||'',ex:a[2]||'',exz:a[3]||'',ex2:a[4]||'',exz2:a[5]||''})}
   }catch{$('save').insertAdjacentHTML('beforebegin','<p class="no">完整單字表沒載入成功，現在只有 144 字。重新整理再試一次。</p>')}
+  if(CX)try{await loadC();put('x',X)}catch{swap();X='gsat';S=loadS();loadSet();dress()}
   if(TO())try{await loadT();put('x',X)}catch{X='gsat';S=loadS();loadSet();dress()}
-  else if(needT())loadT().then(()=>{if(V!='study'||Q)if(document.activeElement?.tagName!='TEXTAREA')draw()}).catch(()=>{});
+  else if(inBook(false,needT))loadT().then(()=>{if(V!='study'||Q)if(document.activeElement?.tagName!='TEXTAREA')draw()}).catch(()=>{});
   reset();scopes();mine();if(S.deck.length)draw();else gen();
 }
 const ready=boot();
@@ -15026,9 +15118,9 @@ const ready=boot();
     const id=await user.id();if(!id)return;await ready;
     const c=db.collection('data/users/'+id),q=await c.get();
     for(const d of q.docs){const v=d.data();if(v?.k&&v.m)take(v.k,v.m)}
-    if(!TW&&needT())await loadT().catch(()=>{});
+    if(!TW&&inBook(false,needT))await loadT().catch(()=>{});
     keep();scopes();mine();if(!$('ans')?.value&&document.activeElement?.tagName!='TEXTAREA')draw();
-    for(const w in P)dirty.add(key(w));if(Object.keys(O).length)dirty.add('own');if(Object.keys(N).length)dirty.add('notes');
+    both(()=>{const c=CX?'c-':'';for(const w in P)dirty.add(c+key(w));if(Object.keys(O).length)dirty.add(c+'own');if(Object.keys(N).length)dirty.add(c+'notes')});
     col=c;flush();
   }catch{}
 })();
